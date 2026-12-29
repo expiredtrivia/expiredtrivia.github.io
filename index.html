@@ -3582,171 +3582,389 @@ const SKIN_UPGRADES = {
       ['msc-architect','misc','Art','Name a famous architect']
     ];
     const EXTRA_PROMPT_ANSWERS = {
-      'msc-cleaning': [
-        ['Windex', 10], ['Bleach', 10], ['Clorox', 10], ['Lysol', 10], ['Sponge', 10],
-        ['Mop', 10], ['Broom', 10], ['Vacuum', 10], ['Dish Soap', 10], ['Dawn', 10],
-        ['Tide', 10], ['Paper Towel', 10], ['Baking Soda', 15], ['White Vinegar', 15],
-        ['Mr. Clean', 15], ['Swiffer', 15], ['Febreze', 15], ['Pine-Sol', 30],
-        ['Pledge', 30], ['OxiClean', 30], ['Bar Keepers Friend', 30], ['Borax', 30],
-        ['Magic Eraser', 30], ['Steel Wool', 30], ['Scrub Daddy', 30], ['Comet', 30],
-        ['Pumice Stone', 60], ['Washing Soda', 60], ['Microfiber Cloth', 30], ['Brillo Pad', 60],
-        ['Lestoil', 85], ['Fels-Naptha', 85], ['Bon Ami', 85], ['Murphy Oil Soap', 60],
-        ['Trisodium Phosphate', 100], ['Sodium Percarbonate', 85], ['Fuller Brush', 100], ['Oxalic Acid', 100]
-      ],
-      'geo-desert': [
-        ['Sahara', 10], ['Gobi', 10], ['Arabian Desert', 10], ['Kalahari', 15], ['Mojave', 15],
-        ['Atacama', 15], ['Antarctica', 10], ['Sonoran', 30], ['Namib', 30], ['Thar', 30],
-        ['Great Victoria', 30], ['Chihuahuan', 60], ['Patagonian', 60], ['Taklamakan', 60],
-        ['Karakum', 85], ['Kyzylkum', 85], ['Dasht-e Lut', 85], ['Danakil', 85],
-        ['Simpson Desert', 60], ['Gibson Desert', 85], ['Sechura', 100], ['Maranhao', 100]
-      ],
-      'geo-island-nation': [
-        ['Japan', 10], ['United Kingdom', 10, ['uk', 'britain']], ['Australia', 10], ['Iceland', 10],
-        ['Philippines', 10], ['Indonesia', 10], ['New Zealand', 10], ['Singapore', 10],
-        ['Cuba', 10], ['Jamaica', 10], ['Ireland', 10], ['Madagascar', 15], ['Sri Lanka', 15],
-        ['Taiwan', 15], ['Cyprus', 30], ['Malta', 30], ['Fiji', 30], ['Maldives', 15],
-        ['Bahamas', 15], ['Barbados', 30], ['Samoa', 60], ['Tonga', 60], ['Vanuatu', 60],
-        ['Palau', 85], ['Nauru', 85], ['Tuvalu', 85], ['Kiribati', 85], ['Comoros', 85],
-        ['Sao Tome and Principe', 100], ['Dominica', 85], ['Saint Kitts and Nevis', 85]
-      ],
-      'geo-landlocked': [
-        ['Switzerland', 10], ['Austria', 10], ['Mongolia', 10], ['Nepal', 10], ['Bolivia', 15],
-        ['Paraguay', 15], ['Hungary', 15], ['Czechia', 15, ['czech republic']], ['Slovakia', 15],
-        ['Kazakhstan', 15], ['Ethiopia', 15], ['Uganda', 30], ['Rwanda', 30], ['Botswana', 30],
-        ['Zambia', 30], ['Zimbabwe', 30], ['Laos', 30], ['Bhutan', 30], ['Belarus', 30],
-        ['Luxembourg', 15], ['Andorra', 60], ['Liechtenstein', 60], ['San Marino', 60],
-        ['Vatican City', 15], ['Moldova', 60], ['Kyrgyzstan', 60], ['Tajikistan', 85],
-        ['Lesotho', 85], ['Eswatini', 85], ['Burundi', 85], ['Malawi', 60], ['Turkmenistan', 85]
-      ],
-      'geo-mountain-peak': [
-        ['Mount Everest', 10, ['everest']], ['K2', 10], ['Kilimanjaro', 10], ['Mount Fuji', 10, ['fuji']],
-        ['Matterhorn', 15], ['Mont Blanc', 15], ['Denali', 15], ['Aconcagua', 30], ['Kangchenjunga', 60],
-        ['Lhotse', 60], ['Makalu', 60], ['Annapurna', 30], ['Elbrus', 30], ['Mount Rainier', 30],
-        ['Mount Whitney', 60], ['Vinson Massif', 85], ['Puncak Jaya', 85], ['Nanga Parbat', 60],
-        ['Gasherbrum I', 100], ['Shishapangma', 100], ['Mount Logan', 85], ['Dhaulagiri', 85]
-      ],
-      'geo-capital-a': [
-        ['Tokyo', 10], ['Seoul', 10], ['Beijing', 10], ['Bangkok', 10], ['Singapore', 10],
-        ['Kuala Lumpur', 10, ['kl']], ['Jakarta', 10], ['Manila', 10], ['New Delhi', 10, ['delhi']],
-        ['Hanoi', 15], ['Taipei', 15], ['Islamabad', 15], ['Dhaka', 30], ['Kathmandu', 30],
-        ['Colombo', 30], ['Phnom Penh', 30], ['Vientiane', 60], ['Thimphu', 85], ['Ulaanbaatar', 60],
-        ['Astana', 60], ['Tashkent', 60], ['Bishkek', 85], ['Dushanbe', 85], ['Ashgabat', 100],
-        ['Bandar Seri Begawan', 60], ['Dili', 100], ['Naypyidaw', 60], ['Malé', 85]
-      ],
-      'geo-capital-eu': [
-        ['London', 10], ['Paris', 10], ['Berlin', 10], ['Rome', 10], ['Madrid', 10],
-        ['Amsterdam', 10], ['Lisbon', 10], ['Dublin', 10], ['Vienna', 10], ['Prague', 10],
-        ['Athens', 10], ['Stockholm', 15], ['Oslo', 15], ['Copenhagen', 15], ['Helsinki', 15],
-        ['Warsaw', 15], ['Budapest', 15], ['Brussels', 15], ['Bern', 30], ['Bratislava', 30],
-        ['Zagreb', 30], ['Belgrade', 30], ['Sofia', 30], ['Bucharest', 30], ['Riga', 60],
-        ['Tallinn', 60], ['Vilnius', 60], ['Ljubljana', 60], ['Skopje', 85], ['Podgorica', 85],
-        ['Chisinau', 85], ['Vaduz', 85], ['Andorra la Vella', 85], ['Valletta', 60]
-      ],
-      'geo-sea-strait': [
-        ['Mediterranean Sea', 10, ['mediterranean']], ['Red Sea', 10], ['Black Sea', 10],
-        ['Caribbean Sea', 10], ['South China Sea', 10], ['Strait of Malacca', 15, ['malacca strait']],
-        ['Strait of Gibraltar', 15], ['Bering Strait', 15], ['English Channel', 10],
-        ['Persian Gulf', 15], ['Bay of Bengal', 15], ['Baltic Sea', 15], ['North Sea', 10],
-        ['Dead Sea', 10], ['Caspian Sea', 10], ['Arabian Sea', 15], ['Aegean Sea', 30],
-        ['Adriatic Sea', 30], ['Strait of Hormuz', 30], ['Bosporus', 30, ['bosphorus']],
-        ['Dardanelles', 60], ['Andaman Sea', 30], ['Sulu Sea', 85], ['Banda Sea', 85],
-        ['Kara Sea', 85], ['Laptev Sea', 100], ['Strait of Magellan', 60], ['Bass Strait', 85]
-      ],
-      'nat-camouflage': [
-        ['Chameleon', 10], ['Octopus', 10], ['Cuttlefish', 15], ['Stick Insect', 15],
-        ['Snow Leopard', 15], ['Arctic Fox', 15], ['Leaf-Tailed Gecko', 30], ['Flounder', 30],
-        ['Praying Mantis', 15], ['Polar Bear', 15], ['Tiger', 10], ['Owl', 15],
-        ['Stonefish', 30], ['Potoo', 60], ['Mimic Octopus', 30], ['Dead Leaf Butterfly', 60],
-        ['Orchid Mantis', 60], ['Ptarmigan', 85], ['Pygmy Seahorse', 85], ['Mossy Frog', 85],
-        ['Barred Owl', 60], ['Gaboon Viper', 85], ['Tawny Frogmouth', 85], ['Baron Caterpillar', 100]
-      ],
-      'food-bean': [
-        ['Kidney Bean', 10], ['Black Bean', 10], ['Pinto Bean', 10], ['Chickpea', 10, ['garbanzo']],
-        ['Lentil', 10], ['Soybean', 10, ['edamame']], ['Green Bean', 10], ['Pea', 10],
-        ['Navy Bean', 15], ['Lima Bean', 15], ['Mung Bean', 15], ['Peanut', 10],
-        ['Cannellini Bean', 30], ['Fava Bean', 30, ['broad bean']], ['Adzuki Bean', 30],
-        ['Great Northern Bean', 60], ['Split Pea', 15], ['Black-Eyed Pea', 15],
-        ['Flageolet', 85], ['Tepary Bean', 100], ['Moth Bean', 100], ['Lupini Bean', 60],
-        ['Bambara Groundnut', 100], ['Pigeon Pea', 60], ['Cranberry Bean', 60]
-      ],
-      'geo-river-eu': [
-        ['Danube', 10], ['Rhine', 10], ['Seine', 10], ['Thames', 10], ['Volga', 10],
-        ['Loire', 15], ['Elbe', 15], ['Tiber', 15], ['Rhone', 15], ['Po', 15],
-        ['Vistula', 30], ['Tagus', 30], ['Dnieper', 30], ['Douro', 30], ['Ebro', 30],
-        ['Oder', 60], ['Drava', 60], ['Sava', 60], ['Tisza', 85], ['Guadalquivir', 60],
-        ['Meuse', 60], ['Shannon', 30], ['Severn', 30], ['Daugava', 85], ['Neman', 100], ['Bug River', 85]
-      ],
-      'geo-river-asia': [
-        ['Yangtze', 10], ['Yellow River', 10], ['Ganges', 10], ['Mekong', 10], ['Indus', 10],
-        ['Tigris', 15], ['Euphrates', 15], ['Brahmaputra', 15], ['Irrawaddy', 30], ['Jordan River', 15],
-        ['Chao Phraya', 30], ['Amur', 30], ['Lena', 30], ['Ob', 30], ['Yenisei', 30],
-        ['Red River', 30], ['Pearl River', 30], ['Salween', 60], ['Syr Darya', 85], ['Amu Darya', 85],
-        ['Godavari', 60], ['Kaveri', 85], ['Sungai Rajang', 85], ['Pahang River', 85], ['Tarim River', 100]
-      ],
-      'geo-river-af': [
-        ['Nile', 10], ['Congo River', 10, ['congo']], ['Zambezi', 15], ['Niger River', 15, ['niger']],
-        ['Limpopo', 30], ['Orange River', 30], ['Okavango', 30], ['Senegal River', 30],
-        ['Volta', 60], ['Gambia River', 60], ['Kagera', 85], ['Tana River', 85],
-        ['Ubangi', 85], ['Kasai', 85], ['Rufiji', 100], ['Ogooue', 100], ['Chari', 100]
-      ],
-      'geo-volcano': [
-        ['Mount Vesuvius', 10, ['vesuvius']], ['Mount Fuji', 10, ['fuji']], ['Mount Etna', 10, ['etna']],
-        ['Krakatoa', 10], ['Mount St. Helens', 10], ['Kilauea', 15], ['Mauna Loa', 15],
-        ['Stromboli', 30], ['Pinatubo', 30], ['Eyjafjallajokull', 30], ['Popocatepetl', 30],
-        ['Mount Kilimanjaro', 15], ['Mount Rainier', 15], ['Tambora', 30], ['Santorini', 15],
-        ['Mount Merapi', 60], ['Cotopaxi', 60], ['Bromo', 60], ['Sakurajima', 60],
-        ['Taal Volcano', 60], ['Erebus', 85], ['Nyiragongo', 85], ['Lassen Peak', 85], ['Nevado del Ruiz', 85]
-      ],
-      'geo-capital-af': [
-        ['Cairo', 10], ['Nairobi', 10], ['Abuja', 15], ['Cape Town', 10], ['Pretoria', 15],
-        ['Accra', 15], ['Addis Ababa', 15], ['Algiers', 30], ['Rabat', 30], ['Tunis', 30],
-        ['Dakar', 30], ['Kampala', 30], ['Harare', 30], ['Lusaka', 60], ['Kigali', 30],
-        ['Tripoli', 30], ['Khartoum', 30], ['Luanda', 60], ['Maputo', 60], ['Windhoek', 60],
-        ['Gaborone', 85], ['Antananarivo', 60], ['Yaounde', 85], ['Libreville', 85],
-        ['Maseru', 100], ['Mbabane', 100], ['Asmara', 85], ['Djibouti', 60]
-      ],
-      'geo-capital-sa': [
-        ['Buenos Aires', 10], ['Brasilia', 10], ['Lima', 10], ['Bogota', 10], ['Santiago', 10],
-        ['Caracas', 15], ['Quito', 15], ['Montevideo', 15], ['La Paz', 15], ['Sucre', 60],
-        ['Asuncion', 30], ['Georgetown', 60], ['Paramaribo', 85]
-      ],
-      'msc-knot': [
-        ['Square Knot', 10, ['reef knot']], ['Bowline', 10], ['Slip Knot', 10], ['Overhand Knot', 10],
-        ['Clove Hitch', 15], ['Figure-Eight Knot', 15], ['Half Hitch', 15], ['Fisherman Knot', 30],
-        ['Taut-Line Hitch', 30], ['Double Windsor', 15, ['windsor']], ['Sheet Bend', 30],
-        ['Trucker Hitch', 30], ['Granny Knot', 15], ['Timber Hitch', 60], ['Prusik', 60],
-        ['Alpine Butterfly', 85], ['Bowline on a Bight', 85], ['Zeppelin Bend', 100], ['Ashley Bend', 100]
-      ],
-      'msc-architect': [
-        ['Frank Lloyd Wright', 10], ['Zaha Hadid', 10], ['I. M. Pei', 15], ['Le Corbusier', 15],
-        ['Antoni Gaudi', 10, ['gaudi']], ['Norman Foster', 30], ['Frank Gehry', 15], ['Renzo Piano', 30],
-        ['Tadao Ando', 30], ['Mies van der Rohe', 30], ['Walter Gropius', 60], ['Oscar Niemeyer', 60],
-        ['Andrea Palladio', 60], ['Filippo Brunelleschi', 30], ['Christopher Wren', 60],
-        ['Bjarke Ingels', 60], ['Louis Kahn', 85], ['Alvar Aalto', 85], ['Kenzo Tange', 85],
-        ['Eero Saarinen', 60], ['Santiago Calatrava', 60], ['Peter Zumthor', 100]
-      ],
-      'msc-time-period': [
-        ['Renaissance', 10], ['Baroque', 15], ['Impressionism', 10], ['Cubism', 15],
-        ['Surrealism', 15], ['Art Deco', 10], ['Art Nouveau', 30], ['Gothic', 10],
-        ['Romanticism', 15], ['Victorian Era', 10], ['Medieval', 10], ['Modernism', 15],
-        ['Pop Art', 10], ['Abstract Expressionism', 30], ['Rococo', 60], ['Neoclassicism', 30],
-        ['Dadaism', 60], ['Bauhaus', 30], ['Futurism', 60], ['Fauvism', 85],
-        ['Pointillism', 60], ['Mannerism', 85], ['Brutalism', 30], ['De Stijl', 85]
-      ],
-      'msc-battle': [
-        ['Battle of Waterloo', 10, ['waterloo']], ['Battle of Hastings', 10, ['hastings']],
-        ['Pearl Harbor', 10, ['pearl harbour']], ['D-Day', 10, ['normandy']],
-        ['Battle of Gettysburg', 10, ['gettysburg']], ['Battle of Stalingrad', 15, ['stalingrad']],
-        ['Battle of Midway', 15, ['midway']], ['Battle of Thermopylae', 15, ['thermopylae']],
-        ['Battle of the Somme', 15, ['somme']], ['Battle of Trafalgar', 30, ['trafalgar']],
-        ['Battle of Verdun', 30, ['verdun']], ['Battle of Agincourt', 30, ['agincourt']],
-        ['Battle of Marathon', 30, ['marathon']], ['Battle of Cannae', 60, ['cannae']],
-        ['Battle of Austerlitz', 60, ['austerlitz']], ['Battle of Salamis', 60, ['salamis']],
-        ['Battle of Lepanto', 60], ['Battle of Sekigahara', 60], ['Battle of Dien Bien Phu', 85],
-        ['Battle of Kadesh', 85], ['Battle of Talas', 100], ['Battle of Teutoburg Forest', 85],
-        ['Battle of Red Cliffs', 60], ['Battle of Tours', 85], ['Battle of Grunwald', 85]
-      ]
-    };
+  "msc-cleaning": [["Windex",10],["Bleach",10],["Clorox",10],["Lysol",10],["Sponge",10],["Mop",10],["Broom",10],["Vacuum",10],["Dish Soap",10],["Dawn",10],["Tide",10],["Paper Towel",10],["Baking Soda",15],["White Vinegar",15],["Mr. Clean",15],["Swiffer",15],["Febreze",15],["Pine-Sol",30],["Pledge",30],["OxiClean",30],["Bar Keepers Friend",30],["Borax",30],["Magic Eraser",30],["Steel Wool",30],["Scrub Daddy",30],["Comet",30],["Pumice Stone",60],["Washing Soda",60],["Microfiber Cloth",30],["Brillo Pad",60],["Lestoil",85],["Fels-Naptha",85],["Bon Ami",85],["Murphy Oil Soap",60],["Trisodium Phosphate",100],["Sodium Percarbonate",85],["Fuller Brush",100],["Oxalic Acid",100]],
+  "geo-desert": [["Sahara",10],["Gobi",10],["Arabian Desert",10],["Kalahari",15],["Mojave",15],["Atacama",15],["Antarctica",10],["Sonoran",30],["Namib",30],["Thar",30],["Great Victoria",30],["Chihuahuan",60],["Patagonian",60],["Taklamakan",60],["Karakum",85],["Kyzylkum",85],["Dasht-e Lut",85],["Danakil",85],["Simpson Desert",60],["Gibson Desert",85],["Sechura",100],["Maranhao",100]],
+  "geo-island-nation": [["Japan",10],["United Kingdom",10,["uk","britain"]],["Australia",10],["Iceland",10],["Philippines",10],["Indonesia",10],["New Zealand",10],["Singapore",10],["Cuba",10],["Jamaica",10],["Ireland",10],["Madagascar",15],["Sri Lanka",15],["Taiwan",15],["Cyprus",30],["Malta",30],["Fiji",30],["Maldives",15],["Bahamas",15],["Barbados",30],["Samoa",60],["Tonga",60],["Vanuatu",60],["Palau",85],["Nauru",85],["Tuvalu",85],["Kiribati",85],["Comoros",85],["Sao Tome and Principe",100],["Dominica",85],["Saint Kitts and Nevis",85]],
+  "geo-landlocked": [["Switzerland",10],["Austria",10],["Mongolia",10],["Nepal",10],["Bolivia",15],["Paraguay",15],["Hungary",15],["Czechia",15,["czech republic"]],["Slovakia",15],["Kazakhstan",15],["Ethiopia",15],["Uganda",30],["Rwanda",30],["Botswana",30],["Zambia",30],["Zimbabwe",30],["Laos",30],["Bhutan",30],["Belarus",30],["Luxembourg",15],["Andorra",60],["Liechtenstein",60],["San Marino",60],["Vatican City",15],["Moldova",60],["Kyrgyzstan",60],["Tajikistan",85],["Lesotho",85],["Eswatini",85],["Burundi",85],["Malawi",60],["Turkmenistan",85]],
+  "geo-mountain-peak": [["Mount Everest",10,["everest"]],["K2",10],["Kilimanjaro",10],["Mount Fuji",10,["fuji"]],["Matterhorn",15],["Mont Blanc",15],["Denali",15],["Aconcagua",30],["Kangchenjunga",60],["Lhotse",60],["Makalu",60],["Annapurna",30],["Elbrus",30],["Mount Rainier",30],["Mount Whitney",60],["Vinson Massif",85],["Puncak Jaya",85],["Nanga Parbat",60],["Gasherbrum I",100],["Shishapangma",100],["Mount Logan",85],["Dhaulagiri",85]],
+  "geo-capital-a": [["Tokyo",10],["Seoul",10],["Beijing",10],["Bangkok",10],["Singapore",10],["Kuala Lumpur",10,["kl"]],["Jakarta",10],["Manila",10],["New Delhi",10,["delhi"]],["Hanoi",15],["Taipei",15],["Islamabad",15],["Dhaka",30],["Kathmandu",30],["Colombo",30],["Phnom Penh",30],["Vientiane",60],["Thimphu",85],["Ulaanbaatar",60],["Astana",60],["Tashkent",60],["Bishkek",85],["Dushanbe",85],["Ashgabat",100],["Bandar Seri Begawan",60],["Dili",100],["Naypyidaw",60],["Malé",85]],
+  "geo-capital-eu": [["London",10],["Paris",10],["Berlin",10],["Rome",10],["Madrid",10],["Amsterdam",10],["Lisbon",10],["Dublin",10],["Vienna",10],["Prague",10],["Athens",10],["Stockholm",15],["Oslo",15],["Copenhagen",15],["Helsinki",15],["Warsaw",15],["Budapest",15],["Brussels",15],["Bern",30],["Bratislava",30],["Zagreb",30],["Belgrade",30],["Sofia",30],["Bucharest",30],["Riga",60],["Tallinn",60],["Vilnius",60],["Ljubljana",60],["Skopje",85],["Podgorica",85],["Chisinau",85],["Vaduz",85],["Andorra la Vella",85],["Valletta",60]],
+  "geo-sea-strait": [["Mediterranean Sea",10,["mediterranean"]],["Red Sea",10],["Black Sea",10],["Caribbean Sea",10],["South China Sea",10],["Strait of Malacca",15,["malacca strait"]],["Strait of Gibraltar",15],["Bering Strait",15],["English Channel",10],["Persian Gulf",15],["Bay of Bengal",15],["Baltic Sea",15],["North Sea",10],["Dead Sea",10],["Caspian Sea",10],["Arabian Sea",15],["Aegean Sea",30],["Adriatic Sea",30],["Strait of Hormuz",30],["Bosporus",30,["bosphorus"]],["Dardanelles",60],["Andaman Sea",30],["Sulu Sea",85],["Banda Sea",85],["Kara Sea",85],["Laptev Sea",100],["Strait of Magellan",60],["Bass Strait",85]],
+  "nat-camouflage": [["Chameleon",10],["Octopus",10],["Cuttlefish",15],["Stick Insect",15],["Snow Leopard",15],["Arctic Fox",15],["Leaf-Tailed Gecko",30],["Flounder",30],["Praying Mantis",15],["Polar Bear",15],["Tiger",10],["Owl",15],["Stonefish",30],["Potoo",60],["Mimic Octopus",30],["Dead Leaf Butterfly",60],["Orchid Mantis",60],["Ptarmigan",85],["Pygmy Seahorse",85],["Mossy Frog",85],["Barred Owl",60],["Gaboon Viper",85],["Tawny Frogmouth",85],["Baron Caterpillar",100]],
+  "food-bean": [["Kidney Bean",10],["Black Bean",10],["Pinto Bean",10],["Chickpea",10,["garbanzo"]],["Lentil",10],["Soybean",10,["edamame"]],["Green Bean",10],["Pea",10],["Navy Bean",15],["Lima Bean",15],["Mung Bean",15],["Peanut",10],["Cannellini Bean",30],["Fava Bean",30,["broad bean"]],["Adzuki Bean",30],["Great Northern Bean",60],["Split Pea",15],["Black-Eyed Pea",15],["Flageolet",85],["Tepary Bean",100],["Moth Bean",100],["Lupini Bean",60],["Bambara Groundnut",100],["Pigeon Pea",60],["Cranberry Bean",60]],
+  "geo-river-eu": [["Danube",10],["Rhine",10],["Seine",10],["Thames",10],["Volga",10],["Loire",15],["Elbe",15],["Tiber",15],["Rhone",15],["Po",15],["Vistula",30],["Tagus",30],["Dnieper",30],["Douro",30],["Ebro",30],["Oder",60],["Drava",60],["Sava",60],["Tisza",85],["Guadalquivir",60],["Meuse",60],["Shannon",30],["Severn",30],["Daugava",85],["Neman",100],["Bug River",85]],
+  "geo-river-asia": [["Yangtze",10],["Yellow River",10],["Ganges",10],["Mekong",10],["Indus",10],["Tigris",15],["Euphrates",15],["Brahmaputra",15],["Irrawaddy",30],["Jordan River",15],["Chao Phraya",30],["Amur",30],["Lena",30],["Ob",30],["Yenisei",30],["Red River",30],["Pearl River",30],["Salween",60],["Syr Darya",85],["Amu Darya",85],["Godavari",60],["Kaveri",85],["Sungai Rajang",85],["Pahang River",85],["Tarim River",100]],
+  "geo-river-af": [["Nile",10],["Congo River",10,["congo"]],["Zambezi",15],["Niger River",15,["niger"]],["Limpopo",30],["Orange River",30],["Okavango",30],["Senegal River",30],["Volta",60],["Gambia River",60],["Kagera",85],["Tana River",85],["Ubangi",85],["Kasai",85],["Rufiji",100],["Ogooue",100],["Chari",100]],
+  "geo-volcano": [["Mount Vesuvius",10,["vesuvius"]],["Mount Fuji",10,["fuji"]],["Mount Etna",10,["etna"]],["Krakatoa",10],["Mount St. Helens",10],["Kilauea",15],["Mauna Loa",15],["Stromboli",30],["Pinatubo",30],["Eyjafjallajokull",30],["Popocatepetl",30],["Mount Kilimanjaro",15],["Mount Rainier",15],["Tambora",30],["Santorini",15],["Mount Merapi",60],["Cotopaxi",60],["Bromo",60],["Sakurajima",60],["Taal Volcano",60],["Erebus",85],["Nyiragongo",85],["Lassen Peak",85],["Nevado del Ruiz",85]],
+  "geo-capital-af": [["Cairo",10],["Nairobi",10],["Abuja",15],["Cape Town",10],["Pretoria",15],["Accra",15],["Addis Ababa",15],["Algiers",30],["Rabat",30],["Tunis",30],["Dakar",30],["Kampala",30],["Harare",30],["Lusaka",60],["Kigali",30],["Tripoli",30],["Khartoum",30],["Luanda",60],["Maputo",60],["Windhoek",60],["Gaborone",85],["Antananarivo",60],["Yaounde",85],["Libreville",85],["Maseru",100],["Mbabane",100],["Asmara",85],["Djibouti",60]],
+  "geo-capital-sa": [["Buenos Aires",10],["Brasilia",10],["Lima",10],["Bogota",10],["Santiago",10],["Caracas",15],["Quito",15],["Montevideo",15],["La Paz",15],["Sucre",60],["Asuncion",30],["Georgetown",60],["Paramaribo",85]],
+  "msc-knot": [["Square Knot",10,["reef knot"]],["Bowline",10],["Slip Knot",10],["Overhand Knot",10],["Clove Hitch",15],["Figure-Eight Knot",15],["Half Hitch",15],["Fisherman Knot",30],["Taut-Line Hitch",30],["Double Windsor",15,["windsor"]],["Sheet Bend",30],["Trucker Hitch",30],["Granny Knot",15],["Timber Hitch",60],["Prusik",60],["Alpine Butterfly",85],["Bowline on a Bight",85],["Zeppelin Bend",100],["Ashley Bend",100]],
+  "msc-architect": [["Frank Lloyd Wright",10],["Zaha Hadid",10],["I. M. Pei",15],["Le Corbusier",15],["Antoni Gaudi",10,["gaudi"]],["Norman Foster",30],["Frank Gehry",15],["Renzo Piano",30],["Tadao Ando",30],["Mies van der Rohe",30],["Walter Gropius",60],["Oscar Niemeyer",60],["Andrea Palladio",60],["Filippo Brunelleschi",30],["Christopher Wren",60],["Bjarke Ingels",60],["Louis Kahn",85],["Alvar Aalto",85],["Kenzo Tange",85],["Eero Saarinen",60],["Santiago Calatrava",60],["Peter Zumthor",100]],
+  "msc-time-period": [["Renaissance",10],["Baroque",15],["Impressionism",10],["Cubism",15],["Surrealism",15],["Art Deco",10],["Art Nouveau",30],["Gothic",10],["Romanticism",15],["Victorian Era",10],["Medieval",10],["Modernism",15],["Pop Art",10],["Abstract Expressionism",30],["Rococo",60],["Neoclassicism",30],["Dadaism",60],["Bauhaus",30],["Futurism",60],["Fauvism",85],["Pointillism",60],["Mannerism",85],["Brutalism",30],["De Stijl",85]],
+  "msc-battle": [["Battle of Waterloo",10,["waterloo"]],["Battle of Hastings",10,["hastings"]],["Pearl Harbor",10,["pearl harbour"]],["D-Day",10,["normandy"]],["Battle of Gettysburg",10,["gettysburg"]],["Battle of Stalingrad",15,["stalingrad"]],["Battle of Midway",15,["midway"]],["Battle of Thermopylae",15,["thermopylae"]],["Battle of the Somme",15,["somme"]],["Battle of Trafalgar",30,["trafalgar"]],["Battle of Verdun",30,["verdun"]],["Battle of Agincourt",30,["agincourt"]],["Battle of Marathon",30,["marathon"]],["Battle of Cannae",60,["cannae"]],["Battle of Austerlitz",60,["austerlitz"]],["Battle of Salamis",60,["salamis"]],["Battle of Lepanto",60],["Battle of Sekigahara",60],["Battle of Dien Bien Phu",85],["Battle of Kadesh",85],["Battle of Talas",100],["Battle of Teutoburg Forest",85],["Battle of Red Cliffs",60],["Battle of Tours",85],["Battle of Grunwald",85]],
+  "geo-river-am": [["Amazon",10],["Mississippi",10],["Missouri",15],["Rio Grande",15],["Colorado",15],["Columbia",30],["Yukon",30],["St. Lawrence",30,["saint lawrence"]],["Orinoco",60],["Parana",60],["Mackenzie",60],["Hudson",30],["Ohio",30],["Potomac",30],["Sao Francisco",85],["Magdalena",85]],
+  "geo-lake": [["Superior",10],["Michigan",10],["Huron",15],["Erie",15],["Ontario",15],["Victoria",10],["Baikal",15],["Tanganyika",30],["Titicaca",30],["Como",30],["Geneva",30],["Tahoe",30],["Crater Lake",30],["Dead Sea",15],["Caspian Sea",15],["Loch Ness",15],["Great Salt Lake",30],["Malawi",60],["Balkhash",85],["Maracaibo",60],["Ladoga",85]],
+  "geo-waterfall": [["Niagara Falls",10,["niagara"]],["Victoria Falls",10,["victoria"]],["Angel Falls",15,["angel"]],["Iguazu Falls",15,["iguazu"]],["Yosemite Falls",30],["Gullfoss",60],["Plitvice",60],["Ban Gioc",85],["Dettifoss",85],["Skogafoss",60],["Tugela Falls",85],["Multnomah Falls",60],["Kaieteur Falls",100],["Rhine Falls",60]],
+  "geo-national-park": [["Yellowstone",10],["Yosemite",10],["Grand Canyon",10],["Zion",15],["Banff",15],["Serengeti",15],["Kruger",30],["Glacier",30],["Acadia",30],["Joshua Tree",30],["Torres del Paine",60],["Plitvice Lakes",60],["Galapagos",30],["Kakadu",60],["Fiordland",60],["Komodo",60],["Taman Negara",60],["Canaima",85],["Bialowieza",100]],
+  "geo-us-state": [["California",10],["Texas",10],["Florida",10],["New York",10],["Alaska",15],["Hawaii",15],["Colorado",15],["Nevada",15],["Oregon",15],["Washington",15],["Ohio",15],["Michigan",15],["Georgia",15],["Arizona",15],["Maine",30],["Montana",30],["Vermont",30],["Wyoming",30],["Idaho",30],["Delaware",30],["Rhode Island",30],["Nebraska",60],["North Dakota",60],["South Dakota",60]],
+  "geo-canadian-prov": [["Ontario",10],["Quebec",10],["British Columbia",10,["bc"]],["Alberta",15],["Manitoba",30],["Saskatchewan",30],["Nova Scotia",30],["New Brunswick",30],["Newfoundland and Labrador",60,["newfoundland"]],["Prince Edward Island",60,["pei"]],["Yukon",30],["Northwest Territories",60],["Nunavut",60]],
+  "geo-malaysia-state": [["Selangor",10],["Johor",10],["Penang",10,["pulau pinang"]],["Sabah",10],["Sarawak",10],["Kuala Lumpur",10,["kl"]],["Melaka",15,["malacca"]],["Perak",15],["Pahang",15],["Kedah",15],["Kelantan",30],["Terengganu",30],["Negeri Sembilan",30],["Perlis",60],["Putrajaya",30],["Labuan",60]],
+  "geo-japan-city": [["Tokyo",10],["Osaka",10],["Kyoto",10],["Hiroshima",15],["Sapporo",15],["Yokohama",15],["Nagoya",15],["Fukuoka",30],["Nara",30],["Kobe",30],["Okinawa",30],["Sendai",60],["Kanazawa",60],["Nagasaki",30],["Kamakura",60],["Hakodate",85],["Matsumoto",85],["Takayama",85]],
+  "geo-china-city": [["Beijing",10],["Shanghai",10],["Guangzhou",15],["Shenzhen",15],["Chengdu",15],["Hong Kong",10],["Xi'an",30,["xian"]],["Hangzhou",30],["Chongqing",30],["Wuhan",30],["Nanjing",30],["Tianjin",30],["Suzhou",60],["Harbin",60],["Guilin",60],["Kunming",60],["Xiamen",60],["Qingdao",60],["Lhasa",60]],
+  "geo-india-city": [["Mumbai",10],["New Delhi",10,["delhi"]],["Bengaluru",15,["bangalore"]],["Kolkata",15,["calcutta"]],["Chennai",15],["Hyderabad",15],["Jaipur",30],["Agra",30],["Varanasi",30],["Pune",30],["Ahmedabad",30],["Kochi",60],["Goa",30],["Udaipur",60],["Amritsar",60],["Darjeeling",60],["Mysuru",85,["mysore"]]],
+  "geo-uk-city": [["London",10],["Manchester",10],["Liverpool",10],["Edinburgh",10],["Birmingham",15],["Glasgow",15],["Oxford",15],["Cambridge",15],["Belfast",30],["Cardiff",30],["Bristol",30],["Leeds",30],["York",30],["Bath",30],["Brighton",30],["Newcastle",30],["Sheffield",60],["Aberdeen",60],["Inverness",60]],
+  "geo-france-city": [["Paris",10],["Lyon",15],["Marseille",15],["Nice",15],["Bordeaux",30],["Toulouse",30],["Strasbourg",30],["Lille",30],["Nantes",60],["Montpellier",60],["Avignon",60],["Cannes",30],["Versailles",30],["Rouen",60],["Dijon",60],["Grenoble",85],["Brest",85]],
+  "geo-italy-city": [["Rome",10],["Milan",10],["Venice",10],["Florence",10],["Naples",15],["Turin",30],["Bologna",30],["Verona",30],["Pisa",30],["Palermo",30],["Genoa",30],["Siena",60],["Bari",60],["Catania",60],["Parma",60],["Modena",85],["Trieste",85]],
+  "geo-spain-city": [["Madrid",10],["Barcelona",10],["Seville",15],["Valencia",15],["Bilbao",30],["Granada",30],["Malaga",30],["Zaragoza",60],["Cordoba",60],["Toledo",60],["San Sebastian",60],["Palma",60],["Salamanca",85],["Cadiz",85],["Girona",85]],
+  "geo-germany-city": [["Berlin",10],["Munich",10],["Hamburg",15],["Frankfurt",15],["Cologne",15],["Stuttgart",30],["Dusseldorf",30],["Dresden",30],["Leipzig",30],["Bremen",60],["Hanover",60],["Nuremberg",60],["Heidelberg",60],["Bonn",60],["Freiburg",85],["Augsburg",85]],
+  "geo-brazil-city": [["Rio de Janeiro",10,["rio"]],["Sao Paulo",10],["Brasilia",15],["Salvador",30],["Fortaleza",60],["Belo Horizonte",60],["Manaus",30],["Curitiba",60],["Recife",60],["Porto Alegre",60],["Belem",85],["Florianopolis",85],["Natal",85],["Goiania",85]],
+  "geo-australia-city": [["Sydney",10],["Melbourne",10],["Brisbane",15],["Perth",15],["Adelaide",30],["Canberra",15],["Gold Coast",30],["Hobart",30],["Darwin",30],["Cairns",30],["Newcastle",60],["Wollongong",85],["Geelong",85],["Alice Springs",60]],
+  "geo-currency": [["US Dollar",10,["dollar","usd"]],["Euro",10,["eur"]],["British Pound",10,["pound","gbp"]],["Japanese Yen",10,["yen","jpy"]],["Malaysian Ringgit",15,["ringgit","myr"]],["Chinese Yuan",15,["yuan","rmb","renminbi"]],["Swiss Franc",15,["franc","chf"]],["Indian Rupee",15,["rupee","inr"]],["Singapore Dollar",15,["sgd"]],["Korean Won",15,["won","krw"]],["Mexican Peso",30,["peso"]],["Thai Baht",30,["baht"]],["Indonesian Rupiah",30,["rupiah"]],["Vietnamese Dong",60,["dong"]],["Polish Zloty",60,["zloty"]],["Hungarian Forint",85,["forint"]],["Georgian Lari",100,["lari"]],["Bhutanese Ngultrum",100,["ngultrum"]]],
+  "geo-ancient-city": [["Pompeii",10],["Machu Picchu",10],["Petra",15],["Angkor Wat",15],["Athens",15],["Rome",10],["Troy",30],["Babylon",30],["Carthage",30],["Thebes",60],["Persepolis",60],["Teotihuacan",60],["Palmyra",60],["Ephesus",60],["Chichen Itza",30],["Herculaneum",85],["Mohenjo-daro",85],["Ur",85],["Catalhoyuk",100]],
+  "geo-bridge": [["Golden Gate Bridge",10,["golden gate"]],["Brooklyn Bridge",10],["Tower Bridge",10],["Sydney Harbour Bridge",15],["London Bridge",15],["Rialto Bridge",30],["Ponte Vecchio",30],["Charles Bridge",30],["Akashi Kaikyo",60],["Millau Viaduct",60],["Bosphorus Bridge",60],["Pont du Gard",60],["Forth Bridge",60],["Penang Bridge",60],["Mackinac Bridge",60],["Clifton Suspension",85],["Lupu Bridge",100]],
+  "geo-canal": [["Panama Canal",10,["panama"]],["Suez Canal",10,["suez"]],["Erie Canal",30],["Grand Canal",30],["Kiel Canal",60],["Corinth Canal",60],["Caledonian Canal",85],["Bosphorus",30],["Strait of Gibraltar",30],["Strait of Malacca",30],["English Channel",15],["Bering Strait",30],["Strait of Hormuz",60],["Dardanelles",60]],
+  "geo-island-med": [["Sicily",10],["Sardinia",15],["Crete",15],["Cyprus",15],["Mallorca",15,["majorca"]],["Ibiza",15],["Malta",15],["Corsica",30],["Santorini",15],["Mykonos",30],["Rhodes",30],["Corfu",30],["Capri",30],["Elba",60],["Menorca",60],["Zakynthos",60],["Naxos",85],["Lampeduza",100,["lampedusa"]]],
+  "geo-island-carib": [["Cuba",10],["Jamaica",10],["Puerto Rico",10],["Bahamas",15],["Dominican Republic",15],["Haiti",15],["Barbados",30],["Trinidad",30],["Aruba",30],["St. Lucia",30,["saint lucia"]],["Bermuda",30],["Grand Cayman",30],["Martinique",60],["Guadeloupe",60],["Grenada",60],["Antigua",60],["Curacao",60],["Dominica",85],["St. Kitts",85]],
+  "geo-island-pac": [["Hawaii",10],["Fiji",10],["Samoa",30],["Tahiti",15],["Guam",30],["Tonga",60],["Bora Bora",15],["Palau",60],["Vanuatu",60],["Easter Island",30],["New Caledonia",60],["Solomon Islands",60],["Kiribati",85],["Nauru",85],["Tuvalu",85],["Yap",100],["Okinawa",30]],
+  "geo-mountain-range": [["Himalayas",10],["Andes",10],["Alps",10],["Rockies",10,["rocky mountains"]],["Appalachians",15],["Pyrenees",30],["Ural Mountains",30,["urals"]],["Atlas Mountains",30],["Carpathians",60],["Caucasus",30],["Sierra Nevada",30],["Dolomites",30],["Drakensberg",60],["Tien Shan",85],["Karakoram",60],["Zagros",85],["Kunlun",85]],
+  "geo-canyon": [["Grand Canyon",10],["Antelope Canyon",30],["Bryce Canyon",30],["Fish River Canyon",60],["Colca Canyon",60],["Copper Canyon",60],["Verdon Gorge",60],["Taroko Gorge",60],["Tiger Leaping Gorge",85],["Samaria Gorge",85],["Zion Canyon",30],["Waimea Canyon",60],["Kali Gandaki",100]],
+  "geo-peninsula": [["Iberian",15,["iberia"]],["Italian",15],["Arabian",15],["Korean",15],["Scandinavian",15],["Balkan",30],["Florida",15],["Yucatan",30],["Baja California",30],["Malay Peninsula",30,["malay"]],["Kamchatka",60],["Indochina",30],["Crimean",60],["Sinai",30],["Peloponnese",60],["Jutland",85],["Horn of Africa",30],["Kola",85]],
+  "geo-airport": [["Heathrow",10,["lhr"]],["JFK",10],["LAX",10],["Changi",10,["sin"]],["Haneda",15,["hnd"]],["Narita",15,["nrt"]],["Dubai International",15,["dxb"]],["Schiphol",30,["ams"]],["Charles de Gaulle",15,["cdg"]],["O'Hare",15,["ord"]],["KLIA",30,["kuala lumpur international"]],["Incheon",30,["icn"]],["Suvarnabhumi",30,["bkk"]],["Frankfurt Airport",30,["fra"]],["Doha Hamad",30,["doh"]],["Zurich Airport",60,["zrh"]],["Lukla",85]],
+  "geo-skyscraper": [["Burj Khalifa",10],["Empire State Building",10],["Eiffel Tower",10],["Petronas Towers",10],["Taipei 101",15],["One World Trade Center",15],["CN Tower",15],["Shanghai Tower",30],["Tokyo Skytree",30],["The Shard",30],["Sears Tower",15,["willis tower"]],["Chrysler Building",15],["Merdeka 118",30],["Marina Bay Sands",15],["Space Needle",15],["Lotte World Tower",60],["Ping An Finance Center",85]],
+  "geo-unesco": [["Great Wall of China",10],["Taj Mahal",10],["Machu Picchu",10],["Pyramids of Giza",10],["Colosseum",10],["Acropolis",15],["Angkor Wat",15],["Petra",15],["Stonehenge",15],["Grand Canyon",10],["Great Barrier Reef",10],["Galapagos Islands",15],["Alhambra",30],["Borobudur",60],["Mount Fuji",15],["Ha Long Bay",30],["Sagrada Familia",30],["Hagia Sophia",30],["Sigiriya",85]],
+  "geo-beach": [["Bondi Beach",10,["bondi"]],["Waikiki",10],["Copacabana",10],["Ipanema",15],["Maya Bay",30],["Whitehaven Beach",30],["Navagio Beach",60],["Anse Source d'Argent",85],["Malibu",15],["Miami Beach",15],["Bora Bora",15],["Grace Bay",60],["Pink Sands",85],["Glass Beach",60],["Black Sand Beach",60],["Kuta",30],["Langkawi",30]],
+  "geo-forest": [["Amazon Rainforest",10,["amazon"]],["Black Forest",15],["Sherwood Forest",30],["Congo Basin",30],["Daintree",60],["Aokigahara",60],["Redwood National Forest",30],["Tongass",85],["Borneo Rainforest",30],["Taman Negara",60],["Bialowieza",85],["Arashiyama",30],["Crooked Forest",85],["Monteverde",60],["Taiga",30]],
+  "geo-microstate": [["Vatican City",10,["vatican"]],["Monaco",10],["San Marino",15],["Liechtenstein",15],["Andorra",15],["Malta",15],["Luxembourg",15],["Singapore",10],["Bahrain",30],["Nauru",60],["Tuvalu",60],["Palau",60],["Barbados",30],["Saint Kitts and Nevis",60],["Dominica",60],["Maldives",30],["Brunei",30]],
+  "geo-nordic-city": [["Stockholm",10],["Oslo",10],["Copenhagen",10],["Helsinki",10],["Reykjavik",15],["Gothenburg",30],["Bergen",30],["Malmo",30],["Aarhus",60],["Tromso",60],["Turku",60],["Uppsala",60],["Stavanger",60],["Trondheim",60],["Odense",85],["Rovaniemi",60],["Akureyri",85]],
+  "geo-korea-city": [["Seoul",10],["Busan",10],["Incheon",15],["Daegu",30],["Jeju",15],["Daejeon",30],["Gwangju",30],["Suwon",60],["Ulsan",60],["Gyeongju",60],["Jeonju",60],["Sokcho",85],["Gangneung",85],["Pohang",85],["Chuncheon",85]],
+  "geo-sea-city": [["Singapore",10],["Bangkok",10],["Kuala Lumpur",10,["kl"]],["Jakarta",10],["Manila",10],["Ho Chi Minh City",15,["saigon"]],["Hanoi",15],["Bali",15,["denpasar"]],["Phuket",15],["Penang",15],["Chiang Mai",30],["Phnom Penh",30],["Yangon",30],["Vientiane",60],["Bandung",60],["Surabaya",60],["Cebu",60],["Da Nang",60],["Luang Prabang",85]],
+  "geo-me-city": [["Dubai",10],["Abu Dhabi",10],["Doha",15],["Riyadh",15],["Jerusalem",15],["Tel Aviv",15],["Istanbul",10],["Cairo",10],["Amman",30],["Beirut",30],["Muscat",30],["Kuwait City",30],["Manama",60],["Jeddah",30],["Tehran",30],["Baghdad",30],["Mecca",30],["Medina",30],["Petra",30]],
+  "geo-mexico-city": [["Mexico City",10,["cdmx"]],["Cancun",10],["Guadalajara",15],["Monterrey",15],["Tijuana",15],["Puebla",30],["Oaxaca",30],["Merida",30],["Playa del Carmen",30],["Acapulco",30],["Puerto Vallarta",30],["Tulum",30],["Cozumel",30],["Leon",60],["Queretaro",60],["San Miguel de Allende",60]],
+  "geo-africa-park": [["Serengeti",10],["Kruger",10],["Maasai Mara",15],["Ngorongoro",30],["Etosha",60],["Chobe",60],["Okavango Delta",30],["Amboseli",60],["Bwindi",85],["Tsavo",60],["Queen Elizabeth Park",85],["Virunga",60],["Hwangwe",100,["hwange"]],["Addo Elephant",85],["South Luangwa",85]],
+  "geo-glacier": [["Antarctica",10],["Greenland",10],["Perito Moreno",30],["Vatnajokull",60],["Columbia Glacier",60],["Hubbard Glacier",60],["Aletsch",60],["Athabasca",60],["Franz Josef",60],["Fox Glacier",60],["Lambert Glacier",85],["Mendenhall",60],["Beardmore",100],["Mer de Glace",85]],
+  "geo-cave": [["Mammoth Cave",15],["Carlsbad Caverns",15],["Son Doong",30],["Waitomo",30],["Postojna",60],["Batu Caves",30],["Fingal's Cave",60],["Lascaux",30],["Reed Flute Cave",60],["Altamira",60],["Jenolan",85],["Eisriesenwelt",85],["Skocjan",85],["Cueva de los Cristales",85]],
+  "geo-palace": [["Buckingham Palace",10],["Versailles",10],["Neuschwanstein",15],["Forbidden City",10],["Windsor Castle",15],["Alhambra",15],["Schönbrunn",30,["schonbrunn"]],["Himeji Castle",30],["Edinburgh Castle",15],["Tower of London",15],["Topkapi",60],["Kensington Palace",30],["Pena Palace",60],["Prague Castle",30],["Winter Palace",30],["Potala Palace",60],["Malbork",85]],
+  "geo-museum": [["Louvre",10],["British Museum",10],["Metropolitan Museum",10,["the met"]],["Smithsonian",10],["MoMA",15],["Uffizi",30],["Prado",30],["Hermitage",30],["Rijksmuseum",30],["Guggenheim",15],["Vatican Museums",15],["Natural History Museum",15],["Tate Modern",30],["Acropolis Museum",60],["Museo Nacional de Antropologia",85],["Orsay",30]],
+  "geo-square": [["Times Square",10],["Red Square",10],["Trafalgar Square",15],["St. Peter's Square",15],["Tiananmen Square",15],["Piazza San Marco",30],["Piccadilly Circus",15],["Plaza Mayor",30],["Jemaa el-Fnaa",60],["Zocalo",60],["Grand Place",60],["Wenceslas Square",60],["Federation Square",60],["Dataran Merdeka",60],["Taksim Square",60]],
+  "geo-street": [["Broadway",10],["Wall Street",10],["Champs-Elysees",10],["Fifth Avenue",10],["Abbey Road",10],["Oxford Street",15],["Rodeo Drive",15],["Bourbon Street",15],["Sunset Boulevard",15],["La Rambla",30],["Orchard Road",30],["Shibuya Crossing",15],["Lombard Street",30],["Downing Street",15],["Beale Street",60],["Via Dolorosa",60]],
+  "geo-island-eu": [["Iceland",10],["Ireland",10],["Great Britain",10],["Sicily",10],["Sardinia",15],["Crete",15],["Cyprus",15],["Corsica",30],["Malta",15],["Mallorca",15],["Faroe Islands",60],["Svalbard",60],["Bornholm",85],["Gotland",60],["Isle of Wight",30],["Isle of Man",30],["Jersey",30],["Aland",85]],
+  "geo-border-pair": [["Russia",10],["India",10],["Mongolia",10],["Vietnam",15],["North Korea",15],["Kazakhstan",15],["Pakistan",15],["Myanmar",30],["Laos",30],["Nepal",15],["Bhutan",30],["Afghanistan",30],["Kyrgyzstan",60],["Tajikistan",60]],
+  "geo-border-fr": [["Spain",10],["Germany",10],["Italy",10],["Belgium",10],["Switzerland",10],["Luxembourg",15],["Monaco",15],["Andorra",30],["Brazil",85],["Suriname",85],["Netherlands",85]],
+  "geo-border-br": [["Argentina",10],["Colombia",15],["Peru",15],["Venezuela",15],["Bolivia",15],["Paraguay",15],["Uruguay",15],["Guyana",30],["Suriname",60],["French Guiana",60]],
+  "geo-equator": [["Brazil",10],["Ecuador",10],["Kenya",15],["Indonesia",15],["Colombia",15],["Uganda",30],["Somalia",30],["Maldives",30],["Gabon",60],["Congo",30],["Democratic Republic of the Congo",30,["drc"]],["Kiribati",85],["Sao Tome and Principe",100]],
+  "geo-polar": [["McMurdo Station",30],["Amundsen-Scott",60],["Svalbard",30],["Longyearbyen",60],["Nuuk",30],["Tromso",30],["Barrow",60,["utqiagvik"]],["Alert",60],["Vostok Station",60],["Rothera",85],["Davis Station",85],["Casey Station",85],["Scott Base",85],["Ny-Alesund",100]],
+  "nat-big-cat": [["Lion",10],["Tiger",10],["Leopard",10],["Cheetah",10],["Jaguar",15],["Snow Leopard",15],["Cougar",15,["mountain lion","puma"]],["Lynx",30],["Bobcat",30],["Ocelot",30],["Caracal",60],["Serval",60],["Clouded Leopard",60],["Pallas's Cat",85],["Margay",85],["Iriomote Cat",100]],
+  "nat-shark": [["Great White",10],["Hammerhead",10],["Tiger Shark",15],["Bull Shark",15],["Whale Shark",15],["Mako",30],["Nurse Shark",30],["Thresher",60],["Lemon Shark",60],["Basking Shark",60],["Goblin Shark",60],["Sawshark",85],["Greenland Shark",60],["Wobbegong",85],["Cookiecutter",85],["Blacktip",30]],
+  "nat-whale": [["Blue Whale",10],["Orca",10,["killer whale"]],["Humpback",10],["Beluga",15],["Sperm Whale",15],["Narwhal",15],["Bottlenose Dolphin",15,["dolphin"]],["Gray Whale",30],["Minke Whale",60],["Fin Whale",60],["Bowhead Whale",60],["Right Whale",60],["Pilot Whale",60],["Vaquita",85],["Irrawaddy Dolphin",85]],
+  "nat-snake": [["Cobra",10],["Python",10],["Boa Constrictor",15,["boa"]],["Rattlesnake",10],["Viper",15],["Anaconda",15],["Black Mamba",15],["Garter Snake",30],["Copperhead",30],["Coral Snake",30],["Taipan",60],["Bushmaster",85],["Gaboon Viper",60],["Boomslang",85],["Krait",85],["Corn Snake",30]],
+  "nat-lizard": [["Gecko",10],["Iguana",10],["Chameleon",10],["Komodo Dragon",10],["Bearded Dragon",15],["Monitor Lizard",30],["Skink",30],["Anole",60],["Gila Monster",60],["Basilisk",60],["Frilled Lizard",60],["Tokay Gecko",60],["Thorny Devil",85],["Tuatara",85],["Glass Lizard",85]],
+  "nat-frog": [["Bullfrog",10],["Tree Frog",10],["Poison Dart Frog",15],["Toad",10],["Glass Frog",60],["Pacman Frog",60],["Goliath Frog",60],["Axolotl",30],["Rain Frog",60],["Spring Peeper",60],["Fire-Bellied Toad",60],["Cane Toad",30],["Red-Eyed Tree Frog",30],["Budgett's Frog",85]],
+  "nat-turtle": [["Sea Turtle",10],["Snapper",15,["snapping turtle"]],["Box Turtle",15],["Leatherback",30],["Galapagos Tortoise",15],["Red-Eared Slider",30],["Loggerhead",30],["Green Turtle",30],["Hawksbill",60],["Painted Turtle",30],["Softshell",60],["Alligator Snapping",60],["Matamata",85],["Sulcata",60],["Pig-Nosed Turtle",85]],
+  "nat-raptor": [["Bald Eagle",10,["eagle"]],["Hawk",10],["Falcon",10],["Peregrine Falcon",15],["Osprey",30],["Vulture",15],["Condor",30],["Kestrel",60],["Harrier",60],["Kite",60],["Harpy Eagle",60],["Golden Eagle",15],["Secretary Bird",60],["Caracara",85],["Goshawk",60]],
+  "nat-penguin": [["Emperor Penguin",10],["King Penguin",15],["Adelie",30],["Chinstrap",30],["Gentoo",30],["Macaroni Penguin",30],["Rockhopper",30],["Galapagos Penguin",60],["Little Blue Penguin",60],["Magellanic",60],["Humboldt",60],["African Penguin",60],["Royal Penguin",85],["Snares Penguin",100]],
+  "nat-parrot": [["Macaw",10],["Cockatoo",15],["Budgie",15,["budgerigar"]],["African Grey",15],["Cockatiel",15],["Lovebird",30],["Conure",60],["Amazon Parrot",30],["Kakapo",60],["Lorikeet",30],["Eclectus",60],["Kea",60],["Hyacinth Macaw",60],["Caique",85],["Parrotlet",85]],
+  "nat-owl": [["Barn Owl",10],["Snowy Owl",10],["Great Horned Owl",15],["Screech Owl",30],["Tawny Owl",60],["Barred Owl",30],["Eagle Owl",60],["Burrowing Owl",30],["Saw-Whet",85],["Spectacled Owl",85],["Elf Owl",60],["Pygmy Owl",60],["Long-Eared Owl",60],["Blakiston's Fish Owl",100]],
+  "nat-duck": [["Mallard",10],["Swan",10],["Goose",10],["Wood Duck",30],["Mandarin Duck",30],["Teal",30],["Pintail",60],["Canvasback",60],["Eider",60],["Merganser",60],["Muscovy",60],["Pekin",30],["Shoveler",60],["Ruddy Duck",60],["Loon",30]],
+  "nat-bear": [["Grizzly",10],["Polar Bear",10],["Panda",10,["giant panda"]],["Black Bear",10],["Brown Bear",10],["Sun Bear",30],["Sloth Bear",60],["Spectacled Bear",60],["Moon Bear",60,["asiatic black bear"]],["Kodiak",30],["Spirit Bear",60],["Red Panda",30]],
+  "nat-deer": [["White-Tailed Deer",10,["deer"]],["Reindeer",10,["caribou"]],["Moose",10],["Elk",15],["Gazelle",15],["Impala",30],["Antelope",15],["Kudu",60],["Springbok",60],["Wildebeest",30],["Oryx",60],["Mule Deer",30],["Fallow Deer",60],["Dik-Dik",60],["Okapi",60],["Saiga",85]],
+  "nat-monkey": [["Chimpanzee",10,["chimp"]],["Gorilla",10],["Orangutan",10],["Baboon",15],["Capuchin",30],["Macaque",30],["Mandrill",30],["Howler Monkey",30],["Spider Monkey",30],["Bonobo",30],["Gibbon",30],["Marmoset",60],["Tamarin",60],["Proboscis Monkey",60],["Gelada",85],["Tarsier",60]],
+  "nat-bat": [["Fruit Bat",10,["flying fox"]],["Vampire Bat",10],["Brown Bat",15],["Pipistrelle",60],["Horseshoe Bat",60],["Hammer-Headed Bat",85],["Honduran White Bat",60],["Ghost Bat",85],["Kitti's Hog-Nosed",85,["bumblebee bat"]],["Hoary Bat",85],["Long-Eared Bat",60]],
+  "nat-rodent": [["Mouse",10],["Rat",10],["Squirrel",10],["Hamster",10],["Guinea Pig",10],["Beaver",10],["Capybara",10],["Porcupine",15],["Chinchilla",30],["Gerbil",30],["Marmot",30],["Prairie Dog",30],["Chipmunk",15],["Dormouse",60],["Naked Mole-Rat",60],["Jerboa",85],["Agouti",85]],
+  "nat-marsupial": [["Kangaroo",10],["Koala",10],["Wombat",15],["Opossum",15],["Tasmanian Devil",15],["Wallaby",15],["Quokka",30],["Sugar Glider",30],["Bandicoot",60],["Quoll",60],["Bilby",85],["Numbat",85],["Cuscus",85],["Tree Kangaroo",60]],
+  "nat-canid": [["Gray Wolf",10,["wolf"]],["Red Fox",10,["fox"]],["Coyote",10],["Arctic Fox",15],["Jackal",30],["Dingo",30],["African Wild Dog",30],["Fennec Fox",30],["Maned Wolf",60],["Dhole",85],["Raccoon Dog",60],["Kit Fox",60],["Bat-Eared Fox",85],["Bush Dog",85]],
+  "nat-horse-rel": [["Horse",10],["Zebra",10],["Donkey",10],["Mule",15],["Pony",15],["Mustang",30],["Przewalski's Horse",60],["Wild Ass",60],["Kiang",85],["Onager",85],["Grevy's Zebra",60],["Quagga",85],["Hinny",85]],
+  "nat-butterfly": [["Monarch",10],["Swallowtail",15],["Morpho",30],["Atlas Moth",30],["Luna Moth",30],["Painted Lady",60],["Peacock Butterfly",60],["Cabbage White",60],["Death's-Head Hawkmoth",60],["Owl Butterfly",60],["Glasswing",60],["Rosy Maple Moth",60],["Birdwing",85],["Silkmoth",30]],
+  "nat-beetle": [["Ladybug",10,["ladybird"]],["Dung Beetle",15],["Rhinoceros Beetle",15],["Stag Beetle",30],["Firefly",10],["Scarab",30],["Hercules Beetle",30],["Goliath Beetle",60],["Weevil",60],["June Bug",30],["Click Beetle",60],["Tiger Beetle",60],["Longhorn Beetle",60],["Blister Beetle",85]],
+  "nat-spider": [["Black Widow",10],["Tarantula",10],["Daddy Longlegs",15],["Wolf Spider",15],["Jumping Spider",15],["Orb Weaver",30],["Brown Recluse",30],["Huntsman",30],["Trapdoor Spider",60],["Funnel-Web",60],["Goliath Birdeater",60],["Peacock Spider",60],["Spitting Spider",85]],
+  "nat-ant-bee": [["Honeybee",10,["bee"]],["Bumblebee",10],["Wasp",10],["Hornet",10],["Yellowjacket",15],["Fire Ant",15],["Bullet Ant",30],["Carpenter Ant",30],["Leafcutter Ant",30],["Army Ant",30],["Paper Wasp",60],["Mud Dauber",60],["Velvet Ant",60],["Sweat Bee",85]],
+  "nat-crab": [["Lobster",10],["King Crab",10],["Blue Crab",15],["Hermit Crab",15],["Shrimp",10],["Prawn",15],["Snow Crab",30],["Spider Crab",30],["Fiddler Crab",30],["Mantis Shrimp",30],["Crayfish",15],["Dungeness",30],["Coconut Crab",60],["Horseshoe Crab",30],["Pistol Shrimp",60],["Yeti Crab",85]],
+  "nat-squid": [["Octopus",10],["Giant Squid",15],["Cuttlefish",15],["Squid",10],["Nautilus",30],["Blue-Ringed Octopus",30],["Vampire Squid",60],["Mimic Octopus",60],["Colossal Squid",60],["Dumbo Octopus",60],["Bobtail Squid",60],["Firefly Squid",85],["Blanket Octopus",85]],
+  "nat-jellyfish": [["Moon Jelly",15],["Box Jellyfish",15],["Portuguese Man o' War",30],["Lion's Mane",60],["Sea Nettle",60],["Immortal Jellyfish",60],["Brain Coral",30],["Staghorn Coral",60],["Sea Anemone",15],["Comb Jelly",60],["Cannonball Jelly",85],["Atolla",100]],
+  "nat-fresh-fish": [["Goldfish",10],["Salmon",10],["Trout",10],["Bass",10],["Catfish",10],["Carp",15],["Koi",15],["Pike",30],["Piranha",15],["Perch",30],["Tilapia",15],["Guppy",15],["Betta",15],["Sturgeon",60],["Arapaima",60],["Electric Eel",30],["Gar",60]],
+  "nat-reef-fish": [["Clownfish",10],["Blue Tang",15],["Angelfish",15],["Pufferfish",15],["Parrotfish",30],["Butterflyfish",30],["Damselfish",60],["Lionfish",30],["Mandarinfish",60],["Moorish Idol",60],["Boxfish",60],["Goby",60],["Wrasse",60],["Triggerfish",60],["Surgeonfish",60]],
+  "nat-dinosaur-carn": [["T. Rex",10,["tyrannosaurus","tyrannosaurus rex"]],["Velociraptor",10],["Spinosaurus",15],["Allosaurus",30],["Carnotaurus",30],["Giganotosaurus",30],["Dilophosaurus",30],["Deinonychus",60],["Baryonyx",60],["Therizinosaurus",60],["Albertosaurus",60],["Carcharodontosaurus",85],["Ceratosaurus",60],["Compsognathus",60]],
+  "nat-dinosaur-herb": [["Triceratops",10],["Stegosaurus",10],["Brachiosaurus",10],["Ankylosaurus",15],["Diplodocus",15],["Parasaurolophus",30],["Iguanodon",30],["Apatosaurus",30],["Brontosaurus",15],["Pachycephalosaurus",30],["Styracosaurus",60],["Argentinosaurus",60],["Maiasaura",85],["Corythosaurus",85]],
+  "nat-prehistoric": [["Woolly Mammoth",10,["mammoth"]],["Saber-Toothed Cat",10,["smilodon"]],["Mastodon",30],["Ground Sloth",30,["megatherium"]],["Glyptodon",60],["Dire Wolf",30],["Irish Elk",60],["Indricotherium",85],["Paraceratherium",85],["Short-Faced Bear",60],["Doedicurus",85],["Arsinoitherium",100]],
+  "nat-extinct-bird": [["Dodo",10],["Passenger Pigeon",30],["Moa",30],["Great Auk",60],["Elephant Bird",60],["Haast's Eagle",60],["Terror Bird",60],["Carolina Parakeet",60],["Archaeopteryx",30],["Labrador Duck",85],["Huia",100],["Ivory-Billed Woodpecker",60]],
+  "nat-tree-fruit": [["Apple",10],["Orange",10],["Mango",10],["Banana",10],["Lemon",10],["Cherry",10],["Peach",15],["Pear",15],["Avocado",15],["Coconut",10],["Fig",30],["Pomegranate",30],["Durian",30],["Guava",30],["Lychee",30],["Jackfruit",30],["Persimmon",60],["Loquat",85]],
+  "nat-tree-shade": [["Oak",10],["Maple",10],["Pine",10],["Birch",15],["Willow",15],["Redwood",15],["Cedar",15],["Mahogany",30],["Teak",30],["Eucalyptus",15],["Baobab",30],["Sequoia",30],["Beech",30],["Ash",30],["Elm",30],["Cypress",30],["Sycamore",60]],
+  "nat-flower": [["Rose",10],["Tulip",10],["Sunflower",10],["Daisy",10],["Lily",10],["Orchid",10],["Lotus",15],["Lavender",15],["Dahlia",30],["Peony",30],["Marigold",30],["Hydrangea",30],["Chrysanthemum",30],["Hibiscus",15],["Iris",30],["Daffodil",15],["Bluebell",60],["Edelweiss",60]],
+  "nat-houseplant": [["Monstera",10],["Pothos",15],["Snake Plant",15],["Fiddle Leaf Fig",30],["Peace Lily",15],["Spider Plant",15],["Aloe Vera",10],["Jade Plant",30],["ZZ Plant",30],["Rubber Plant",30],["Calathea",60],["Philodendron",30],["Chinese Evergreen",60],["Boston Fern",30],["English Ivy",30]],
+  "nat-cactus": [["Saguaro",10],["Prickly Pear",15],["Aloe",10],["Jade",30],["Echeveria",30],["Agave",30],["Christmas Cactus",30],["Barrel Cactus",30],["Zebra Haworthia",60],["Burro's Tail",60],["String of Pearls",60],["Lithops",85],["Cholla",60],["Peyote",60]],
+  "nat-mushroom": [["Shiitake",10],["Portobello",10],["Button Mushroom",10],["Morel",30],["Chanterelle",30],["Truffle",15],["Oyster Mushroom",15],["Enoki",30],["Fly Agaric",30],["Lion's Mane",30],["Porcini",30],["Reishi",60],["Cordyceps",60],["Puffball",60],["Shaggy Ink Cap",85]],
+  "nat-herb-med": [["Aloe Vera",10],["Ginger",10],["Turmeric",10],["Chamomile",15],["Echinacea",30],["Ginseng",30],["Lavender",15],["Peppermint",15],["Valerian",60],["Calendula",60],["Ashwagandha",60],["Eucalyptus",30],["St. John's Wort",60],["Elderberry",30],["Milk Thistle",60]],
+  "nat-gemstone": [["Diamond",10],["Ruby",10],["Sapphire",10],["Emerald",10],["Amethyst",15],["Opal",15],["Topaz",15],["Garnet",30],["Aquamarine",30],["Peridot",30],["Turquoise",15],["Jade",15],["Pearl",10],["Tanzanite",60],["Alexandrite",85],["Tourmaline",60],["Onyx",30]],
+  "nat-mineral": [["Quartz",10],["Pyrite",15],["Calcite",30],["Gypsum",30],["Feldspar",30],["Mica",30],["Fluorite",30],["Obsidian",15],["Talc",30],["Malachite",30],["Magnetite",60],["Galena",60],["Halite",60],["Beryl",60],["Corundum",60],["Cinnabar",85]],
+  "nat-rock-type": [["Granite",10],["Basalt",15],["Limestone",15],["Sandstone",15],["Marble",10],["Slate",15],["Shale",30],["Obsidian",15],["Pumice",15],["Gneiss",60],["Schist",60],["Quartzite",60],["Gabbro",85],["Diorite",60],["Andesite",60],["Conglomerate",60]],
+  "nat-cloud": [["Cumulus",10],["Stratus",10],["Cirrus",10],["Cumulonimbus",15],["Nimbostratus",30],["Altocumulus",30],["Altostratus",30],["Stratocumulus",30],["Cirrocumulus",60],["Cirrostratus",60],["Lenticular",60],["Mammatus",60],["Noctilucent",85],["Kelvin-Helmholtz",85]],
+  "nat-weather": [["Rainbow",10],["Lightning",10],["Thunder",10],["Fog",10],["Hail",10],["Sleet",30],["Aurora",15,["northern lights"]],["Heatwave",15],["Drought",15],["Frost",15],["Mirage",30],["Waterspout",60],["Dust Devil",60],["Sun Dog",85],["Ball Lightning",85],["Derecho",85]],
+  "nat-storm": [["Hurricane",10],["Tornado",10],["Typhoon",10],["Blizzard",10],["Cyclone",15],["Thunderstorm",10],["Monsoon",15],["Sandstorm",15],["Derecho",85],["Supercell",30],["Squall",60],["Nor'easter",60],["Haboob",85],["Bomb Cyclone",60]],
+  "nat-biome": [["Desert",10],["Tundra",10],["Rainforest",10],["Savanna",10],["Taiga",15],["Grassland",15],["Temperate Forest",15],["Coral Reef",15],["Swamp",15,["wetland"]],["Alpine",30],["Steppe",60],["Chaparral",60],["Estuary",60],["Kelp Forest",60],["Mangrove",30]],
+  "nat-dog-breed": [["Golden Retriever",10],["Labrador",10],["German Shepherd",10],["Poodle",10],["Bulldog",10],["Beagle",10],["Husky",10],["Corgi",10],["Chihuahua",10],["Dachshund",15],["Pug",15],["Shiba Inu",15],["Border Collie",15],["Rottweiler",15],["Doberman",15],["Dalmatian",15],["Samoyed",30],["Basenji",85]],
+  "nat-cat-breed": [["Siamese",10],["Persian",10],["Maine Coon",10],["British Shorthair",15],["Ragdoll",15],["Bengal",15],["Sphynx",15],["Scottish Fold",30],["Russian Blue",30],["Abyssinian",60],["Calico",10],["Tabby",10],["Burmese",30],["Norwegian Forest",60],["Savannah",60],["Manx",60]],
+  "nat-horse-breed": [["Arabian",10],["Thoroughbred",10],["Clydesdale",15],["Quarter Horse",15],["Friesian",30],["Appaloosa",30],["Mustang",15],["Shetland",15],["Andalusian",30],["Shire",30],["Morgan",60],["Lipizzan",60],["Percheron",60],["Icelandic",60],["Akhal-Teke",85]],
+  "nat-farm-animal": [["Cow",10],["Pig",10],["Chicken",10],["Sheep",10],["Goat",10],["Horse",10],["Duck",10],["Turkey",15],["Goose",15],["Donkey",15],["Alpaca",30],["Llama",30],["Rabbit",15],["Rooster",15],["Water Buffalo",30],["Yak",60]],
+  "nat-deep-sea": [["Anglerfish",10],["Giant Squid",15],["Blobfish",15],["Vampire Squid",30],["Goblin Shark",30],["Coelacanth",60],["Giant Isopod",60],["Oarfish",60],["Gulper Eel",60],["Viperfish",60],["Dragonfish",60],["Barreleye",60],["Yeti Crab",60],["Frilled Shark",60]],
+  "nat-desert-animal": [["Camel",10],["Fennec Fox",15],["Scorpion",10],["Rattlesnake",15],["Meerkat",15],["Roadrunner",30],["Gila Monster",30],["Sidewinder",60],["Jerboa",60],["Addax",85],["Oryx",60],["Thorny Devil",85],["Horned Lizard",60],["Desert Tortoise",30],["Kangaroo Rat",60]],
+  "nat-arctic-animal": [["Polar Bear",10],["Arctic Fox",10],["Walrus",10],["Reindeer",10,["caribou"]],["Snowy Owl",15],["Musk Ox",30],["Beluga",15],["Narwhal",15],["Arctic Hare",30],["Lemming",30],["Harp Seal",30],["Wolverine",30],["Ptarmigan",85],["Greenland Shark",60]],
+  "nat-rainforest": [["Jaguar",10],["Sloth",10],["Toucan",10],["Tree Frog",10],["Orangutan",15],["Macaw",15],["Tapir",30],["Capybara",15],["Anaconda",15],["Harpy Eagle",60],["Okapi",60],["Piranha",15],["Leafcutter Ant",30],["Kinkajou",85],["Cassowary",60]],
+  "nat-nocturnal": [["Owl",10],["Bat",10],["Raccoon",10],["Hedgehog",15],["Badger",15],["Opossum",15],["Moth",10],["Firefly",15],["Tarsier",60],["Aye-Aye",60],["Loris",60],["Kinkajou",85],["Kiwi",30],["Sugar Glider",30],["Bushbaby",60]],
+  "nat-venomous": [["King Cobra",10],["Black Widow",10],["Box Jellyfish",15],["Blue-Ringed Octopus",30],["Rattlesnake",10],["Inland Taipan",60],["Cone Snail",60],["Stonefish",60],["Platypus",30],["Scorpion",10],["Gila Monster",30],["Lionfish",30],["Funnel-Web Spider",60],["Pufferfish",15]],
+  "nat-migratory": [["Monarch Butterfly",10],["Arctic Tern",30],["Wildebeest",15],["Humpback Whale",15],["Canada Goose",15],["Salmon",10],["Caribou",15],["Leatherback Turtle",30],["Bar-Tailed Godwit",85],["Sooty Shearwater",85],["Swallow",30],["Locust",30],["Eel",30]],
+  "nat-camo": [["Chameleon",10],["Octopus",10],["Cuttlefish",15],["Stick Insect",15],["Snow Leopard",15],["Arctic Fox",15],["Leaf-Tailed Gecko",60],["Stonefish",60],["Potoo",60],["Owl",15],["Flounder",30],["Dead Leaf Mantis",60],["Seadragon",60]],
+  "nat-herbivore": [["Elephant",10],["Giraffe",10],["Hippopotamus",10,["hippo"]],["Rhinoceros",10,["rhino"]],["Bison",15],["Zebra",10],["Cow",10],["Horse",10],["Moose",15],["Gorilla",15],["Panda",15],["Kangaroo",10],["Manatee",30],["Tapir",60]],
+  "nat-carnivore": [["Lion",10],["Tiger",10],["Wolf",10],["Grizzly Bear",15],["Cheetah",10],["Jaguar",15],["Leopard",10],["Hyena",15],["Wolverine",30],["Tasmanian Devil",30],["Komodo Dragon",15],["Fossa",85],["Clouded Leopard",60]],
+  "nat-scavenger": [["Vulture",10],["Hyena",10],["Crow",10],["Raccoon",10],["Jackal",30],["Condor",30],["Crab",15],["Dung Beetle",30],["Marabou Stork",85],["Opossum",15],["Wolverine",30],["Burying Beetle",85]],
+  "nat-fossil-site": [["Trilobite",15],["Ammonite",15],["Archaeopteryx",30],["Tyrannosaurus",10],["Mammoth",10],["Lucy",30],["Tiktaalik",85],["Hallucigenia",85],["Anomalocaris",85],["Dunkleosteus",60],["Meganeura",85],["Megalodon",15]],
+  "nat-sea-plant": [["Kelp",10],["Nori",15],["Wakame",30],["Sargassum",60],["Sea Lettuce",60],["Water Lily",10],["Lotus",15],["Cattail",30],["Duckweed",60],["Mangrove",30],["Seagrass",30],["Spirulina",30],["Irish Moss",60]],
+  "sci-element-metal": [["Gold",10],["Silver",10],["Iron",10],["Copper",10],["Aluminum",10,["aluminium"]],["Titanium",15],["Zinc",15],["Nickel",15],["Lead",15],["Tin",15],["Platinum",15],["Cobalt",30],["Tungsten",30],["Mercury",15],["Uranium",30],["Lithium",30],["Gallium",60],["Osmium",85],["Rhenium",100]],
+  "sci-element-gas": [["Oxygen",10],["Hydrogen",10],["Nitrogen",10],["Helium",10],["Neon",10],["Argon",15],["Chlorine",15],["Fluorine",30],["Krypton",30],["Xenon",30],["Radon",60],["Oganesson",85]],
+  "sci-molecule": [["Water",10,["h2o"]],["Carbon Dioxide",10,["co2"]],["Glucose",15],["Methane",15],["Ethanol",15],["Ammonia",15],["Salt",10,["nacl","sodium chloride"]],["Ozone",30],["Caffeine",15],["Benzene",30],["Sucrose",30],["Dopamine",30],["Acetone",30],["Urea",60],["Aspirin",30]],
+  "sci-acid": [["Sulfuric Acid",10],["Hydrochloric Acid",10,["hcl"]],["Nitric Acid",30],["Citric Acid",15],["Acetic Acid",15,["vinegar"]],["Lactic Acid",30],["Phosphoric Acid",60],["Sodium Hydroxide",30],["Ammonia",15],["Baking Soda",15],["Bleach",15],["Carbonic Acid",60],["Hydrofluoric Acid",60]],
+  "sci-organ": [["Heart",10],["Brain",10],["Lungs",10],["Liver",10],["Kidney",10],["Stomach",10],["Skin",10],["Spleen",30],["Pancreas",15],["Gallbladder",30],["Bladder",15],["Intestine",15],["Thymus",85],["Appendix",30]],
+  "sci-bone": [["Femur",10],["Skull",10],["Rib",10],["Spine",10,["vertebra"]],["Pelvis",15],["Humerus",15],["Tibia",15],["Fibula",30],["Radius",30],["Ulna",30],["Clavicle",30,["collarbone"]],["Scapula",30],["Patella",30,["kneecap"]],["Sternum",30],["Mandible",30],["Stapes",85]],
+  "sci-muscle": [["Bicep",10,["biceps"]],["Tricep",10,["triceps"]],["Quadriceps",15,["quads"]],["Hamstring",15],["Gluteus Maximus",15,["glutes"]],["Deltoid",30],["Pectoral",15,["pecs"]],["Calf",10,["gastrocnemius"]],["Abs",10,["rectus abdominis"]],["Trapezius",30],["Latissimus Dorsi",60],["Masseter",85],["Sartorius",85]],
+  "sci-brain-part": [["Cerebellum",15],["Cerebrum",15],["Frontal Lobe",15],["Temporal Lobe",30],["Parietal Lobe",30],["Occipital Lobe",30],["Hippocampus",30],["Amygdala",30],["Brainstem",15],["Thalamus",60],["Hypothalamus",60],["Corpus Callosum",60],["Medulla",60],["Pons",85]],
+  "sci-cell-part": [["Nucleus",10],["Mitochondria",10],["Ribosome",15],["Cell Membrane",10],["Cytoplasm",15],["Cell Wall",15],["Chloroplast",15],["Golgi Apparatus",30],["Lysosome",30],["Vacuole",30],["Endoplasmic Reticulum",30,["er"]],["Centriole",60],["Peroxisome",85]],
+  "sci-vitamin": [["Vitamin C",10],["Vitamin D",10],["Vitamin A",10],["Vitamin B12",15],["Vitamin E",15],["Vitamin K",30],["Iron",10],["Calcium",10],["Zinc",15],["Magnesium",15],["Potassium",15],["Folate",60],["Niacin",60],["Biotin",30],["Selenium",60]],
+  "sci-hormone": [["Adrenaline",10,["epinephrine"]],["Insulin",10],["Testosterone",10],["Estrogen",10],["Dopamine",15],["Serotonin",15],["Melatonin",15],["Cortisol",15],["Oxytocin",30],["Glucagon",60],["Progesterone",30],["Thyroxine",60],["Ghrelin",85],["Leptin",85]],
+  "sci-disease": [["Diabetes",10],["Asthma",10],["Flu",10,["influenza"]],["Malaria",15],["Alzheimer's",15],["Parkinson's",30],["Arthritis",15],["Cancer",10],["Tuberculosis",30],["Measles",30],["Polio",30],["Scurvy",30],["Rickets",60],["Epilepsy",30],["Hemophilia",60]],
+  "sci-vaccine": [["Penicillin",10],["Amoxicillin",30],["Ibuprofen",15],["Insulin",15],["Aspirin",10],["MMR",30],["Polio Vaccine",15],["Smallpox Vaccine",30],["Tetanus",15],["Streptomycin",60],["Tetracycline",60],["Vancomycin",85],["Erythromycin",85],["Azithromycin",60]],
+  "sci-constellation": [["Orion",10],["Ursa Major",10,["big dipper"]],["Ursa Minor",15],["Cassiopeia",15],["Scorpius",15],["Leo",10],["Taurus",10],["Gemini",10],["Aries",15],["Virgo",15],["Aquarius",15],["Pisces",15],["Cygnus",30],["Draco",30],["Lyra",60],["Andromeda",15],["Cetus",85]],
+  "sci-star": [["Sun",10],["Polaris",10,["north star"]],["Sirius",10],["Betelgeuse",15],["Vega",30],["Rigel",30],["Alpha Centauri",15],["Proxima Centauri",30],["Antares",30],["Arcturus",60],["Aldebaran",60],["Spica",60],["Altair",60],["Deneb",60],["Canopus",60],["Fomalhaut",85]],
+  "sci-galaxy": [["Milky Way",10],["Andromeda",10],["Triangulum",30],["Whirlpool Galaxy",30],["Sombrero Galaxy",30],["Orion Nebula",15],["Crab Nebula",30],["Eagle Nebula",30],["Carina Nebula",60],["Ring Nebula",60],["Pinwheel Galaxy",60],["Large Magellanic Cloud",60],["Horsehead Nebula",60]],
+  "sci-exoplanet": [["Pluto",10],["Ceres",30],["Eris",30],["Makemake",60],["Haumea",60],["Vesta",60],["Pallas",85],["Bennu",60],["Halley's Comet",15],["Kepler-186f",85],["TRAPPIST-1e",85],["Proxima b",60],["51 Pegasi b",85]],
+  "sci-spacecraft": [["Voyager 1",10,["voyager"]],["Hubble",10],["James Webb",10,["jwst"]],["Curiosity",15],["Perseverance",15],["Apollo 11",10],["Cassini",30],["New Horizons",30],["Juno",30],["Pioneer 10",60],["Rosetta",60],["Spitzer",85],["Kepler",30],["Chandra",60]],
+  "sci-astronaut": [["Neil Armstrong",10],["Buzz Aldrin",10],["Yuri Gagarin",10],["Sally Ride",15],["Chris Hadfield",30],["John Glenn",15],["Valentina Tereshkova",30],["Michael Collins",30],["Alan Shepard",30],["Mae Jemison",30],["Scott Kelly",30],["Buzz Lightyear",100],["Alexei Leonov",60],["Kalpana Chawla",60]],
+  "sci-space-agency": [["NASA",10],["SpaceX",10],["ESA",15],["Blue Origin",15],["Roscosmos",30],["ISRO",30],["JAXA",30],["CNSA",60],["Rocket Lab",30],["Virgin Galactic",30],["Boeing",15],["Lockheed Martin",30],["CSA",60],["United Launch Alliance",60]],
+  "sci-scientist": [["Albert Einstein",10,["einstein"]],["Isaac Newton",10,["newton"]],["Marie Curie",10],["Nikola Tesla",10],["Charles Darwin",10],["Galileo",10],["Stephen Hawking",10],["Ada Lovelace",15],["Alan Turing",15],["Rosalind Franklin",30],["Carl Sagan",30],["Richard Feynman",30],["Niels Bohr",30],["Michael Faraday",30]],
+  "sci-physicist": [["Albert Einstein",10],["Isaac Newton",10],["Nikola Tesla",10],["Stephen Hawking",10],["Richard Feynman",15],["Niels Bohr",30],["Max Planck",30],["Erwin Schrodinger",30],["Werner Heisenberg",30],["James Clerk Maxwell",30],["Paul Dirac",60],["Enrico Fermi",60],["Michael Faraday",30]],
+  "sci-chemist": [["Marie Curie",10],["Dmitri Mendeleev",15],["Antoine Lavoisier",30],["Linus Pauling",60],["Robert Boyle",60],["John Dalton",30],["Rosalind Franklin",30],["Alfred Nobel",15],["Fritz Haber",60],["Glenn Seaborg",85],["Svante Arrhenius",85]],
+  "sci-biologist": [["Charles Darwin",10],["Gregor Mendel",15],["Louis Pasteur",15],["Jane Goodall",15],["Rosalind Franklin",30],["Rachel Carson",30],["Carl Linnaeus",30],["James Watson",30],["Francis Crick",30],["Alexander Fleming",30],["David Attenborough",15],["Barbara McClintock",85]],
+  "sci-math": [["Pythagoras",10],["Euclid",15],["Isaac Newton",10],["Carl Friedrich Gauss",30,["gauss"]],["Leonhard Euler",30,["euler"]],["Alan Turing",15],["Ada Lovelace",15],["Fibonacci",15],["Archimedes",15],["Srinivasa Ramanujan",60],["Blaise Pascal",30],["Rene Descartes",30],["Kurt Godel",85]],
+  "sci-math-concept": [["Pythagorean Theorem",10],["Pi",10],["Calculus",10],["Prime Number",10],["Fibonacci Sequence",15],["Quadratic Formula",15],["Probability",10],["Derivative",15],["Integral",15],["Matrix",15],["Fractal",30],["Fermat's Last Theorem",60],["Fourier Transform",60],["Bayes' Theorem",60]],
+  "sci-geometry": [["Circle",10],["Square",10],["Triangle",10],["Rectangle",10],["Cube",10],["Sphere",10],["Cylinder",10],["Cone",10],["Pyramid",10],["Hexagon",15],["Octagon",15],["Pentagon",15],["Trapezoid",15],["Dodecahedron",60],["Torus",60],["Icosahedron",85]],
+  "sci-unit": [["Meter",10,["metre"]],["Kilogram",10],["Second",10],["Liter",10,["litre"]],["Celsius",10],["Fahrenheit",10],["Kelvin",15],["Newton",15],["Joule",15],["Watt",10],["Volt",10],["Ampere",15,["amp"]],["Ohm",30],["Hertz",15],["Pascal",30],["Light Year",15],["Parsec",60]],
+  "sci-physics-law": [["Gravity",10],["Friction",10],["Inertia",15],["Momentum",15],["Ohm's Law",15],["Newton's First Law",15],["Relativity",10],["Thermodynamics",15],["Magnetism",10],["Boyle's Law",30],["Hooke's Law",30],["Snell's Law",60],["Bernoulli's Principle",60]],
+  "sci-particle": [["Proton",10],["Neutron",10],["Electron",10],["Photon",15],["Quark",30],["Neutrino",30],["Gluon",60],["Boson",30,["higgs boson"]],["Positron",60],["Muon",60],["Tau",85],["Graviton",85],["Pion",85]],
+  "sci-wave": [["Radio Wave",10,["radio"]],["Microwave",10],["Infrared",10],["Visible Light",10],["Ultraviolet",10,["uv"]],["X-Ray",10],["Gamma Ray",10],["Terahertz",85]],
+  "sci-prog-lang": [["Python",10],["JavaScript",10,["js"]],["Java",10],["C++",10],["C#",15],["HTML",10],["CSS",10],["TypeScript",15],["Go",30,["golang"]],["Rust",30],["Swift",30],["Kotlin",30],["Ruby",30],["PHP",15],["SQL",15],["Haskell",85],["Lua",60]],
+  "sci-os": [["Windows",10],["macOS",10,["macos","osx"]],["Linux",10],["Android",10],["iOS",10],["Ubuntu",15],["ChromeOS",15],["Debian",30],["Fedora",60],["Arch Linux",60],["FreeBSD",60],["MS-DOS",30],["Symbian",85],["TempleOS",100]],
+  "sci-browser": [["Chrome",10,["google chrome"]],["Safari",10],["Firefox",10],["Edge",10],["Opera",15],["Brave",30],["Arc",60],["Vivaldi",60],["DuckDuckGo",30],["Internet Explorer",15],["Tor",30],["Netscape",60],["Mosaic",85]],
+  "sci-social-app": [["Instagram",10],["TikTok",10],["YouTube",10],["X",10,["twitter"]],["Facebook",10],["Snapchat",10],["Reddit",10],["LinkedIn",10],["Discord",10],["Pinterest",15],["Tumblr",30],["Twitch",15],["Bluesky",60],["Mastodon",85],["Threads",30]],
+  "sci-software": [["Photoshop",10],["Excel",10],["Word",10],["PowerPoint",10],["Blender",15],["Figma",15],["Notion",15],["Slack",15],["VS Code",15],["Premiere Pro",30],["Illustrator",30],["Ableton Live",30],["FL Studio",30],["Audacity",30],["Obsidian",60],["GIMP",60]],
+  "sci-hardware": [["CPU",10,["processor"]],["GPU",10,["graphics card"]],["RAM",10,["memory"]],["SSD",10],["Hard Drive",10,["hdd"]],["Motherboard",10],["Power Supply",15,["psu"]],["Fan",10],["Heat Sink",30],["Network Card",30],["Sound Card",30],["Thermal Paste",30],["BIOS Chip",85]],
+  "sci-protocol": [["HTTP",10],["HTTPS",10],["FTP",15],["TCP",15],["UDP",30],["SSH",30],["DNS",15],["IP",10],["PDF",10],["JPEG",10,["jpg"]],["PNG",10],["MP3",10],["MP4",10],["GIF",10],["JSON",15],["XML",30],["SMTP",60]],
+  "sci-database": [["MySQL",15],["PostgreSQL",15],["MongoDB",30],["SQLite",30],["Redis",30],["Firebase",30],["Supabase",30],["AWS",10],["Google Cloud",15],["Azure",15],["Oracle",15],["Cloudflare",30],["Snowflake",60],["Cassandra",85]],
+  "sci-robot": [["ChatGPT",10],["Gemini",10],["R2-D2",10],["C-3PO",10],["WALL-E",10],["Terminator",10],["Roomba",10],["Optimus Prime",10],["HAL 9000",30],["Boston Dynamics Spot",30,["spot"]],["ASIMO",30],["Siri",10],["Alexa",10],["Claude",15],["Midjourney",30]],
+  "sci-phone-brand": [["Apple",10,["iphone"]],["Samsung",10],["Google",10,["pixel"]],["Xiaomi",15],["OnePlus",15],["Sony",15],["Huawei",15],["Motorola",15],["Nokia",10],["OPPO",30],["Vivo",30],["Realme",60],["Nothing",60],["Asus",30],["HTC",60],["BlackBerry",30]],
+  "sci-console": [["PlayStation",10,["ps5","ps4"]],["Xbox",10],["Nintendo Switch",10,["switch"]],["Wii",10],["Game Boy",10],["N64",15],["SNES",15],["NES",15],["PlayStation 2",10,["ps2"]],["Steam Deck",15],["Sega Genesis",30],["Dreamcast",60],["Atari 2600",30],["GameCube",15],["PSP",15]],
+  "sci-camera-brand": [["Canon",10],["Nikon",10],["Sony",10],["Fujifilm",15,["fuji"]],["Leica",30],["Panasonic",30,["lumix"]],["Olympus",30],["Pentax",60],["Hasselblad",60],["GoPro",15],["Kodak",10],["Polaroid",15],["Sigma",60],["Tamron",60]],
+  "sci-audio-brand": [["Sony",10],["Bose",10],["Apple",10,["airpods"]],["JBL",10],["Sennheiser",15],["Beats",10],["Marshall",15],["Audio-Technica",30],["Skullcandy",15],["Sonos",30],["Yamaha",15],["Shure",30],["Bang & Olufsen",60],["Focal",85],["Beyerdynamic",60]],
+  "sci-lab-tool": [["Microscope",10],["Beaker",10],["Test Tube",10],["Bunsen Burner",15],["Pipette",15],["Petri Dish",15],["Graduated Cylinder",30],["Erlenmeyer Flask",30],["Centrifuge",30],["Spectrometer",60],["Autoclave",60],["Mortar and Pestle",30],["Scales",15],["Thermometer",10]],
+  "sci-energy": [["Solar",10],["Wind",10],["Hydroelectric",10,["hydro"]],["Geothermal",15],["Tidal",30],["Biomass",30],["Wave Energy",60],["Nuclear",15],["Hydrogen Fuel",30]],
+  "sci-battery": [["Lithium-Ion",10],["AA",10],["AAA",10],["9V",15],["USB-C",10],["Lightning",15],["Qi",30],["MagSafe",15],["CR2032",30],["Lead-Acid",30],["NiMH",60],["Solid-State",60],["Alkaline",15]],
+  "sci-sensor": [["Infrared",15],["Ultrasonic",30],["Accelerometer",30],["Gyroscope",15],["Thermometer",10],["Barometer",30],["LDR",60],["Microphone",10],["LiDAR",30],["Proximity Sensor",30],["Hall Effect",85],["Piezoelectric",85]],
+  "sci-invention": [["Internet",10],["Airplane",10],["Television",10],["Computer",10],["Smartphone",10],["Antibiotics",15],["Penicillin",15],["Microwave",10],["GPS",15],["Transistor",30],["Laser",15],["MRI",30],["Velcro",30],["Post-it Note",30]],
+  "sci-invention-old": [["Wheel",10],["Printing Press",10],["Lightbulb",10],["Telephone",10],["Steam Engine",10],["Compass",10],["Gunpowder",15],["Paper",10],["Telescope",15],["Microscope",15],["Telegraph",30],["Bicycle",15],["Sewing Machine",30],["Cotton Gin",60]],
+  "sci-medical-tool": [["Stethoscope",10],["Thermometer",10],["X-Ray",10],["MRI",15],["CT Scan",15],["Defibrillator",15],["Ultrasound",15],["Syringe",10],["Blood Pressure Cuff",15],["Pulse Oximeter",30],["Otoscope",60],["EKG",30,["ecg"]],["Scalpel",15],["Spirometer",85]],
+  "sci-genetics": [["DNA",10],["RNA",10],["Gene",10],["Chromosome",10],["Mutation",10],["Allele",30],["CRISPR",15],["Double Helix",15],["Genome",15],["Mitosis",15],["Meiosis",15],["Phenotype",30],["Genotype",30],["Epigenetics",60],["Telomere",60]],
+  "sci-ecology": [["Ecosystem",10],["Food Chain",10],["Carbon Footprint",10],["Greenhouse Effect",10],["Biodiversity",15],["Photosynthesis",10],["Deforestation",15],["Ozone Layer",15],["Habitat",10],["Keystone Species",60],["Eutrophication",85],["Biome",15],["Symbiosis",30]],
+  "sci-geology": [["Jurassic",10],["Cretaceous",15],["Triassic",15],["Pleistocene",30],["Holocene",30],["Cambrian",30],["Devonian",60],["Carboniferous",60],["Permian",60],["Eocene",60],["Miocene",60],["Anthropocene",30],["Precambrian",30]],
+  "sci-astronomy-term": [["Black Hole",10],["Supernova",10],["Eclipse",10],["Comet",10],["Meteor",10],["Asteroid",10],["Nebula",15],["Pulsar",30],["Quasar",30],["Event Horizon",30],["Redshift",60],["Dark Matter",15],["White Dwarf",30],["Neutron Star",30]],
+  "sci-aircraft": [["Boeing 747",10],["Airbus A380",15],["Concorde",10],["F-16",15],["F-22",30],["SR-71 Blackbird",30],["Cessna 172",30],["Wright Flyer",15],["Spitfire",15],["B-2 Spirit",30],["Boeing 777",15],["A320",30],["Antonov An-225",60]],
+  "sci-car-part": [["Engine",10],["Transmission",10],["Radiator",15],["Alternator",30],["Brake Pad",10],["Spark Plug",15],["Exhaust",10],["Piston",15],["Catalytic Converter",30],["Axle",15],["Suspension",15],["Turbocharger",30],["Carburetor",30],["Clutch",15]],
+  "sci-bridge-type": [["Suspension",10],["Arch",10],["Truss",15],["Beam",15],["Cable-Stayed",30],["Cantilever",30],["Drawbridge",15],["Pontoon",60],["Dome",15],["Skyscraper",10],["Tunnel",10],["Viaduct",30],["Dam",10]],
+  "sci-circuit": [["Resistor",10],["Capacitor",10],["Transistor",15],["Diode",15],["LED",10],["Inductor",30],["Battery",10],["Switch",10],["Fuse",15],["Relay",30],["Potentiometer",60],["IC Chip",30],["MOSFET",60]],
+  "sci-cipher": [["Caesar Cipher",15],["Enigma",15],["RSA",30],["AES",30],["SHA-256",30],["Firewall",10],["VPN",10],["Encryption",10],["Phishing",10],["Two-Factor Auth",15,["2fa"]],["Zero-Knowledge Proof",85],["Public Key",30],["Diffie-Hellman",85]],
+  "sci-open-source": [["Linux",10],["Git",10],["Python",10],["Blender",15],["Firefox",10],["VS Code",15],["VLC",15],["GIMP",30],["Obsidian",30],["Audacity",30],["WordPress",15],["Kubernetes",30],["Docker",15],["PostgreSQL",30],["FFmpeg",60]],
+  "sci-storage": [["SSD",10],["Hard Drive",10,["hdd"]],["USB Flash Drive",10],["SD Card",10],["Floppy Disk",10],["CD",10],["DVD",10],["Blu-ray",15],["Cassette Tape",15],["Vinyl Record",15],["NVMe",30],["Magnetic Tape",60],["Punch Card",60]],
+  "sci-display": [["OLED",10],["LCD",10],["LED",10],["AMOLED",15],["Plasma",30],["CRT",15],["E-Ink",30],["Mini-LED",30],["MicroLED",60],["QLED",15],["IPS",30],["TN",60],["Retina",30]],
+  "sci-satellite": [["ISS",10,["international space station"]],["Hubble",10],["James Webb",10],["Sputnik",10],["Starlink",10],["Tiangong",30],["GPS",10],["Voyager",15],["Galileo",30],["Landsat",60],["Mir",30],["Skylab",30],["GOES",85]],
+  "cul-movie-90s": [["Titanic",10],["Jurassic Park",10],["Pulp Fiction",10],["The Matrix",10],["Forrest Gump",10],["The Lion King",10],["Fight Club",15],["Goodfellas",15],["Toy Story",10],["The Shawshank Redemption",10,["shawshank"]],["Se7en",30,["seven"]],["Fargo",30],["The Truman Show",30],["Heat",60],["Magnolia",85],["Chungking Express",85],["La Haine",85],["Dark City",100]],
+  "cul-movie-00s": [["The Dark Knight",10,["dark knight"]],["Avatar",10],["Shrek",10],["Finding Nemo",10],["Gladiator",10],["Spirited Away",15],["Lord of the Rings",10,["lotr","fellowship of the ring"]],["Inception",15],["Iron Man",10],["No Country for Old Men",30],["Ratatouille",15],["WALL-E",15],["Slumdog Millionaire",30],["Pan's Labyrinth",60],["Eternal Sunshine",60],["In the Mood for Love",60],["Oldboy",60],["Primer",100]],
+  "cul-movie-10s": [["Avengers: Endgame",10,["endgame"]],["Frozen",10],["Interstellar",10],["Parasite",15],["Joker",10],["Black Panther",10],["La La Land",15],["Get Out",15],["Mad Max: Fury Road",30,["mad max"]],["Whiplash",30],["Spider-Verse",15,["into the spider-verse"]],["Her",30],["Arrival",30],["Moonlight",60],["Blade Runner 2049",30],["The Social Network",30],["Burning",85],["Shoplifters",85]],
+  "cul-movie-20s": [["Oppenheimer",10],["Barbie",10],["Dune",10],["Everything Everywhere All at Once",15,["eeaao"]],["Spider-Man: No Way Home",10,["no way home"]],["Top Gun: Maverick",15],["The Batman",15],["Inside Out 2",15],["Avatar: The Way of Water",15],["Deadpool & Wolverine",15],["Poor Things",60],["Past Lives",60],["Anatomy of a Fall",60],["Godzilla Minus One",30],["The Zone of Interest",85],["Aftersun",85],["Decision to Leave",85]],
+  "cul-oscar-pic": [["Titanic",10],["Oppenheimer",10],["Parasite",15],["Forrest Gump",10],["The Godfather",10,["godfather"]],["Gladiator",10],["Schindler's List",15],["Everything Everywhere All at Once",15,["eeaao"]],["Green Book",30],["Moonlight",30],["Spotlight",60],["Birdman",60],["Argo",30],["The Departed",30],["Rocky",10],["Casablanca",15],["Nomadland",60],["CODA",60],["Anora",60]],
+  "cul-animated-film": [["Toy Story",10],["The Lion King",10],["Frozen",10],["Shrek",10],["Finding Nemo",10],["Spirited Away",15],["Up",10],["Inside Out",10],["WALL-E",15],["Ratatouille",15],["Coco",15],["Kung Fu Panda",10],["How to Train Your Dragon",15],["Akira",30],["The Iron Giant",30],["Spider-Verse",15],["Persepolis",85],["Wolfwalkers",85]],
+  "cul-horror-film": [["The Shining",10],["Halloween",10],["The Exorcist",10],["Scream",10],["A Nightmare on Elm Street",15],["It",10],["Get Out",15],["Hereditary",30],["Midsommar",30],["The Conjuring",15],["Psycho",15],["Jaws",10],["The Ring",30],["Blair Witch Project",30],["A Quiet Place",15],["Alien",15],["Train to Busan",30],["The Lighthouse",60],["Noroi",100]],
+  "cul-scifi-film": [["Star Wars",10],["The Matrix",10],["Interstellar",10],["Blade Runner",15],["Alien",15],["Inception",10],["Dune",10],["Back to the Future",10],["E.T.",10,["et"]],["Terminator 2",15,["terminator"]],["2001: A Space Odyssey",30],["Arrival",30],["Ex Machina",30],["District 9",30],["Jurassic Park",10],["Gravity",30],["Gattaca",60],["Solaris",85],["Stalker",85]],
+  "cul-comedy-film": [["Superbad",10],["The Hangover",10,["hangover"]],["Home Alone",10],["Step Brothers",15],["Mean Girls",10],["White Chicks",15],["Rush Hour",15],["Shaun of the Dead",30],["Hot Fuzz",30],["Monty Python and the Holy Grail",30,["monty python"]],["Groundhog Day",30],["Dumb and Dumber",15],["Borat",30],["Bridesmaids",30],["Tropic Thunder",30],["The Grand Budapest Hotel",30],["Palm Springs",60],["In Bruges",60]],
+  "cul-tv-sitcom": [["Friends",10],["The Office",10],["Brooklyn Nine-Nine",15,["b99"]],["Modern Family",15],["How I Met Your Mother",15,["himym"]],["The Big Bang Theory",10],["Seinfeld",15],["Parks and Recreation",30,["parks and rec"]],["Community",30],["Arrested Development",30],["New Girl",30],["Schitt's Creek",30],["Ted Lasso",30],["It's Always Sunny",30],["Frasier",60],["Peep Show",85],["Derry Girls",60]],
+  "cul-tv-drama": [["Breaking Bad",10],["Game of Thrones",10,["got"]],["Stranger Things",10],["Better Call Saul",15],["The Sopranos",15],["The Wire",30],["Succession",15],["Peaky Blinders",15],["The Last of Us",15],["Mad Men",30],["Chernobyl",30],["Severance",30],["Lost",15],["Sherlock",15],["True Detective",30],["Dark",30],["The Bear",15],["Mr. Robot",60],["Twin Peaks",60]],
+  "cul-tv-reality": [["Survivor",10],["Keeping Up with the Kardashians",10,["kardashians"]],["The Bachelor",10],["MasterChef",10],["Hell's Kitchen",15],["American Idol",10],["The Voice",10],["Shark Tank",15],["Big Brother",15],["RuPaul's Drag Race",30,["drag race"]],["Love Island",15],["Physical: 100",30],["Running Man",15],["The Amazing Race",30],["Great British Bake Off",30,["gbbo"]],["Top Chef",60],["Taskmaster",60],["Single's Inferno",30]],
+  "cul-cartoon": [["SpongeBob SquarePants",10,["spongebob"]],["Tom and Jerry",10],["Scooby-Doo",10],["Looney Tunes",10],["The Simpsons",10],["Adventure Time",15],["Regular Show",15],["Avatar: The Last Airbender",10,["atla"]],["Ben 10",10],["Powerpuff Girls",15],["Phineas and Ferb",15],["Gravity Falls",15],["Dexter's Laboratory",30],["Courage the Cowardly Dog",30],["Ed, Edd n Eddy",60],["Samurai Jack",60],["Gargoyles",85]],
+  "cul-anime-shonen": [["Naruto",10],["One Piece",10],["Dragon Ball Z",10,["dragon ball","dbz"]],["Attack on Titan",10,["aot"]],["Demon Slayer",10,["kimetsu no yaiba"]],["Jujutsu Kaisen",10,["jjk"]],["My Hero Academia",10,["mha"]],["Hunter x Hunter",15,["hxh"]],["Bleach",15],["Death Note",10],["Fullmetal Alchemist",15,["fmab"]],["Chainsaw Man",15],["Haikyuu!!",30,["haikyuu"]],["Gintama",30],["JoJo's Bizarre Adventure",15,["jojo"]],["Blue Lock",15],["Dandadan",30],["Yu Yu Hakusho",60]],
+  "cul-anime-film": [["Spirited Away",10],["Your Name",10,["kimi no na wa"]],["Howl's Moving Castle",15],["Princess Mononoke",15],["My Neighbor Totoro",10,["totoro"]],["A Silent Voice",15],["Akira",30],["Weathering With You",30],["Suzume",30],["Grave of the Fireflies",30],["Kiki's Delivery Service",30],["Ponyo",30],["Perfect Blue",60],["Paprika",60],["Ghost in the Shell",60],["The Boy and the Heron",30],["Redline",85],["Belladonna of Sadness",100]],
+  "cul-anime-studio": [["Studio Ghibli",10,["ghibli"]],["MAPPA",10],["Ufotable",15],["Toei Animation",15,["toei"]],["Madhouse",15],["Bones",30],["Kyoto Animation",30,["kyoani"]],["Wit Studio",30],["Trigger",30],["A-1 Pictures",30],["Pierrot",30],["Sunrise",60],["Production I.G",60],["CloverWorks",30],["Shaft",60],["Gainax",60],["Science SARU",60],["CoMix Wave Films",85]],
+  "cul-manga": [["One Piece",10],["Naruto",10],["Dragon Ball",10],["Attack on Titan",10],["Berserk",15],["Death Note",10],["Jujutsu Kaisen",15],["Chainsaw Man",15],["Vagabond",30],["Vinland Saga",30],["Monster",30],["Slam Dunk",30],["Oyasumi Punpun",60,["goodnight punpun"]],["20th Century Boys",60],["Kingdom",60],["Tokyo Ghoul",15],["Kagurabachi",30],["Akira",30],["Pluto",85]],
+  "cul-superhero": [["Spider-Man",10,["spiderman"]],["Batman",10],["Superman",10],["Iron Man",10],["Captain America",10],["Wonder Woman",10],["Thor",10],["Hulk",10],["Wolverine",15],["Black Panther",15],["Deadpool",10],["Flash",15,["the flash"]],["Green Lantern",30],["Daredevil",30],["Doctor Strange",15],["Invincible",30],["Spawn",60],["Moon Knight",30],["Hellboy",60],["Nightwing",30]],
+  "cul-comic-book": [["Marvel",10],["DC Comics",10,["dc"]],["Image Comics",30],["Dark Horse",30],["Shonen Jump",15],["Watchmen",30],["Sandman",60],["The Walking Dead",15],["Invincible",30],["X-Men",10],["The Avengers",10],["Justice League",15],["Scott Pilgrim",30],["V for Vendetta",30],["Maus",60],["Saga",60],["IDW",60],["Vertigo",85]],
+  "cul-kpop-group": [["BTS",10],["BLACKPINK",10],["TWICE",10],["NewJeans",10],["Stray Kids",15],["SEVENTEEN",15],["EXO",15],["BIGBANG",15],["AESPA",15],["LE SSERAFIM",15],["IVE",15],["TXT",15],["ENHYPEN",15],["Red Velvet",30],["NCT",30],["SHINee",30],["Girls' Generation",30,["snsd"]],["2NE1",30],["ITZY",30],["ATEEZ",30],["MAMAMOO",60]],
+  "cul-kpop-solo": [["IU",10],["Jungkook",10],["G-Dragon",15],["Lisa",10],["Jennie",10],["Rose",10,["rosé"]],["Taeyeon",15],["Zico",30],["Jay Park",30],["Taemin",30],["Sunmi",30],["PSY",10],["Suga",15],["V",15],["Jimin",15],["Baekhyun",30],["DEAN",30],["BIBI",30],["Chungha",60],["Heize",60],["Lee Hi",60]],
+  "cul-rapper": [["Drake",10],["Kendrick Lamar",10,["kendrick"]],["Eminem",10],["Kanye West",10,["ye"]],["Travis Scott",10],["J. Cole",15],["Snoop Dogg",10],["Tupac",10,["2pac"]],["Biggie Smalls",15,["notorious big","biggie"]],["Jay-Z",15],["Tyler, the Creator",15],["Future",15],["Playboi Carti",15],["Nicki Minaj",10],["Cardi B",15],["Nas",30],["MF DOOM",30],["Andre 3000",30],["Denzel Curry",60],["JID",60]],
+  "cul-pop-star": [["Taylor Swift",10],["Ariana Grande",10],["Billie Eilish",10],["Dua Lipa",10],["The Weeknd",10],["Olivia Rodrigo",15],["Sabrina Carpenter",15],["Justin Bieber",10],["Bruno Mars",10],["Lady Gaga",10],["Beyonce",10],["Rihanna",10],["Harry Styles",15],["Charli XCX",15],["Chappell Roan",15],["Michael Jackson",10],["Madonna",10],["Frank Ocean",15],["Lorde",30],["SZA",15]],
+  "cul-rock-band": [["The Beatles",10,["beatles"]],["Queen",10],["Nirvana",10],["Pink Floyd",10],["AC/DC",10,["acdc"]],["Linkin Park",10],["Green Day",15],["Red Hot Chili Peppers",15,["rhcp"]],["Radiohead",15],["Arctic Monkeys",15],["Coldplay",10],["Paramore",15],["My Chemical Romance",15,["mcr"]],["Metallica",10],["Foo Fighters",30],["Led Zeppelin",15],["The Rolling Stones",15],["Tame Impala",30],["The Strokes",30],["Deftones",30]],
+  "cul-dj-edm": [["Daft Punk",10],["Avicii",10],["Calvin Harris",10],["Martin Garrix",15],["Marshmello",10],["David Guetta",10],["Skrillex",15],["Deadmau5",15],["Zedd",15],["Kygo",15],["Fred again..",30,["fred again"]],["Flume",30],["Aphex Twin",30],["Tiesto",30],["Alan Walker",15],["Illenium",30],["Porter Robinson",30],["Four Tet",60],["Burial",85],["Kaytranada",30]],
+  "cul-composer": [["Mozart",10],["Beethoven",10],["Bach",10],["Chopin",15],["Tchaikovsky",15],["Vivaldi",15],["Debussy",30],["Schubert",30],["Brahms",30],["Liszt",30],["Rachmaninoff",30],["Wagner",30],["Stravinsky",60],["Handel",30],["Haydn",60],["Prokofiev",60],["Satie",60],["Shostakovich",60],["Joe Hisaishi",30]],
+  "cul-music-genre": [["Pop",10],["Rock",10],["Hip-Hop",10,["rap","hip hop"]],["Jazz",10],["Classical",10],["R&B",10,["rnb"]],["Electronic",10,["edm"]],["Country",10],["Reggae",15],["Metal",15],["Blues",15],["Indie",15],["K-Pop",10,["kpop"]],["Punk",30],["Funk",30],["Soul",30],["House",30],["Techno",30],["Bossa Nova",60],["Shoegaze",60],["Drill",30],["City Pop",60]],
+  "cul-instrument-str": [["Guitar",10],["Violin",10],["Cello",15],["Bass Guitar",10,["bass"]],["Ukulele",10],["Harp",15],["Banjo",30],["Viola",30],["Double Bass",30],["Mandolin",60],["Sitar",60],["Erhu",60],["Koto",60],["Oud",85],["Balalaika",85],["Lute",60],["Acoustic Guitar",10],["Electric Guitar",10]],
+  "cul-instrument-wnd": [["Flute",10],["Trumpet",10],["Saxophone",10],["Clarinet",15],["Trombone",15],["Tuba",15],["French Horn",30],["Oboe",30],["Bassoon",60],["Harmonica",15],["Bagpipes",30],["Recorder",15],["Piccolo",60],["Didgeridoo",60],["Pan Flute",60],["Ocarina",60],["Euphonium",85],["Cornet",85]],
+  "cul-instrument-prc": [["Drums",10,["drum kit"]],["Snare Drum",15],["Xylophone",15],["Tambourine",15],["Triangle",15],["Cymbals",15],["Marimba",30],["Bongos",30],["Congas",30],["Timpani",30],["Steel Drum",60],["Glockenspiel",60],["Djembe",60],["Tabla",60],["Cowbell",30],["Gong",30],["Cajon",60],["Castanets",85],["Vibraphone",85]],
+  "cul-video-game-rpg": [["Skyrim",10],["Elden Ring",10],["Pokemon",10,["pokémon"]],["Final Fantasy VII",15,["final fantasy"]],["The Witcher 3",10,["witcher 3"]],["Baldur's Gate 3",15],["Persona 5",15],["Dark Souls",15],["Cyberpunk 2077",15],["Fallout",15],["Undertale",15],["Chrono Trigger",30],["Mass Effect",30],["Stardew Valley",15],["Dragon Quest",30],["Bloodborne",30],["Kingdom Hearts",30],["Disco Elysium",60],["EarthBound",60]],
+  "cul-video-game-fps": [["Call of Duty",10,["cod"]],["Valorant",10],["Counter-Strike",10,["csgo","cs2"]],["Overwatch",10],["Halo",10],["Doom",10],["Apex Legends",10],["Fortnite",10],["Rainbow Six Siege",15],["Destiny",15],["Battlefield",15],["Team Fortress 2",15,["tf2"]],["Titanfall 2",30],["Half-Life 2",30],["Borderlands",30],["Bioshock",30],["Quake",60],["Ultrakill",60],["Splitgate",60]],
+  "cul-video-game-ind": [["Minecraft",10],["Undertale",10],["Hollow Knight",10],["Stardew Valley",10],["Terraria",10],["Celeste",15],["Cuphead",15],["Hades",15],["Among Us",10],["Balatro",15],["Subnautica",30],["Shovel Knight",30],["Outer Wilds",60],["Disco Elysium",60],["Omori",30],["Slay the Spire",30],["Hotline Miami",60],["Vampire Survivors",30],["Inscryption",60],["Papers, Please",60]],
+  "cul-nintendo-char": [["Mario",10],["Luigi",10],["Link",10],["Zelda",10],["Pikachu",10],["Kirby",10],["Yoshi",10],["Donkey Kong",10],["Bowser",10],["Peach",10,["princess peach"]],["Samus",15],["Wario",15],["Fox McCloud",30],["Captain Falcon",30],["Isabelle",30],["Tom Nook",15],["Ganondorf",30],["Inkling",30],["Ness",60],["Ridley",60]],
+  "cul-pokemon-gen1": [["Pikachu",10],["Charizard",10],["Bulbasaur",10],["Squirtle",10],["Mewtwo",10],["Eevee",10],["Gengar",10],["Snorlax",10],["Jigglypuff",10],["Dragonite",15],["Gyarados",15],["Alakazam",30],["Machamp",30],["Lapras",15],["Mew",15],["Arcanine",30],["Ditto",15],["Porygon",60],["Farfetch'd",60],["Tangela",85],["Lickitung",60]],
+  "cul-pokemon-leg": [["Mewtwo",10],["Rayquaza",10],["Lugia",10],["Arceus",10],["Dialga",15],["Palkia",15],["Giratina",15],["Ho-Oh",15],["Mew",10],["Kyogre",15],["Groudon",15],["Zacian",30],["Koraidon",30],["Miraidon",30],["Darkrai",30],["Deoxys",30],["Celebi",30],["Jirachi",30],["Heatran",60],["Regigigas",60],["Volcanion",85]],
+  "cul-pokemon-move": [["Thunderbolt",10],["Flamethrower",10],["Hyper Beam",10],["Earthquake",10],["Surf",10],["Ice Beam",15],["Psychic",15],["Solar Beam",15],["Hydro Pump",15],["Shadow Ball",15],["Splash",10],["Tackle",10],["Close Combat",30],["Draco Meteor",30],["Stealth Rock",30],["U-turn",30],["Volt Switch",60],["Swords Dance",30],["Knock Off",60],["Explosion",30],["Tailwind",60]],
+  "cul-minecraft-mob": [["Creeper",10],["Zombie",10],["Skeleton",10],["Enderman",10],["Spider",10],["Ender Dragon",10],["Villager",10],["Pig",10],["Cow",10],["Sheep",10],["Ghast",15],["Blaze",15],["Slime",15],["Warden",15],["Wither",15],["Iron Golem",15],["Axolotl",15],["Phantom",30],["Shulker",30],["Allay",60],["Ravager",60]],
+  "cul-minecraft-bio": [["Plains",10],["Forest",10],["Desert",10],["Jungle",10],["Ocean",10],["Taiga",15],["Swamp",15],["Savanna",15],["Badlands",30,["mesa"]],["Mushroom Fields",30],["Dark Forest",30],["Cherry Grove",15],["Deep Dark",15],["Nether Wastes",30],["Warped Forest",30],["Crimson Forest",30],["The End",15],["Mangrove Swamp",60],["Bamboo Jungle",60],["Pale Garden",60]],
+  "cul-board-game": [["Monopoly",10],["Chess",10],["Scrabble",10],["Clue",15,["cluedo"]],["Catan",15],["Risk",15],["Candy Land",15],["Battleship",15],["Connect 4",15],["Checkers",10],["Ticket to Ride",30],["Codenames",30],["Carcassonne",60],["Pandemic",30],["Terraforming Mars",60],["Wingspan",60],["Dungeons & Dragons",15,["dnd"]],["Snakes and Ladders",10]],
+  "cul-card-game": [["UNO",10],["Poker",10],["Blackjack",10],["Go Fish",10],["Solitaire",10],["Crazy Eights",15],["Rummy",15],["Bridge",30],["Hearts",30],["Spades",30],["Old Maid",15],["Exploding Kittens",15],["Magic: The Gathering",15,["mtg"]],["Yu-Gi-Oh!",15,["yugioh"]],["Balatro",30],["Big Two",30],["Coup",60],["Sushi Go",60],["Hanabi",85]],
+  "cul-chess-piece": [["Pawn",10],["Knight",10],["Bishop",10],["Rook",10],["Queen",10],["King",10],["Sicilian Defense",15],["Queen's Gambit",15],["Ruy Lopez",30],["French Defense",30],["London System",30],["King's Indian",60],["Caro-Kann",60],["Italian Game",30],["Scholar's Mate",30],["En Passant",30],["Castling",15],["Bongcloud",60]],
+  "cul-sport-olympic": [["Swimming",10],["Basketball",10],["Athletics",10,["track and field"]],["Gymnastics",10],["Badminton",10],["Football",10,["soccer"]],["Tennis",10],["Volleyball",10],["Archery",15],["Fencing",15],["Diving",15],["Boxing",15],["Weightlifting",15],["Table Tennis",15,["ping pong"]],["Cycling",15],["Rowing",30],["Skateboarding",15],["Rock Climbing",15,["sport climbing"]],["Curling",30],["Breakdancing",30,["breaking"]]],
+  "cul-sport-ball": [["Football",10,["soccer"]],["Basketball",10],["Tennis",10],["Baseball",10],["Volleyball",10],["Golf",10],["Rugby",15],["Cricket",10],["Table Tennis",15],["American Football",10],["Bowling",15],["Dodgeball",15],["Water Polo",30],["Handball",30],["Lacrosse",30],["Squash",30],["Polo",60],["Sepak Takraw",30],["Pickleball",15]],
+  "cul-football-club": [["Manchester United",10,["man utd","manchester utd"]],["Arsenal",10],["Liverpool",10],["Chelsea",10],["Manchester City",10,["man city"]],["Real Madrid",10],["Barcelona",10,["barca"]],["Bayern Munich",10],["PSG",10,["paris saint-germain"]],["Juventus",15],["AC Milan",15],["Inter Milan",15],["Tottenham",15,["spurs"]],["Borussia Dortmund",15,["dortmund"]],["Newcastle",30],["Aston Villa",30],["Ajax",30],["Benfica",60],["Napoli",30],["Atletico Madrid",15]],
+  "cul-footballer": [["Lionel Messi",10,["messi"]],["Cristiano Ronaldo",10,["ronaldo","cr7"]],["Neymar",10],["Kylian Mbappe",10,["mbappe"]],["Erling Haaland",10,["haaland"]],["Pele",10],["Diego Maradona",10,["maradona"]],["Mohamed Salah",15,["salah"]],["Zinedine Zidane",15,["zidane"]],["Ronaldinho",15],["Kevin De Bruyne",15],["Jude Bellingham",15],["Lamine Yamal",15],["Vinicius Jr",15],["Son Heung-min",15,["son"]],["Thierry Henry",30],["Bukayo Saka",15],["Luka Modric",15],["Kaka",30]],
+  "cul-nba-team": [["Lakers",10,["los angeles lakers"]],["Bulls",10,["chicago bulls"]],["Warriors",10,["golden state warriors"]],["Celtics",10,["boston celtics"]],["Heat",15,["miami heat"]],["Nets",15,["brooklyn nets"]],["Knicks",15,["new york knicks"]],["Bucks",15],["Suns",15],["Nuggets",15],["Raptors",15],["Spurs",15],["76ers",15,["sixers"]],["Mavericks",15,["mavs"]],["Cavaliers",30,["cavs"]],["Thunder",30,["okc"]],["Timberwolves",30],["Clippers",30],["Pelicans",60],["Hornets",60]],
+  "cul-nba-player": [["LeBron James",10,["lebron"]],["Michael Jordan",10,["mj"]],["Kobe Bryant",10,["kobe"]],["Stephen Curry",10,["steph curry","curry"]],["Shaquille O'Neal",10,["shaq"]],["Kevin Durant",10,["kd"]],["Giannis Antetokounmpo",15,["giannis"]],["Nikola Jokic",15,["jokic"]],["Luka Doncic",15,["luka"]],["Kareem Abdul-Jabbar",30],["Magic Johnson",15],["Larry Bird",15],["Tim Duncan",30],["Victor Wembanyama",15,["wemby"]],["Jayson Tatum",15],["Anthony Davis",15],["Dirk Nowitzki",30],["Yao Ming",15]],
+  "cul-f1-team": [["Ferrari",10],["Mercedes",10],["Red Bull",10],["McLaren",10],["Aston Martin",15],["Alpine",30],["Williams",15],["Haas",30],["Sauber",60],["RB",60],["Monaco",10],["Silverstone",15],["Monza",15],["Spa-Francorchamps",15,["spa"]],["Suzuka",15],["Interlagos",30],["Singapore",15],["Sepang",30],["Bahrain",30]],
+  "cul-f1-driver": [["Lewis Hamilton",10,["hamilton"]],["Max Verstappen",10,["verstappen"]],["Michael Schumacher",10,["schumacher"]],["Ayrton Senna",10,["senna"]],["Charles Leclerc",10,["leclerc"]],["Lando Norris",15,["norris"]],["Fernando Alonso",15,["alonso"]],["Sebastian Vettel",15,["vettel"]],["Oscar Piastri",15],["George Russell",15],["Carlos Sainz",15],["Kimi Raikkonen",30],["Alain Prost",30],["Niki Lauda",30],["Daniel Ricciardo",15],["Sergio Perez",30],["Pierre Gasly",30],["Alex Albon",30]],
+  "cul-tennis-player": [["Roger Federer",10,["federer"]],["Rafael Nadal",10,["nadal"]],["Novak Djokovic",10,["djokovic"]],["Serena Williams",10],["Carlos Alcaraz",15,["alcaraz"]],["Jannik Sinner",15,["sinner"]],["Iga Swiatek",15],["Coco Gauff",15],["Naomi Osaka",15],["Andy Murray",15],["Venus Williams",15],["Maria Sharapova",15],["Pete Sampras",30],["Andre Agassi",30],["Bjorn Borg",60],["Daniil Medvedev",30],["Emma Raducanu",30],["Steffi Graf",30]],
+  "cul-martial-art": [["Karate",10],["Taekwondo",10],["Judo",10],["Kung Fu",10],["Boxing",10],["Muay Thai",10],["Brazilian Jiu-Jitsu",15,["bjj","jiu-jitsu"]],["Wrestling",10],["Kickboxing",15],["Aikido",30],["Kendo",30],["Capoeira",30],["Krav Maga",30],["Silat",30],["Sumo",15],["Fencing",15],["Sambo",60],["Wing Chun",30],["Wushu",60]],
+  "cul-book-classic": [["The Great Gatsby",10,["gatsby"]],["1984",10],["To Kill a Mockingbird",10],["Pride and Prejudice",10],["Moby-Dick",15,["moby dick"]],["Frankenstein",15],["Dracula",15],["The Catcher in the Rye",15],["Brave New World",15],["Crime and Punishment",30],["The Odyssey",15],["Jane Eyre",30],["Wuthering Heights",30],["Fahrenheit 451",15],["Animal Farm",10],["Don Quixote",30],["The Count of Monte Cristo",60],["Invisible Man",60]],
+  "cul-book-fantasy": [["Harry Potter",10],["The Lord of the Rings",10,["lotr"]],["The Hobbit",10],["A Game of Thrones",10,["song of ice and fire"]],["Percy Jackson",10],["The Chronicles of Narnia",15,["narnia"]],["Mistborn",30],["The Stormlight Archive",60],["The Witcher",15],["Eragon",30],["The Name of the Wind",60],["Wheel of Time",30],["Earthsea",60],["His Dark Materials",30],["Discworld",60],["American Gods",60],["Shadow and Bone",30],["Fourth Wing",30]],
+  "cul-author": [["William Shakespeare",10,["shakespeare"]],["J.K. Rowling",10,["jk rowling"]],["George Orwell",10,["orwell"]],["J.R.R. Tolkien",10,["tolkien"]],["Stephen King",10],["Agatha Christie",15],["Jane Austen",15],["Mark Twain",15],["Haruki Murakami",15,["murakami"]],["Fyodor Dostoevsky",30,["dostoevsky"]],["Charles Dickens",15],["Ernest Hemingway",30],["F. Scott Fitzgerald",15],["Mary Shelley",15],["Brandon Sanderson",30],["Franz Kafka",30],["Edgar Allan Poe",15],["Roald Dahl",10]],
+  "cul-myth-greek": [["Zeus",10],["Poseidon",10],["Hades",10],["Athena",10],["Apollo",10],["Ares",10],["Aphrodite",10],["Hermes",15],["Artemis",15],["Hera",15],["Dionysus",15],["Hercules",10,["heracles"]],["Achilles",15],["Medusa",15],["Perseus",30],["Odysseus",30],["Icarus",30],["Prometheus",30],["Hecate",60],["Thanatos",60],["Nyx",60]],
+  "cul-myth-norse": [["Thor",10],["Odin",10],["Loki",10],["Freya",15],["Tyr",30],["Baldur",30],["Heimdall",30],["Fenrir",30],["Jormungandr",60],["Valkyrie",15],["Frigg",60],["Hel",30],["Sleipnir",60],["Mimir",60],["Skadi",85],["Idunn",85],["Surtur",60],["Yggdrasil",30]],
+  "cul-myth-egypt": [["Anubis",10],["Ra",10],["Osiris",10],["Isis",10],["Horus",10],["Set",15,["seth"]],["Thoth",15],["Bastet",30],["Sobek",30],["Sphinx",10],["Amun",30],["Sekhmet",60],["Hathor",60],["Khonsu",60],["Ma'at",60],["Apophis",60],["Nut",60],["Ptah",85]],
+  "cul-painter": [["Leonardo da Vinci",10,["da vinci"]],["Vincent van Gogh",10,["van gogh"]],["Pablo Picasso",10,["picasso"]],["Michelangelo",10],["Claude Monet",10,["monet"]],["Salvador Dali",15,["dali"]],["Frida Kahlo",15],["Rembrandt",30],["Andy Warhol",15],["Johannes Vermeer",30,["vermeer"]],["Edvard Munch",30,["munch"]],["Henri Matisse",30],["Gustav Klimt",30],["Caravaggio",60],["Hokusai",30],["Jean-Michel Basquiat",30,["basquiat"]],["Bob Ross",15]],
+  "cul-painting": [["Mona Lisa",10],["The Starry Night",10,["starry night"]],["The Scream",10],["Girl with a Pearl Earring",15],["The Last Supper",10],["The Persistence of Memory",30],["Guernica",30],["The Great Wave",15],["The Birth of Venus",30],["American Gothic",30],["Water Lilies",30],["The Night Watch",60],["The Kiss",30],["Las Meninas",60],["Creation of Adam",15],["Nighthawks",60],["Sunday Afternoon on La Grande Jatte",85]],
+  "cul-dance-style": [["Hip-Hop",10],["Ballet",10],["Breakdancing",10,["breaking","b-boying"]],["Salsa",10],["Tango",10],["Waltz",15],["Tap Dance",15,["tap"]],["Contemporary",15],["Jazz",15],["K-Pop",15],["Popping",30],["Locking",30],["Krump",60],["Flamenco",30],["Belly Dance",30],["Ballroom",30],["Swing",30],["Voguing",60],["Cha-Cha",30],["Zapin",60]],
+  "cul-fashion-brand": [["Nike",10],["Adidas",10],["Gucci",10],["Louis Vuitton",10,["lv"]],["Supreme",10],["Balenciaga",15],["Uniqlo",10],["Zara",10],["H&M",10],["Stussy",15],["BAPE",15],["Off-White",15],["Carhartt",15],["Prada",10],["Chanel",10],["Dior",10],["Rick Owens",30],["Chrome Hearts",30],["Arc'teryx",30],["Palace",30]],
+  "cul-sneaker": [["Air Jordan 1",10,["jordan 1"]],["Air Force 1",10,["af1"]],["Converse Chuck Taylor",10,["converse","chuck taylor"]],["Vans Old Skool",10,["vans"]],["Nike Dunk",10,["dunks"]],["Adidas Samba",10,["samba"]],["Yeezy 350",15,["yeezy"]],["Air Max 90",15],["New Balance 550",15],["Adidas Stan Smith",15,["stan smith"]],["Asics Gel-Kayano",30],["Salomon XT-6",30],["Nike Blazer",30],["Adidas Superstar",15],["Air Jordan 4",15],["Puma Suede",30],["Reebok Club C",30]],
+  "cul-meme": [["Doge",10],["Rickroll",10],["Pepe the Frog",10,["pepe"]],["Nyan Cat",10],["Distracted Boyfriend",10],["Trollface",10],["Grumpy Cat",15],["This Is Fine",15],["Drake Hotline Bling",15],["Stonks",15],["Wojak",15],["Gigachad",15],["Big Chungus",30],["Loss",30],["All Your Base",60],["Keyboard Cat",30],["Surprised Pikachu",15],["Woman Yelling at a Cat",15],["Harambe",15],["Bad Luck Brian",30]],
+  "fd-malay-dish": [["Nasi Lemak",10],["Satay",10],["Roti Canai",10],["Char Kuey Teow",10],["Laksa",10],["Nasi Goreng",10],["Rendang",10],["Chicken Rice",10],["Hokkien Mee",15],["Mee Goreng",15],["Teh Tarik",15],["Cendol",15],["Asam Laksa",30],["Nasi Kerabu",30],["Bak Kut Teh",30],["Kaya Toast",15],["Murtabak",30],["Apam Balik",30],["Rojak",30],["Nasi Kandar",15],["Ikan Bakar",60]],
+  "fd-jp-dish": [["Sushi",10],["Ramen",10],["Tempura",10],["Udon",10],["Sashimi",10],["Takoyaki",10],["Tonkatsu",15],["Teriyaki",10],["Miso Soup",10],["Gyoza",15],["Okonomiyaki",30],["Onigiri",15],["Katsudon",30],["Yakitori",15],["Matcha",15],["Soba",30],["Sukiyaki",60],["Shabu-Shabu",30],["Oyakodon",60],["Unagi",30],["Chawanmushi",60]],
+  "fd-kr-dish": [["Kimchi",10],["Bibimbap",10],["Tteokbokki",10],["Korean Fried Chicken",10],["Bulgogi",10],["Samgyeopsal",15],["Kimbap",15],["Japchae",30],["Kimchi Jjigae",15],["Sundubu Jjigae",30],["Jajangmyeon",15],["Naengmyeon",30],["Pajeon",60],["Hotteok",30],["Bingsu",15],["Budae Jjigae",30],["Dakgalbi",60],["Galbi",30],["Mandu",30]],
+  "fd-th-dish": [["Pad Thai",10],["Tom Yum",10],["Green Curry",10],["Mango Sticky Rice",10],["Som Tum",15,["papaya salad"]],["Pad Kra Pao",15],["Massaman Curry",30],["Red Curry",15],["Pad See Ew",15],["Khao Soi",30],["Tom Kha Gai",30],["Larb",60],["Boat Noodles",30],["Satay",15],["Thai Iced Tea",15],["Moo Ping",60],["Panang Curry",30]],
+  "fd-cn-dish": [["Fried Rice",10],["Dim Sum",10],["Kung Pao Chicken",10],["Peking Duck",10],["Mapo Tofu",15],["Sweet and Sour Pork",10],["Chow Mein",10],["Xiao Long Bao",15],["Wonton",15],["Char Siu",15],["Hot Pot",10],["Spring Rolls",10],["Dan Dan Noodles",30],["Congee",15],["Bao",15],["Szechuan Chicken",30],["Dongpo Pork",60],["Zhajiangmian",60]],
+  "fd-in-dish": [["Butter Chicken",10],["Biryani",10],["Naan",10],["Tikka Masala",10],["Samosa",10],["Tandoori Chicken",10],["Dosa",15],["Roti",10],["Palak Paneer",15],["Dal",15],["Chole",30],["Pani Puri",15],["Idli",30],["Vindaloo",30],["Rogan Josh",60],["Gulab Jamun",15],["Lassi",15],["Korma",30],["Aloo Gobi",30]],
+  "fd-it-dish": [["Pizza",10],["Pasta",10],["Lasagna",10],["Spaghetti Bolognese",10],["Carbonara",10],["Risotto",15],["Tiramisu",10],["Gelato",10],["Ravioli",15],["Gnocchi",15],["Bruschetta",15],["Focaccia",15],["Caprese",30],["Arancini",30],["Osso Buco",60],["Cacio e Pepe",30],["Panna Cotta",30],["Prosciutto",30],["Pesto",15]],
+  "fd-mx-dish": [["Taco",10,["tacos"]],["Burrito",10],["Quesadilla",10],["Nachos",10],["Guacamole",10],["Enchiladas",15],["Fajitas",15],["Tamales",30],["Churros",10],["Elote",30],["Pozole",60],["Carnitas",30],["Mole",60],["Birria",30],["Tostada",30],["Chiles Rellenos",60],["Aguachile",85]],
+  "fd-fr-dish": [["Croissant",10],["Baguette",10],["Crepe",10,["crêpe"]],["Macaron",10],["Ratatouille",15],["French Onion Soup",15],["Escargot",30],["Crème Brûlée",15,["creme brulee"]],["Coq au Vin",30],["Beef Bourguignon",30],["Quiche",15],["Eclair",15],["Souffle",30],["Bouillabaisse",60],["Cassoulet",85],["Steak Tartare",30],["Confit de Canard",60],["Tarte Tatin",60]],
+  "fd-gr-dish": [["Gyros",10],["Greek Salad",10],["Tzatziki",10],["Moussaka",15],["Souvlaki",15],["Spanakopita",30],["Baklava",10],["Dolma",30],["Feta",10],["Hummus",10],["Falafel",10],["Pita",10],["Saganaki",60],["Pastitsio",60],["Loukoumades",60],["Paella",15],["Shakshuka",30]],
+  "fd-me-dish": [["Shawarma",10],["Hummus",10],["Falafel",10],["Kebab",10],["Baba Ganoush",15],["Tabbouleh",30],["Kofta",30],["Baklava",10],["Pita",10],["Shakshuka",30],["Fattoush",60],["Mansaf",85],["Kibbeh",60],["Labneh",60],["Kunafa",30,["knafeh"]],["Mujadara",85],["Muhammara",85]],
+  "fd-us-dish": [["Burger",10,["hamburger","cheeseburger"]],["Mac and Cheese",10],["Fried Chicken",10],["Hot Dog",10],["BBQ Ribs",10],["Meatloaf",15],["Cornbread",15],["Clam Chowder",15],["Buffalo Wings",10],["Philly Cheesesteak",15],["Grilled Cheese",10],["Biscuits and Gravy",30],["Gumbo",30],["Jambalaya",30],["Pot Roast",30],["Pulled Pork",15],["Apple Pie",10],["Chili",15]],
+  "fd-breakfast": [["Eggs",10],["Pancakes",10],["Waffles",10],["Bacon",10],["Toast",10],["Cereal",10],["Oatmeal",10],["Bagel",10],["Croissant",10],["French Toast",10],["Omelette",10],["Hash Browns",15],["Yogurt",10],["Smoothie",10],["Breakfast Burrito",15],["Eggs Benedict",30],["Nasi Lemak",15],["Congee",15],["Shakshuka",30],["Dim Sum",15]],
+  "fd-street-food": [["Tacos",10],["Hot Dog",10],["Takoyaki",10],["Satay",10],["Kebab",10],["Churros",10],["Banh Mi",15],["Corn Dog",15],["Pretzel",15],["Crepe",15],["Pani Puri",15],["Arepas",30],["Empanada",30],["Gyoza",15],["Roti Canai",15],["Ramly Burger",30],["Bao",15],["Currywurst",60],["Elote",30],["Samosa",10]],
+  "fd-soup": [["Chicken Noodle",10],["Tomato Soup",10],["Miso Soup",10],["Ramen",10],["Pho",10],["Tom Yum",10],["French Onion",15],["Clam Chowder",15],["Minestrone",15],["Mushroom Soup",10],["Broccoli Cheddar",15],["Laksa",15],["Beef Stew",10],["Gumbo",30],["Borscht",30],["Gazpacho",30],["Wonton Soup",15],["Sinigang",60],["Avgolemono",85]],
+  "fd-noodle": [["Spaghetti",10],["Ramen",10],["Udon",10],["Penne",10],["Fettuccine",10],["Macaroni",10],["Linguine",15],["Fusilli",15],["Rigatoni",15],["Soba",15],["Vermicelli",15],["Pad Thai",15],["Laksa",15],["Lasagna",10],["Ravioli",15],["Gnocchi",15],["Orzo",30],["Tagliatelle",30],["Orecchiette",60],["Bucatini",60]],
+  "fd-bread": [["Sourdough",10],["Baguette",10],["White Bread",10],["Whole Wheat",10],["Brioche",15],["Ciabatta",15],["Focaccia",15],["Rye",15],["Naan",10],["Pita",10],["Bagel",10],["Tortilla",10],["Croissant",10],["Pumpernickel",60],["Challah",60],["Roti",10],["Mantou",30],["Injera",60],["Pretzel",15]],
+  "fd-cheese": [["Cheddar",10],["Mozzarella",10],["Parmesan",10],["Brie",15],["Swiss",10],["Feta",10],["Gouda",15],["Blue Cheese",15],["Cream Cheese",10],["Ricotta",15],["Provolone",15],["Camembert",30],["Gruyere",30],["Gorgonzola",30],["Roquefort",60],["Halloumi",30],["Paneer",15],["Manchego",60],["Burrata",30],["Comte",85]],
+  "fd-spice": [["Black Pepper",10,["pepper"]],["Salt",10],["Cinnamon",10],["Paprika",10],["Cumin",15],["Turmeric",10],["Garlic Powder",10],["Chili Powder",10],["Ginger",10],["Nutmeg",15],["Cloves",30],["Cardamom",30],["Coriander",15],["Curry Powder",10],["Saffron",30],["Star Anise",30],["Allspice",60],["Sumac",60],["Fennel Seed",60],["Za'atar",60]],
+  "fd-herb": [["Basil",10],["Parsley",10],["Cilantro",10,["coriander leaf"]],["Mint",10],["Rosemary",10],["Thyme",10],["Oregano",10],["Dill",15],["Sage",15],["Chives",15],["Bay Leaf",15],["Lemongrass",15],["Tarragon",60],["Marjoram",60],["Shiso",60],["Curry Leaf",30],["Pandan",30],["Kaffir Lime Leaf",60]],
+  "fd-sauce": [["Ketchup",10],["Mayonnaise",10,["mayo"]],["Mustard",10],["Soy Sauce",10],["BBQ Sauce",10],["Hot Sauce",10],["Ranch",10],["Sriracha",10],["Teriyaki",10],["Salsa",10],["Pesto",15],["Oyster Sauce",15],["Fish Sauce",15],["Worcestershire",30],["Hoisin",30],["Gochujang",15],["Sambal",15],["Tahini",30],["Chimichurri",60],["Harissa",60]],
+  "fd-dip": [["Hummus",10],["Guacamole",10],["Salsa",10],["Ranch",10],["Queso",15],["Tzatziki",15],["Sour Cream",10],["Peanut Butter",10],["Nutella",10],["Baba Ganoush",30],["Spinach Artichoke",30],["French Onion",15],["Pesto",15],["Kaya",30],["Marmite",30],["Vegemite",30],["Tapenade",60],["Muhammara",85]],
+  "fd-salad": [["Caesar Salad",10,["caesar"]],["Greek Salad",10],["Garden Salad",10],["Cobb Salad",15],["Caprese",15],["Coleslaw",10],["Potato Salad",10],["Egg Salad",10],["Waldorf Salad",30],["Nicoise",60],["Fattoush",60],["Tabbouleh",30],["Som Tum",30],["Seaweed Salad",15],["Pasta Salad",15],["Fruit Salad",10],["Ambrosia",60]],
+  "fd-sandwich": [["BLT",10],["Grilled Cheese",10],["Club Sandwich",10],["PB&J",10],["Sub",10],["Reuben",30],["Philly Cheesesteak",15],["Cuban Sandwich",30,["cubano"]],["Banh Mi",15],["Tuna Melt",15],["Egg Salad",15],["Chicken Salad",15],["Pulled Pork",15],["Sloppy Joe",30],["Monte Cristo",60],["Po' Boy",60],["Katsu Sando",30],["Croque Monsieur",60]],
+  "fd-pizza-top": [["Pepperoni",10],["Cheese",10,["mozzarella"]],["Mushrooms",10],["Sausage",10],["Onions",10],["Olives",10],["Bell Peppers",10],["Pineapple",10],["Ham",10],["Bacon",10],["Spinach",15],["Jalapenos",15],["Basil",15],["Anchovies",30],["Prosciutto",30],["Arugula",30],["Artichoke",30],["Corn",30],["Truffle",60]],
+  "fd-burger-top": [["Cheese",10],["Lettuce",10],["Tomato",10],["Onion",10],["Pickles",10],["Bacon",10],["Ketchup",10],["Mayo",10],["Mustard",10],["Jalapeno",15],["Mushroom",15],["Avocado",15],["Fried Egg",15],["Caramelized Onion",30],["Onion Ring",30],["Blue Cheese",30],["Pineapple",30],["Kimchi",60],["Coleslaw",30]],
+  "fd-sushi": [["California Roll",10],["Salmon Nigiri",10,["salmon"]],["Tuna Roll",10,["tuna"]],["Spicy Tuna",10],["Dragon Roll",15],["Rainbow Roll",15],["Tempura Roll",15],["Unagi",30,["eel"]],["Tamago",30],["Philadelphia Roll",15],["Inari",30],["Futomaki",60],["Chirashi",60],["Otoro",60],["Tekkamaki",60],["Gunkan",60],["Temaki",30,["hand roll"]]],
+  "fd-dumpling": [["Gyoza",10],["Wonton",10],["Xiao Long Bao",15],["Pierogi",15],["Momo",30],["Samosa",15],["Ravioli",15],["Mandu",15],["Har Gow",30],["Siu Mai",15],["Empanada",30],["Khinkali",60],["Manti",60],["Pelmeni",60],["Potsticker",15],["Tortellini",30],["Baozi",30],["Gnocchi",30]],
+  "fd-rice-dish": [["Fried Rice",10],["Biryani",10],["Nasi Lemak",10],["Sushi",10],["Risotto",15],["Paella",15],["Bibimbap",15],["Chicken Rice",15],["Onigiri",15],["Jambalaya",30],["Arancini",30],["Congee",15],["Pilaf",30],["Jollof Rice",30],["Katsudon",30],["Nasi Goreng",10],["Claypot Rice",30],["Tahdig",85]],
+  "fd-seafood": [["Salmon",10],["Shrimp",10,["prawn"]],["Crab",10],["Lobster",10],["Tuna",10],["Oyster",15],["Mussel",15],["Clam",15],["Scallop",15],["Squid",15,["calamari"]],["Octopus",15],["Sardine",30],["Mackerel",30],["Cod",15],["Tilapia",30],["Crawfish",30],["Uni",60,["sea urchin"]],["Abalone",60],["Geoduck",85]],
+  "fd-tropical-fruit": [["Mango",10],["Pineapple",10],["Banana",10],["Coconut",10],["Papaya",10],["Guava",15],["Lychee",15],["Dragon Fruit",15],["Durian",15],["Rambutan",15],["Passion Fruit",15],["Jackfruit",30],["Starfruit",30],["Mangosteen",30],["Soursop",60],["Pomelo",30],["Longan",30],["Salak",85,["snake fruit"]],["Breadfruit",60]],
+  "fd-berry": [["Strawberry",10],["Blueberry",10],["Raspberry",10],["Blackberry",10],["Cranberry",15],["Gooseberry",30],["Mulberry",30],["Elderberry",60],["Boysenberry",60],["Currant",30],["Acai",30],["Goji Berry",30],["Cloudberry",85],["Huckleberry",60],["Lingonberry",85],["Marionberry",85],["Salmonberry",100]],
+  "fd-citrus": [["Orange",10],["Lemon",10],["Lime",10],["Grapefruit",10],["Tangerine",15],["Mandarin",10],["Clementine",15],["Pomelo",30],["Yuzu",30],["Kumquat",30],["Blood Orange",30],["Calamansi",30],["Key Lime",30],["Bergamot",60],["Buddha's Hand",85],["Finger Lime",85],["Ugli Fruit",85]],
+  "fd-root-veg": [["Potato",10],["Carrot",10],["Onion",10],["Garlic",10],["Sweet Potato",10],["Ginger",10],["Beetroot",15,["beet"]],["Radish",15],["Turnip",30],["Yam",15],["Parsnip",30],["Daikon",30],["Cassava",30,["tapioca"]],["Taro",30],["Lotus Root",30],["Rutabaga",60],["Jicama",60],["Celeriac",85],["Galangal",60]],
+  "fd-leafy-green": [["Spinach",10],["Lettuce",10],["Cabbage",10],["Kale",10],["Bok Choy",15],["Arugula",15,["rocket"]],["Watercress",30],["Swiss Chard",30],["Collard Greens",30],["Mustard Greens",30],["Romaine",15],["Iceberg",15],["Endive",60],["Radicchio",60],["Kai-lan",60],["Kangkung",30],["Sorrel",85]],
+  "fd-nut": [["Peanut",10],["Almond",10],["Walnut",10],["Cashew",10],["Pistachio",10],["Hazelnut",15],["Pecan",15],["Macadamia",15],["Brazil Nut",30],["Pine Nut",30],["Chestnut",15],["Sunflower Seed",15],["Pumpkin Seed",15],["Sesame Seed",15],["Chia Seed",15],["Flax Seed",30],["Hemp Seed",30]],
+  "fd-bean": [["Black Bean",10],["Kidney Bean",10],["Chickpea",10,["garbanzo"]],["Lentil",10],["Soybean",10],["Edamame",10],["Pinto Bean",15],["Green Bean",10],["Lima Bean",30],["Navy Bean",30],["Mung Bean",30],["Pea",10],["Split Pea",30],["Fava Bean",30],["Adzuki Bean",60],["Cannellini",60],["Lupini",85]],
+  "fd-cake": [["Chocolate Cake",10],["Cheesecake",10],["Vanilla Cake",10],["Red Velvet",10],["Carrot Cake",10],["Strawberry Shortcake",15],["Tiramisu",15],["Black Forest",15],["Lemon Cake",15],["Pound Cake",15],["Angel Food Cake",30],["Bundt Cake",30],["Mille Crepe",30],["Pandan Cake",30],["Opera Cake",60],["Tres Leches",30],["Sponge Cake",15],["Castella",60]],
+  "fd-cookie": [["Chocolate Chip",10],["Oreo",10],["Oatmeal Raisin",10],["Sugar Cookie",10],["Peanut Butter",10],["Gingerbread",10],["Snickerdoodle",15],["Shortbread",15],["Macaron",15],["Biscotti",30],["Digestive",30],["Wafer",15],["Fortune Cookie",15],["Meringue",30],["Stroopwafel",30],["Florentine",60],["Madeleine",30],["Alfajor",60]],
+  "fd-pie": [["Apple Pie",10],["Pumpkin Pie",10],["Cherry Pie",10],["Key Lime Pie",15],["Pecan Pie",15],["Lemon Meringue",15],["Blueberry Pie",15],["Chicken Pot Pie",15],["Shepherd's Pie",15],["Egg Tart",15],["Banoffee Pie",30],["Boston Cream Pie",30],["Peach Cobbler",30],["Rhubarb Pie",30],["Mince Pie",30],["Bakewell Tart",60],["Frangipane",60]],
+  "fd-ice-cream": [["Vanilla",10],["Chocolate",10],["Strawberry",10],["Mint Chocolate Chip",10],["Cookies and Cream",10],["Mango",10],["Matcha",10],["Pistachio",15],["Cookie Dough",15],["Rocky Road",15],["Salted Caramel",15],["Neapolitan",15],["Butter Pecan",30],["Ube",30],["Black Sesame",30],["Durian",30],["Rum Raisin",30],["Stracciatella",60]],
+  "fd-candy": [["Kit Kat",10],["Snickers",10],["M&M's",10,["mms"]],["Reese's",10],["Twix",10],["Skittles",10],["Haribo",10,["gummy bears"]],["Hershey's",10],["Sour Patch Kids",15],["Ferrero Rocher",15],["Toblerone",15],["Milky Way",15],["Starburst",15],["Pocky",15],["Hi-Chew",15],["White Rabbit",30],["Pez",30],["Liquorice",30]],
+  "fd-chip-snack": [["Doritos",10],["Lay's",10],["Pringles",10],["Cheetos",10],["Takis",15],["Oreos",10],["Popcorn",10],["Pretzels",10],["Goldfish",15],["Cheez-Its",15],["Ruffles",15],["Tostitos",15],["SunChips",30],["Pocky",15],["Shrimp Crackers",15],["Super Ring",30],["Funyuns",30],["Bugles",30]],
+  "fd-cereal": [["Frosted Flakes",10],["Cheerios",10],["Corn Flakes",10],["Froot Loops",10],["Lucky Charms",10],["Cocoa Puffs",15],["Cinnamon Toast Crunch",15],["Reese's Puffs",15],["Raisin Bran",15],["Special K",15],["Honey Bunches of Oats",15],["Koko Krunch",15],["Milo Cereal",15],["Rice Krispies",10],["Cap'n Crunch",15],["Grape-Nuts",60],["Weetabix",30]],
+  "fd-soda": [["Coca-Cola",10,["coke"]],["Pepsi",10],["Sprite",10],["Fanta",10],["Mountain Dew",10],["Dr Pepper",10],["7Up",10],["Root Beer",15],["Ginger Ale",15],["Schweppes",15],["Cream Soda",15],["Mirinda",30],["100Plus",15],["Ramune",30],["Irn-Bru",60],["Jarritos",30],["Inca Kola",60],["RC Cola",60]],
+  "fd-tea": [["Green Tea",10],["Black Tea",10],["Matcha",10],["Earl Grey",15],["Chamomile",15],["Oolong",15],["Peppermint",15],["Jasmine",15],["Chai",15],["Bubble Tea",10,["boba"]],["Teh Tarik",15],["Hibiscus",30],["Rooibos",30],["White Tea",30],["Pu-erh",60],["Sencha",60],["Genmaicha",60],["Yerba Mate",60]],
+  "fd-coffee": [["Espresso",10],["Latte",10],["Cappuccino",10],["Americano",10],["Mocha",10],["Cold Brew",10],["Iced Coffee",10],["Macchiato",15],["Flat White",15],["Frappuccino",15],["Cortado",30],["Affogato",30],["Irish Coffee",30],["Turkish Coffee",30],["Kopi O",30],["Dalgona",30],["Ristretto",60],["Lungo",60]],
+  "fd-juice": [["Orange Juice",10],["Apple Juice",10],["Grape Juice",10],["Pineapple Juice",10],["Mango Smoothie",10],["Berry Smoothie",10],["Cranberry Juice",15],["Tomato Juice",15],["Watermelon Juice",15],["Lemonade",10],["Pomegranate Juice",30],["Guava Juice",30],["Prune Juice",30],["Carrot Juice",15],["Green Smoothie",15],["Acai Bowl",30],["Lassi",30]],
+  "fd-mocktail": [["Mojito",10],["Shirley Temple",10],["Pina Colada",10],["Margarita",10],["Martini",10],["Old Fashioned",15],["Cosmopolitan",15],["Espresso Martini",15],["Bloody Mary",15],["Virgin Mary",30],["Arnold Palmer",30],["Aperol Spritz",15],["Negroni",30],["Daiquiri",30],["Mint Julep",30],["Manhattan",30],["Mai Tai",30],["Paloma",60]],
+  "fd-fermented": [["Yogurt",10],["Kimchi",10],["Sauerkraut",15],["Kombucha",15],["Miso",15],["Cheese",10],["Sourdough",15],["Kefir",30],["Tempeh",30],["Natto",30],["Soy Sauce",10],["Pickles",10],["Vinegar",10],["Salami",30],["Kvas",85],["Idli",60],["Tapai",85]],
+  "fd-pickle": [["Cucumbers",10,["pickles","dill pickle"]],["Kimchi",10],["Pickled Onions",15],["Pickled Ginger",15],["Pickled Jalapenos",15],["Sauerkraut",15],["Olives",10],["Capers",30],["Pickled Eggs",30],["Pickled Radish",30],["Pickled Beets",30],["Atchara",60],["Acar",30],["Umeboshi",60],["Pickled Herring",60],["Okra",60]],
+  "fd-jam": [["Strawberry Jam",10],["Grape Jelly",10],["Maple Syrup",10],["Honey",10],["Blueberry Jam",15],["Raspberry Jam",15],["Orange Marmalade",15],["Apricot Jam",30],["Fig Jam",30],["Kaya",30],["Apple Butter",30],["Peach Jam",30],["Blackberry Jam",30],["Agave",30],["Molasses",30],["Guava Jelly",60],["Quince Paste",85]],
+  "fd-oil": [["Olive Oil",10],["Vegetable Oil",10],["Canola Oil",10],["Coconut Oil",10],["Sesame Oil",15],["Sunflower Oil",15],["Avocado Oil",15],["Butter",10],["Ghee",15],["Peanut Oil",30],["Corn Oil",30],["Grapeseed Oil",30],["Truffle Oil",30],["Palm Oil",15],["Lard",30],["Walnut Oil",60],["Flaxseed Oil",60]],
+  "fd-grain": [["Rice",10],["Wheat",10],["Oats",10],["Corn",10,["maize"]],["Barley",15],["Quinoa",15],["Rye",15],["Buckwheat",30],["Millet",30],["Sorghum",60],["All-Purpose Flour",10],["Almond Flour",30],["Spelt",60],["Farro",60],["Teff",85],["Amaranth",85],["Bulgur",60]],
+  "fd-chocolate": [["Hershey's",10],["Cadbury",10],["Lindt",10],["Ferrero Rocher",10],["Kit Kat",10],["Godiva",15],["Toblerone",15],["Ghirardelli",15],["Milka",15],["Kinder",10],["Mars",10],["Nestle",10],["M&M's",10],["Ritter Sport",30],["Valrhona",60],["Tony's Chocolonely",30],["Royce",30],["Patchi",60]],
+  "fd-fast-food": [["McDonald's",10],["KFC",10],["Burger King",10],["Subway",10],["Pizza Hut",10],["Domino's",10],["Wendy's",10],["Taco Bell",10],["Popeyes",15],["Chipotle",15],["Five Guys",15],["In-N-Out",15],["Shake Shack",15],["Jollibee",15],["Nando's",15],["A&W",15],["Marrybrown",30],["Chick-fil-A",15]],
+  "fd-coffee-chain": [["Starbucks",10],["Dunkin'",10,["dunkin donuts"]],["Costa Coffee",15],["Gong Cha",15],["Chatime",15],["Tealive",15],["CHAGEE",15],["KOI",15],["Tiger Sugar",30],["Zus Coffee",15],["Tim Hortons",15],["Blue Bottle",30],["Luckin Coffee",30],["Heytea",30],["The Alley",30],["Mixue",15],["Arabica",30]],
+  "fd-kitchen-utensil": [["Knife",10],["Spatula",10],["Whisk",10],["Spoon",10],["Tongs",10],["Ladle",15],["Peeler",15],["Grater",15],["Colander",15],["Rolling Pin",15],["Cutting Board",10],["Can Opener",15],["Garlic Press",30],["Mandoline",60],["Zester",60],["Tasting Spoon",60],["Bench Scraper",60]],
+  "fd-cooking-method": [["Baking",10],["Frying",10],["Boiling",10],["Grilling",10],["Roasting",10],["Steaming",10],["Sauteing",15],["Simmering",15],["Braising",30],["Poaching",30],["Broiling",30],["Smoking",15],["Deep Frying",10],["Stir Frying",10],["Sous Vide",30],["Blanching",30],["Air Frying",10],["Fermenting",30]],
+  "fd-spicy-pepper": [["Jalapeno",10],["Habanero",10],["Ghost Pepper",15],["Carolina Reaper",15],["Cayenne",15],["Serrano",15],["Bell Pepper",10],["Poblano",30],["Thai Chili",15,["bird's eye chili"]],["Scotch Bonnet",30],["Chipotle",30],["Anaheim",60],["Shishito",30],["Pepperoncini",30],["Pepper X",60],["Fresno",60],["Aji Amarillo",85]],
+  "msc-history-event": [["World War II",10,["ww2","wwii"]],["World War I",10,["ww1","wwi"]],["Moon Landing",10],["French Revolution",15],["Industrial Revolution",15],["American Revolution",15],["Fall of the Berlin Wall",15],["Renaissance",15],["Black Death",15],["Cold War",10],["Russian Revolution",30],["Boston Tea Party",30],["Sinking of the Titanic",15],["Signing of Magna Carta",60],["Fall of Constantinople",60],["Meiji Restoration",60]],
+  "msc-empire": [["Roman Empire",10,["rome"]],["Ancient Egypt",10,["egypt"]],["Ottoman Empire",15],["Mongol Empire",15],["British Empire",10],["Persian Empire",15],["Aztec Empire",15],["Inca Empire",15],["Maya Civilization",15,["mayan"]],["Byzantine Empire",30],["Han Dynasty",30],["Ming Dynasty",30],["Alexander the Great",30,["macedonian"]],["Babylonian",30],["Sumerian",60],["Khmer Empire",60],["Malacca Sultanate",60]],
+  "msc-ruler": [["Julius Caesar",10],["Cleopatra",10],["Queen Elizabeth II",10],["Alexander the Great",10],["Genghis Khan",10],["Napoleon",10],["Queen Victoria",15],["King Henry VIII",15],["Catherine the Great",30],["Charlemagne",30],["Louis XIV",30],["Qin Shi Huang",30],["Akbar",60],["Mansa Musa",30],["Suleiman",60],["Kublai Khan",60],["Ashoka",60]],
+  "msc-explorer": [["Christopher Columbus",10,["columbus"]],["Ferdinand Magellan",15,["magellan"]],["Marco Polo",10],["Vasco da Gama",15],["James Cook",30],["Zheng He",30],["Neil Armstrong",10],["Ernest Shackleton",60],["Roald Amundsen",60],["Amelia Earhart",15],["Leif Erikson",30],["Amerigo Vespucci",30],["Ibn Battuta",60],["Sacagawea",30],["Edmund Hillary",30]],
+  "msc-philosopher": [["Socrates",10],["Plato",10],["Aristotle",10],["Confucius",10],["Rene Descartes",15,["descartes"]],["Immanuel Kant",15,["kant"]],["Friedrich Nietzsche",15,["nietzsche"]],["Karl Marx",15],["Jean-Jacques Rousseau",30],["John Locke",30],["David Hume",60],["Sun Tzu",15],["Laozi",30],["Simone de Beauvoir",60],["Marcus Aurelius",30],["Diogenes",60],["Spinoza",85]],
+  "msc-treaty": [["Declaration of Independence",10],["Treaty of Versailles",15],["Magna Carta",15],["Geneva Convention",15],["Paris Agreement",15],["US Constitution",10],["Kyoto Protocol",30],["Treaty of Tordesillas",60],["Peace of Westphalia",85],["Treaty of Nanking",60],["NATO Treaty",30],["Universal Declaration of Human Rights",30],["Camp David Accords",60],["Balfour Declaration",60],["Treaty of Ghent",85]],
+  "msc-wonder": [["Great Pyramid of Giza",10,["pyramids"]],["Great Wall of China",10,["great wall"]],["Taj Mahal",10],["Colosseum",10],["Machu Picchu",10],["Petra",15],["Christ the Redeemer",15],["Chichen Itza",15],["Hanging Gardens of Babylon",30],["Lighthouse of Alexandria",30],["Colossus of Rhodes",30],["Statue of Zeus",30],["Temple of Artemis",60],["Mausoleum at Halicarnassus",85]],
+  "msc-holiday": [["Christmas",10],["New Year's",10],["Halloween",10],["Easter",10],["Thanksgiving",10],["Eid al-Fitr",10,["hari raya"]],["Chinese New Year",10,["lunar new year"]],["Diwali",10],["Ramadan",15],["Valentine's Day",10],["Hanukkah",15],["St. Patrick's Day",15],["Holi",15],["Vesak",30],["Thaipusam",30],["Songkran",30],["Day of the Dead",15,["dia de los muertos"]],["Oktoberfest",15]],
+  "msc-language": [["English",10],["Spanish",10],["Mandarin",10,["chinese"]],["French",10],["German",10],["Japanese",10],["Korean",10],["Arabic",10],["Hindi",10],["Malay",10,["bahasa melayu"]],["Portuguese",15],["Russian",10],["Italian",10],["Thai",15],["Vietnamese",15],["Cantonese",15],["Tamil",15],["Swahili",30],["Icelandic",60],["Basque",60],["Welsh",60]],
+  "msc-alphabet": [["Latin",10],["Cyrillic",15],["Greek",10],["Arabic",10],["Chinese Characters",10,["hanzi"]],["Kanji",15],["Hiragana",15],["Katakana",15],["Hangul",15],["Hebrew",15],["Devanagari",30],["Thai Script",30],["Hieroglyphics",15],["Runes",30],["Brahmi",85],["Cuneiform",60],["Morse Code",15],["Braille",15]],
+  "msc-zodiac": [["Aries",10],["Taurus",10],["Gemini",10],["Cancer",10],["Leo",10],["Virgo",10],["Libra",10],["Scorpio",10],["Sagittarius",10],["Capricorn",10],["Aquarius",10],["Pisces",10],["Dragon",15],["Rat",15],["Ox",15],["Tiger",15],["Rabbit",15],["Snake",15],["Horse",15],["Monkey",15],["Rooster",15],["Pig",15]],
+  "msc-profession": [["Doctor",10],["Teacher",10],["Engineer",10],["Lawyer",10],["Nurse",10],["Chef",10],["Firefighter",10],["Police Officer",10],["Pilot",10],["Architect",15],["Accountant",15],["Software Developer",10,["programmer"]],["Dentist",10],["Veterinarian",15],["Electrician",15],["Plumber",15],["Journalist",15],["Actuary",60],["Sommelier",60],["Archivist",60]],
+  "msc-school-sub": [["Math",10,["mathematics"]],["English",10],["Science",10],["History",10],["Geography",10],["Physics",10],["Chemistry",10],["Biology",10],["Computer Science",10],["Art",10],["Music",10],["Economics",15],["Psychology",15],["PE",10,["physical education"]],["Literature",15],["Philosophy",30],["Sociology",30],["Statistics",30],["Latin",30]],
+  "msc-uni": [["Harvard",10],["Oxford",10],["Cambridge",10],["MIT",10],["Stanford",10],["Yale",10],["Princeton",15],["Columbia",15],["Imperial College",15],["UCL",15],["NUS",15],["Tsinghua",30],["University of Tokyo",30],["ETH Zurich",30],["Caltech",15],["UC Berkeley",15],["Cornell",30],["Universiti Malaya",30],["McGill",30]],
+  "msc-tool-hw": [["Hammer",10],["Screwdriver",10],["Wrench",10],["Pliers",10],["Saw",10],["Drill",10],["Tape Measure",10],["Level",15],["Chisel",30],["Allen Key",15,["hex key"]],["Utility Knife",15],["Socket Wrench",30],["Crowbar",15],["Sander",30],["Jigsaw",30],["Wire Stripper",60],["Calipers",60],["Ratchet",30]],
+  "msc-furniture": [["Sofa",10,["couch"]],["Chair",10],["Table",10],["Bed",10],["Desk",10],["Bookshelf",10],["Dresser",15],["Wardrobe",15],["Nightstand",15],["Coffee Table",10],["Ottoman",30],["Armchair",15],["Cabinet",15],["Stool",15],["Beanbag",15],["Bench",15],["Futon",30],["Credenza",85]],
+  "msc-bedding": [["Pillow",10],["Blanket",10],["Bed",10],["Lamp",10],["Closet",10],["Alarm Clock",10],["Mirror",10],["Duvet",15],["Sheets",10],["Dresser",15],["Rug",10],["Curtains",10],["Desk",10],["Laundry Basket",15],["Fan",10],["Nightstand",15],["Humidifier",30],["White Noise Machine",60]],
+  "msc-office-item": [["Pen",10],["Stapler",10],["Paper",10],["Printer",10],["Notebook",10],["Monitor",10],["Keyboard",10],["Mouse",10],["Highlighter",10],["Sticky Notes",10,["post-its"]],["Paperclip",10],["Scissors",10],["Tape",10],["Calculator",10],["Folder",15],["Whiteboard",15],["Hole Punch",30],["Laminator",60],["Shredder",30]],
+  "msc-stationery": [["Pencil",10],["Pen",10],["Eraser",10],["Ruler",10],["Sharpener",10],["Notebook",10],["Highlighter",10],["Marker",10],["Stapler",10],["Glue",10],["Scissors",10],["Correction Tape",15],["Binder",15],["Index Card",30],["Fountain Pen",30],["Protractor",30],["Compass",30],["Washi Tape",60],["Graph Paper",30]],
+  "msc-clothing-top": [["T-Shirt",10],["Hoodie",10],["Jacket",10],["Sweater",10],["Shirt",10],["Coat",10],["Blazer",15],["Cardigan",15],["Tank Top",10],["Polo",15],["Flannel",15],["Windbreaker",30],["Vest",15],["Turtleneck",15],["Parka",30],["Bomber Jacket",30],["Peacoat",60],["Anorak",85]],
+  "msc-clothing-bot": [["Jeans",10],["Shorts",10],["Sweatpants",10],["Skirt",10],["Leggings",10],["Trousers",10,["pants"]],["Cargo Pants",15],["Chinos",15],["Joggers",15],["Pleated Skirt",30],["Overalls",15],["Culottes",60],["Capris",30],["Corduroy Pants",60],["Palazzo",60],["Kilt",30],["Khakis",15]],
+  "msc-footwear": [["Sneakers",10],["Boots",10],["Sandals",10],["Flip-Flops",10],["Heels",10],["Loafers",15],["Slippers",10],["Running Shoes",10],["Crocs",10],["Clogs",30],["Oxfords",30],["Espadrilles",60],["Moccasins",30],["Cleats",15],["Chelsea Boots",30],["Wedges",30],["Brogues",60]],
+  "msc-accessory": [["Watch",10],["Sunglasses",10],["Hat",10],["Belt",10],["Necklace",10],["Ring",10],["Bracelet",10],["Earrings",10],["Scarf",10],["Gloves",10],["Backpack",10],["Wallet",10],["Cap",10],["Tie",10],["Beanie",15],["Bandana",30],["Cufflinks",60],["Brooch",60],["Suspenders",30]],
+  "msc-fabric": [["Cotton",10],["Denim",10],["Silk",10],["Wool",10],["Leather",10],["Polyester",10],["Linen",15],["Velvet",15],["Satin",15],["Fleece",15],["Cashmere",30],["Suede",30],["Nylon",15],["Flannel",15],["Corduroy",30],["Lace",15],["Tweed",60],["Spandex",15],["Chiffon",30]],
+  "msc-color-shade": [["Navy",10],["Crimson",10],["Turquoise",10],["Teal",10],["Emerald",15],["Maroon",10],["Scarlet",15],["Cyan",10],["Olive",10],["Mint",10],["Cobalt",30],["Cerulean",60],["Viridian",85],["Vermilion",60],["Chartreuse",60],["Sage",30],["Burgundy",15],["Indigo",15],["Periwinkle",30]],
+  "msc-toy-classic": [["LEGO",10],["Barbie",10],["Rubiks Cube",10,["rubik's cube"]],["Slinky",15],["Yo-Yo",10],["Hot Wheels",10],["Teddy Bear",10],["Action Figure",10],["Frisbee",10],["Hula Hoop",15],["Play-Doh",10],["Etch A Sketch",30],["Tamagotchi",15],["Beanie Babies",30],["Furby",30],["Marbles",15],["Jacks",60],["Spinning Top",15]],
+  "msc-hobby": [["Drawing",10],["Painting",10],["Reading",10],["Photography",10],["Gaming",10],["Cooking",10],["Baking",10],["Gardening",10],["Knitting",15],["Crocheting",15],["Fishing",10],["Origami",15],["Hiking",10],["Scrapbooking",30],["Woodworking",30],["Pottery",30],["Birdwatching",30],["Model Building",30],["Calligraphy",30]],
+  "msc-vehicle-land": [["Car",10],["Bus",10],["Train",10],["Bicycle",10,["bike"]],["Motorcycle",10],["Truck",10],["Van",10],["Taxi",10],["Scooter",10],["Skateboard",10],["Subway",10],["Tram",15],["Ambulance",10],["Fire Truck",10],["Tractor",15],["Tuk-Tuk",30],["Segway",30],["Golf Cart",15]],
+  "msc-vehicle-sea": [["Yacht",10],["Cruise Ship",10],["Submarine",10],["Canoe",10],["Kayak",10],["Sailboat",10],["Ferry",10],["Cargo Ship",15],["Jet Ski",10],["Rowboat",10],["Speedboat",10],["Aircraft Carrier",15],["Tugboat",30],["Gondola",30],["Catamaran",30],["Hovercraft",30],["Destroyer",30],["Raft",15]],
+  "msc-vehicle-air": [["Airplane",10,["plane"]],["Helicopter",10],["Hot Air Balloon",10],["Jet",10],["Glider",30],["Blimp",30],["Fighter Jet",15],["Seaplane",30],["Drone",10],["Biplane",30],["Airship",30],["Paraglider",30],["Ultralight",60],["Stealth Bomber",30],["Gyrocopter",85],["Zeppelin",30]],
+  "msc-airline": [["AirAsia",10],["Malaysia Airlines",10,["mas"]],["Singapore Airlines",10],["Emirates",10],["Qatar Airways",10],["Delta",10],["American Airlines",10],["United",10],["British Airways",10],["Lufthansa",15],["Cathay Pacific",15],["ANA",15],["JAL",15],["Qantas",15],["Ryanair",15],["KLM",30],["Thai Airways",30],["Etihad",30],["Turkish Airlines",15]],
+  "msc-car-brand": [["Toyota",10],["Honda",10],["BMW",10],["Mercedes-Benz",10,["mercedes"]],["Ford",10],["Tesla",10],["Porsche",10],["Ferrari",10],["Audi",10],["Volkswagen",10,["vw"]],["Nissan",10],["Hyundai",10],["Kia",10],["Mazda",15],["Subaru",15],["Lamborghini",10],["Volvo",15],["Proton",15],["Perodua",15],["Lexus",15]],
+  "msc-car-model": [["Civic",10,["honda civic"]],["Corolla",10,["toyota corolla"]],["Mustang",10],["Model 3",10],["911",10,["porsche 911"]],["Golf",15],["Camry",10],["Prius",15],["Beetle",15],["Myvi",15],["Wrangler",15],["Supra",15],["Miata",15,["mx-5"]],["F-150",15],["GT-R",15,["gtr"]],["Countach",30],["LFA",60],["Civic Type R",30]],
+  "msc-train": [["Shinkansen",10,["bullet train"]],["London Underground",10,["the tube"]],["NYC Subway",10],["Orient Express",15],["Tokyo Metro",15],["Paris Metro",15],["TGV",30],["Eurostar",15],["Trans-Siberian",30],["MRT",15],["LRT",15],["Maglev",30],["MTR",30],["Polar Express",15],["Glacier Express",60],["Chunnel",30]],
+  "msc-sport-gear": [["Tennis Racket",10],["Basketball",10],["Helmet",10],["Soccer Ball",10],["Golf Club",10],["Baseball Bat",10],["Skateboard",10],["Boxing Gloves",10],["Goggles",10],["Cleats",15],["Shin Guards",15],["Shuttlecock",15],["Hockey Stick",15],["Javelin",30],["Kettlebell",15],["Mouthguard",30],["Racket",10]],
+  "msc-gym-move": [["Push-up",10],["Squat",10],["Pull-up",10],["Bench Press",10],["Deadlift",10],["Plank",10],["Lunge",10],["Bicep Curl",10],["Burpee",15],["Sit-up",10],["Crunch",10],["Shoulder Press",15],["Row",15],["Dip",15],["Lat Pulldown",15],["Leg Press",15],["Hip Thrust",30],["Bulgarian Split Squat",30]],
+  "msc-hospital-item": [["Stethoscope",10],["Bed",10],["Wheelchair",10],["Syringe",10],["Bandage",10],["IV Drip",10],["Scalpel",15],["Mask",10],["X-Ray",10],["Thermometer",10],["MRI",15],["Defibrillator",15],["Crutches",15],["Gloves",10],["Clipboard",15],["Stretcher",15],["Otoscope",60],["Gurney",30]],
+  "msc-beach-item": [["Towel",10],["Sunscreen",10],["Sunglasses",10],["Swimsuit",10],["Umbrella",10],["Flip-Flops",10],["Hat",10],["Chair",10],["Cooler",15],["Ball",10,["beach ball"]],["Bucket",15],["Shovel",15],["Floatie",15],["Book",10],["Speaker",15],["Water Bottle",10],["Surfboard",15],["Snorkel",30]],
+  "msc-travel-item": [["Passport",10],["Toothbrush",10],["Charger",10],["Clothes",10],["Shoes",10],["Wallet",10],["Headphones",10],["Underwear",10],["Suitcase",10],["Sunglasses",10],["Adapter",15],["Neck Pillow",15],["Toiletries",15],["Power Bank",10],["Medication",15],["Camera",15],["Eye Mask",30],["Packing Cubes",30]],
+  "msc-party-item": [["Cake",10],["Balloons",10],["Candles",10],["Presents",10,["gifts"]],["Party Hat",10],["Confetti",10],["Banner",15],["Streamers",15],["Pinata",15],["Music",10],["Drinks",10],["Pizza",10],["Paper Plates",15],["Cups",10],["Goodie Bags",30],["Bouncy Castle",30],["Noise Maker",30]],
+  "msc-weather-gear": [["Umbrella",10],["Raincoat",10],["Jacket",10],["Boots",10],["Gloves",10],["Scarf",10],["Beanie",10],["Sweater",10],["Hoodie",10],["Poncho",15],["Snow Boots",15],["Hand Warmers",30],["Earmuffs",30],["Galoshes",60],["Thermal Underwear",30],["Windbreaker",30],["Parka",30]],
+  "msc-garden-item": [["Shovel",10],["Rake",10],["Watering Can",10],["Hose",10],["Gloves",10],["Lawnmower",10],["Trowel",15],["Shears",15],["Wheelbarrow",15],["Pot",10],["Seeds",10],["Soil",10],["Fertilizer",15],["Hoe",30],["Sprinkler",15],["Mulch",30],["Trellis",60],["Compost Bin",30]],
+  "msc-pet-item": [["Leash",10],["Collar",10],["Bowl",10],["Food",10],["Bed",10],["Toys",10],["Litter Box",15],["Crate",15],["Brush",15],["Nail Clippers",30],["Scratching Post",15],["Carrier",15],["Harness",15],["Treat",10],["Fish Tank",15],["Wheel",30],["Pee Pad",30],["Clicker",60]],
+  "msc-store-type": [["Grocery Store",10,["supermarket"]],["Bakery",10],["Pharmacy",10],["Bookstore",10],["Clothing Store",10],["Convenience Store",10],["Hardware Store",15],["Pet Store",15],["Electronics Store",15],["Flower Shop",15],["Jewelry Store",15],["Shoe Store",15],["Butcher",30],["Antique Shop",30],["Thrift Store",15],["Haberdashery",85],["Apothecary",60]],
+  "msc-building-type": [["House",10],["Apartment",10],["Skyscraper",10],["School",10],["Hospital",10],["Library",10],["Museum",10],["Church",10],["Mosque",10],["Temple",10],["Mall",10],["Office",10],["Factory",15],["Warehouse",15],["Stadium",10],["Castle",10],["Lighthouse",15],["Bungalow",30],["Silo",60]],
+  "msc-material": [["Brick",10],["Wood",10],["Concrete",10],["Steel",10],["Glass",10],["Stone",10],["Cement",10],["Drywall",15],["Marble",15],["Granite",15],["Aluminum",15],["Copper",15],["Bamboo",30],["Asphalt",30],["Clay",15],["Stucco",60],["Rebar",60],["Slate",60]],
+  "msc-shape-sym": [["Question Mark",10],["Exclamation Mark",10],["Period",10],["Comma",10],["Heart",10],["Star",10],["Dollar Sign",10],["Hashtag",10],["Ampersand",15],["Asterisk",15],["Semicolon",15],["Colon",15],["At Symbol",15],["Percent",10],["Tilde",30],["Caret",60],["Interrobang",85],["Pilcrow",100]],
+  "msc-phobia": [["Arachnophobia",10],["Claustrophobia",10],["Acrophobia",15],["Agoraphobia",30],["Trypophobia",15],["Thalassophobia",30],["Ophidiophobia",30],["Cynophobia",60],["Coulrophobia",30],["Nyctophobia",60],["Astraphobia",60],["Hemophobia",60],["Aerophobia",60],["Emetophobia",85],["Megalophobia",60]],
+  "msc-emotion": [["Happy",10],["Sad",10],["Angry",10],["Scared",10],["Excited",10],["Nervous",10],["Bored",10],["Jealous",10],["Proud",15],["Anxious",10],["Surprised",10],["Confused",10],["Relieved",15],["Nostalgic",30],["Guilty",15],["Awe",30],["Schadenfreude",85],["Melancholy",60],["Envy",15]],
+  "msc-genre-book": [["Fantasy",10],["Sci-Fi",10,["science fiction"]],["Mystery",10],["Romance",10],["Horror",10],["Thriller",10],["Biography",10],["History",10],["Memoir",15],["Self-Help",15],["Young Adult",15,["ya"]],["Dystopian",15],["Crime",15],["Historical Fiction",15],["Poetry",15],["Graphic Novel",15],["Magical Realism",60],["Cyberpunk",30]],
+  "msc-award": [["Nobel Prize",10],["Oscar",10,["academy award"]],["Grammy",10],["Pulitzer Prize",15],["Emmy",10],["Tony Award",15],["Golden Globe",15],["Ballon d'Or",15],["Fields Medal",30],["Booker Prize",30],["Olympic Gold",10],["Pritzker Prize",60],["Turing Award",30],["TIME Person of the Year",30],["BAFTA",30],["Cannes Palme d'Or",30]],
+  "msc-charity": [["United Nations",10,["un"]],["Red Cross",10],["WHO",10,["world health organization"]],["UNICEF",10],["NATO",10],["WWF",15],["UNESCO",15],["Greenpeace",15],["Amnesty International",30],["Doctors Without Borders",30],["ASEAN",15],["European Union",10,["eu"]],["World Bank",15],["IMF",30],["OPEC",30],["Interpol",30]],
+  "msc-company-tech": [["Apple",10],["Google",10],["Microsoft",10],["Amazon",10],["Meta",10],["Samsung",10],["Sony",10],["Nvidia",10],["Intel",15],["AMD",15],["Tesla",10],["Nintendo",10],["Netflix",10],["IBM",15],["Oracle",30],["Qualcomm",30],["ASML",60],["TSMC",30]],
+  "msc-company-food": [["Coca-Cola",10],["PepsiCo",10],["Nestle",10],["Kraft Heinz",15],["Kellogg's",10],["Mars",15],["Mondelez",30],["Unilever",15],["Danone",30],["General Mills",30],["Tyson",60],["Red Bull",10],["Hershey's",10],["McDonald's",10],["Ferrero",30],["Lindt",30],["Ajinomoto",30]],
+  "msc-brand-watch": [["Rolex",10],["Casio",10],["Seiko",10],["Omega",10],["G-Shock",10],["Patek Philippe",15],["Audemars Piguet",30,["ap"]],["Tissot",15],["Cartier",15],["TAG Heuer",15],["Swatch",15],["Citizen",15],["Fossil",15],["Timex",15],["Breitling",30],["Grand Seiko",30],["Tudor",30],["IWC",60]],
+  "msc-brand-toy": [["LEGO",10],["Hasbro",10],["Mattel",10],["Bandai",15],["Fisher-Price",15],["Hot Wheels",10],["Nerf",10],["Play-Doh",10],["Funko",15],["Jellycat",30],["Sanrio",15],["Tomy",30],["Playmobil",30],["Takara Tomy",30],["VTech",30],["Melissa & Doug",60],["Ravensburger",60]],
+  "msc-card-suit": [["Chess",10],["Checkers",10],["Poker",10],["Backgammon",15],["Mahjong",15],["Dominoes",10],["Darts",10],["Pool",10,["billiards"]],["Ping Pong",10],["Monopoly",10],["Charades",10],["Pictionary",15],["Go",30],["Cribbage",60],["Snooker",30],["Foosball",30],["Shuffleboard",60]],
+  "msc-sound-effect": [["Rain",10],["Thunder",10],["Wind",10],["Ocean Waves",10],["Birdsong",10],["Crackling Fire",10],["Waterfall",15],["Footsteps",15],["Heart Beat",15],["Leaves Rustling",30],["Crickets",15],["Howling Wolf",30],["Branch Snapping",30],["Brook",30],["Cicadas",30],["Dripping Water",15],["Avalanche",60]],
+  "msc-smell": [["Vanilla",10],["Lavender",10],["Rose",10],["Fresh Cut Grass",10],["Coffee",10],["Cinnamon",10],["Rain",15,["petrichor"]],["Pine",15],["Mint",10],["Lemon",10],["Jasmine",15],["Sandalwood",30],["Cedar",30],["Ocean Breeze",15],["Campfire",15],["Fresh Bread",10],["Bergamot",60],["Oud",30],["Patchouli",60]]
+};
 
     const EXTRA_PROMPTS = EXTRA_PROMPT_SPECS.map(([id, pk, cat, text]) => ({
       id,
@@ -4124,7 +4342,60 @@ const SKIN_UPGRADES = {
       return (wordEnd > 40 ? slice.slice(0, wordEnd) : slice).replace(/[,;:\-—]+$/, '').trim() + '…';
     }
 
-    async function checkWikipediaFallback(prompt, rawInput) {
+    async function callAiJudge(prompt, rawInput) {
+      const clean = String(rawInput || '').trim();
+      if (clean.length < 2) return null;
+      const SUPABASE_AI_JUDGE_URL = 'https://dqvuiaczanulnlzubyus.supabase.co/functions/v1/ai-judge';
+      try {
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
+        const aiRes = await fetch(SUPABASE_AI_JUDGE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(SUPABASE_ANON_KEY ? { apikey: SUPABASE_ANON_KEY } : {}) },
+          body: JSON.stringify({
+            prompt: prompt.prompt,
+            category: prompt.category || 'General',
+            answer: clean
+          }),
+          ...(ctrl ? { signal: ctrl.signal } : {})
+        });
+        if (timer) clearTimeout(timer);
+        if (!aiRes.ok) {
+          try { console.warn('[EXPIRED AI Judge] HTTP', aiRes.status, await aiRes.text()); } catch (_) {}
+          return null;
+        }
+        const ai = await aiRes.json();
+        if (ai && typeof ai.valid === 'boolean') {
+          if (ai.valid) {
+            const validScores = [10, 30, 60, 85, 100];
+            const aiScore = validScores.includes(Number(ai.score)) ? Number(ai.score) : 30;
+            return {
+              name: String(ai.name || clean),
+              score: aiScore,
+              note: 'VERIFIED BY AI JUDGE',
+              extract: clipSentence(ai.reason, 220),
+              source: 'gemini'
+            };
+          }
+          const aiReason = String(ai.reason || '').trim();
+          const isFakeEmptyReject = !aiReason || /^(judge error|gemini_api_key missing|invalid answer)\.?$/i.test(aiReason);
+          if (!isFakeEmptyReject) {
+            return {
+              rejected: true,
+              reason: aiReason,
+              suggestion: String(ai.didYouMean || ''),
+              source: 'gemini'
+            };
+          }
+          try { console.warn('[EXPIRED AI Judge] Empty/error response, falling back:', ai); } catch (_) {}
+        }
+      } catch (e) {
+        try { console.warn('[EXPIRED AI Judge] fallback:', e && e.message || e); } catch (_) {}
+      }
+      return null;
+    }
+
+    async function checkWikipediaFallback(prompt, rawInput, skipAi = false) {
       let queryInput = rawInput;
       let translatedNote = '';
       // Only trigger Wikidata translation for non-Latin scripts (not accented Latin letters like ñ, é, ü, ç!)
@@ -4156,56 +4427,16 @@ const SKIN_UPGRADES = {
         return { rejected: true, reason: `"${rawInput}" doesn't satisfy the rule in "${prompt.prompt}".` };
       }
 
-      // Step 0.5: Call live Supabase Gemini AI Judge FIRST (strict Google-Search grounded verdict & rarity score!)
+      // Step 0.5: Call live Supabase Gemini AI Judge FIRST unless the caller already ran it.
       // Only falls back to Wikipedia/Wikidata below if the Edge Function is unreachable or errors.
-      const SUPABASE_AI_JUDGE_URL = 'https://dqvuiaczanulnlzubyus.supabase.co/functions/v1/ai-judge';
-      try {
-        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
-        const aiRes = await fetch(SUPABASE_AI_JUDGE_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...(SUPABASE_ANON_KEY ? { apikey: SUPABASE_ANON_KEY } : {}) },
-          body: JSON.stringify({
-            prompt: prompt.prompt,
-            category: prompt.category || 'General',
-            answer: queryInput
-          }),
-          ...(ctrl ? { signal: ctrl.signal } : {})
-        });
-        if (timer) clearTimeout(timer);
-        if (aiRes.ok) {
-          const ai = await aiRes.json();
-          if (ai && typeof ai.valid === 'boolean') {
-            if (ai.valid) {
-              const validScores = [10, 30, 60, 85, 100];
-              const aiScore = validScores.includes(Number(ai.score)) ? Number(ai.score) : 30;
-              return {
-                name: String(ai.name || rawInput),
-                score: aiScore,
-                note: `${translatedNote}VERIFIED BY AI JUDGE`,
-                extract: clipSentence(ai.reason, 220),
-                source: 'gemini'
-              };
-            }
-            // CRITICAL FIX: If Gemini Edge Function returned valid:false with NO real reason
-            // (e.g. empty "{}" parse when Gemini API errored/rate-limited with HTTP 200),
-            // do NOT auto-reject valid answers — fall through to Wikipedia verification!
-            const aiReason = String(ai.reason || '').trim();
-            const isFakeEmptyReject = !aiReason || /^(judge error|gemini_api_key missing|invalid answer)\.?$/i.test(aiReason);
-            if (!isFakeEmptyReject) {
-              return {
-                rejected: true,
-                reason: aiReason,
-                suggestion: String(ai.didYouMean || '')
-              };
-            }
-            try { console.warn('[EXPIRED AI Judge] Empty/error response, falling back to Wikipedia:', ai); } catch (_) {}
+      if (!skipAi) {
+        const aiVerdict = await callAiJudge(prompt, queryInput);
+        if (aiVerdict) {
+          if (!aiVerdict.rejected && translatedNote) {
+            return { ...aiVerdict, note: `${translatedNote}${aiVerdict.note}` };
           }
-        } else {
-          try { console.warn('[EXPIRED AI Judge] HTTP', aiRes.status, await aiRes.text()); } catch (_) {}
+          return aiVerdict;
         }
-      } catch (e) {
-        try { console.warn('[EXPIRED AI Judge] fallback to Wikipedia:', e && e.message || e); } catch (_) {}
       }
 
       // Step 1: Search Wikipedia for the exact entity typed (strictly disambiguated!)
@@ -4247,7 +4478,7 @@ const SKIN_UPGRADES = {
             };
           }
           // Retry Wikipedia once with the English label
-          const retry = await checkWikipediaFallback(prompt, tr.enLabel);
+          const retry = await checkWikipediaFallback(prompt, tr.enLabel, true);
           if (retry && !retry.rejected) {
             retry.note = `TRANSLATED "${rawInput}" → ${retry.note}`;
           }
@@ -4880,9 +5111,47 @@ const SKIN_UPGRADES = {
       hideDidYouMean();
 
       const prompt = game.prompts[game.index];
+      const hintEl = document.getElementById('verifyHint');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // PRIMARY JUDGE: Always ask live Supabase Gemini AI Judge FIRST!
+      if (raw.length >= 2) {
+        if (hintEl) { hintEl.textContent = '[ JUDGING WITH AI... ]'; hintEl.classList.remove('hidden'); }
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const ai = await callAiJudge(prompt, raw);
+          if (hintEl) hintEl.classList.add('hidden');
+          if (submitBtn) submitBtn.disabled = false;
+          if (ai && !ai.rejected) {
+            clearTimer();
+            finalizeAnswer(raw, ai.score, ai.name, ai.note, 'gemini', ai.extract);
+            return;
+          }
+          if (ai && ai.rejected) {
+            window._lastWikiReject = ai.reason;
+            if (!skipDym && ai.suggestion && showDidYouMean(ai.suggestion, raw)) return;
+            if (settings.forgiving) {
+              updateRetryBadge();
+              chipTone(240, 0.08, 'square', 0.03);
+              const card = document.getElementById('promptCard');
+              card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+              document.getElementById('retryNoticeText').textContent = `${ai.reason} (Try again!)`;
+              document.getElementById('retryNotice').classList.remove('hidden');
+              inputEl.select(); inputEl.focus(); return;
+            }
+            clearTimer();
+            finalizeAnswer(raw, 0, null, ai.reason, 'miss');
+            return;
+          }
+        } catch (err) {
+          if (hintEl) hintEl.classList.add('hidden');
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      }
+
+      // FALLBACK 1 (only when AI Judge is unreachable/error): Local DB match
       const match = matchLocalAnswer(prompt, raw);
       if (match) {
-        // Fuzzy match? Nudge the user before locking it in!
         if (!match.exact && !skipDym && norm(raw) !== norm(match.answer.name)) {
           if (showDidYouMean(match.answer.name, raw)) return;
         }
@@ -4891,13 +5160,14 @@ const SKIN_UPGRADES = {
         return;
       }
 
+      // FALLBACK 2 (only when AI Judge is unreachable/error & local DB misses): Wikipedia archive
       if (settings.wikiFallback) {
-        document.getElementById('verifyHint').classList.remove('hidden');
-        document.getElementById('submitBtn').disabled = true;
+        if (hintEl) { hintEl.textContent = '[ FALLING BACK TO WIKIPEDIA... ]'; hintEl.classList.remove('hidden'); }
+        if (submitBtn) submitBtn.disabled = true;
         try {
-          const wiki = await checkWikipediaFallback(prompt, raw);
-          document.getElementById('verifyHint').classList.add('hidden');
-          document.getElementById('submitBtn').disabled = false;
+          const wiki = await checkWikipediaFallback(prompt, raw, true);
+          if (hintEl) hintEl.classList.add('hidden');
+          if (submitBtn) submitBtn.disabled = false;
           if (wiki && !wiki.rejected) {
             clearTimer();
             finalizeAnswer(raw, wiki.score, wiki.name, wiki.note, wiki.source || 'wiki', wiki.extract);
@@ -4914,8 +5184,8 @@ const SKIN_UPGRADES = {
             window._lastWikiReject = '';
           }
         } catch (err) {
-          document.getElementById('verifyHint').classList.add('hidden');
-          document.getElementById('submitBtn').disabled = false;
+          if (hintEl) hintEl.classList.add('hidden');
+          if (submitBtn) submitBtn.disabled = false;
         }
       }
 
