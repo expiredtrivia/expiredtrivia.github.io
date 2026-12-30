@@ -250,8 +250,108 @@
     }
     .feedback-pop { animation: feedbackSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+    /* === UPGRADED HUGE EQUIPPED-SKIN TRIVIA FX === */
+    .trivia-fx-stage {
+      position: fixed; inset: 0; pointer-events: none; z-index: 95;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    @keyframes triviaFlash {
+      0% { opacity: 0; }
+      18% { opacity: 0.72; }
+      100% { opacity: 0; }
+    }
+    .trivia-fx-flash {
+      position: absolute; inset: 0;
+      animation: triviaFlash 0.95s ease-out forwards;
+    }
+    @keyframes triviaRingBurst {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8) rotate(22deg); }
+    }
+    .trivia-fx-ring {
+      position: absolute; left: 50%; top: 50%;
+      width: 210px; height: 210px;
+      border: 6px solid var(--ring-col, #a3e635);
+      box-shadow: 0 0 28px var(--ring-col, #a3e635);
+      animation: triviaRingBurst 0.92s cubic-bezier(0.12, 0.85, 0.32, 1) forwards;
+    }
+    .trivia-fx-ring.delay { animation-delay: 0.12s; border-width: 4px; }
+    @keyframes triviaHeroSlam {
+      0% { opacity: 0; transform: translateY(70px) scale(0.32) rotate(-14deg); }
+      28% { opacity: 1; transform: translateY(-16px) scale(1.18) rotate(5deg); }
+      46% { opacity: 1; transform: translateY(4px) scale(0.96) rotate(-2deg); }
+      68% { opacity: 1; transform: translateY(-6px) scale(1.04) rotate(1deg); }
+      85% { opacity: 1; transform: translateY(-10px) scale(1.0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-56px) scale(0.84) rotate(0deg); }
+    }
+    @keyframes triviaHeroSpoil {
+      0% { opacity: 0; transform: translateY(-50px) scale(0.55) rotate(-12deg); }
+      22% { opacity: 1; transform: translateY(6px) scale(1.08) rotate(8deg); }
+      38% { opacity: 1; transform: translateX(-10px) rotate(-6deg); }
+      52% { opacity: 1; transform: translateX(10px) rotate(5deg); }
+      66% { opacity: 1; transform: translateX(-5px) rotate(-3deg); }
+      100% { opacity: 0; transform: translateY(48px) scale(0.78) rotate(12deg); }
+    }
+    .trivia-hero-wrap {
+      position: relative; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 10px;
+      animation: triviaHeroSlam 1.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .trivia-hero-wrap.spoil {
+      animation: triviaHeroSpoil 1.28s ease-out forwards;
+    }
+    .trivia-hero-skin {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 0 26px var(--hero-glow, #a3e635)) drop-shadow(0 8px 0 rgba(9,8,15,0.85));
+      image-rendering: pixelated;
+    }
+    .trivia-hero-skin svg { width: 100%; height: 100%; image-rendering: pixelated; }
+    .trivia-hero-rays {
+      position: absolute; left: 50%; top: 50%;
+      width: 340px; height: 340px;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        var(--ray-col, rgba(250,204,21,0.34)) 0deg 9deg,
+        transparent 9deg 24deg
+      );
+      mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.85) 36%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.85) 36%, transparent 72%);
+      animation: triviaRaySpin 1.48s linear forwards;
+      z-index: -1;
+    }
+    @keyframes triviaRaySpin {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      22% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1) rotate(25deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45) rotate(88deg); }
+    }
+    .trivia-hero-pop {
+      font-family: 'Press Start 2P', monospace;
+      text-align: center;
+      text-shadow: 4px 4px 0 #09080f, -2px -2px 0 #09080f, 2px -2px 0 #09080f, -2px 2px 0 #09080f;
+      white-space: nowrap;
+    }
+    .trivia-hero-badge {
+      font-family: 'Silkscreen', monospace;
+      background: rgba(15, 13, 28, 0.92);
+      border: 3px solid var(--badge-col, #a3e635);
+      box-shadow: 4px 4px 0 #09080f;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .trivia-fx-stage .trivia-pixel-bit {
+      position: fixed; left: 50%; top: 50%;
+      image-rendering: pixelated;
+      text-shadow: 2px 2px 0 #09080f;
+      animation: pixelBurst var(--dur, 1.05s) cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .prompt-pop, .stamp-slam, .card-shake, .card-glow-rare, .score-bump, .trivia-float-pop, .trivia-pixel-bit, .feedback-pop {
+      .prompt-pop, .stamp-slam, .card-shake, .card-glow-rare, .score-bump, .trivia-float-pop, .trivia-pixel-bit, .feedback-pop, .trivia-fx-stage, .trivia-fx-flash, .trivia-fx-ring, .trivia-hero-wrap, .trivia-hero-rays {
         animation: none !important;
       }
     }
@@ -466,7 +566,7 @@
     }
     .scav-avatar {
       position: absolute; left: 16%; bottom: 26px; width: 64px; height: 64px;
-      z-index: 5; transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.35s ease, transform 0.3s ease;
+      z-index: 5; transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.25s ease, transform 0.24s ease;
       filter: drop-shadow(0 5px 0 rgba(0,0,0,0.45));
     }
     .scav-avatar.hop { animation: scavHop 0.42s ease-in-out infinite; }
@@ -527,28 +627,67 @@
     }
   
     /* EXPIRED T4 Skin Particle Animations */
-    @keyframes expBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-    @keyframes expTwinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.15; } }
-    @keyframes expSteam { 0% { transform: translateY(2px); opacity: 0; } 45% { opacity: 0.95; } 100% { transform: translateY(-4px); opacity: 0; } }
-    @keyframes expDrip { 0% { transform: translateY(-2px); opacity: 0.9; } 100% { transform: translateY(3px); opacity: 0; } }
-    @keyframes expFizz { 0% { transform: translateY(2px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-3px); opacity: 0; } }
-    @keyframes expSheen { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
-    @keyframes expFlame { 0%,100% { opacity: 0.85; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.15); } }
-    .p-anim .bob1 { animation: expBob 2.1s steps(3) infinite; }
-    .p-anim .bob2 { animation: expBob 2.5s steps(3) infinite .5s; }
-    .p-anim .bob3 { animation: expBob 1.9s steps(3) infinite .9s; }
-    .p-anim .twinkle { animation: expTwinkle 1.6s steps(2) infinite; }
-    .p-anim .pulse { animation: expTwinkle 2.0s steps(2) infinite; }
-    .p-anim .steam1 { animation: expSteam 2.2s steps(4) infinite; }
-    .p-anim .steam2 { animation: expSteam 2.6s steps(4) infinite .7s; }
-    .p-anim .steam3 { animation: expSteam 2.4s steps(4) infinite 1.2s; }
-    .p-anim .drip1 { animation: expDrip 1.8s steps(4) infinite; }
-    .p-anim .drip2 { animation: expDrip 2.1s steps(4) infinite .9s; }
-    .p-anim .fizz1 { animation: expFizz 1.7s steps(4) infinite; }
-    .p-anim .fizz2 { animation: expFizz 2.1s steps(4) infinite .5s; }
-    .p-anim .fizz3 { animation: expFizz 1.9s steps(4) infinite 1.1s; }
-    .p-anim .sheen { animation: expSheen 2.2s steps(4) infinite; }
-    .p-anim .flame { animation: expFlame 0.55s steps(2) infinite; transform-origin: 40px 23px; }
+    @keyframes expHover {
+      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 0 3px rgba(253,224,71,0.22)); }
+      50% { transform: translateY(-2.5px); filter: drop-shadow(0 2px 7px rgba(253,224,71,0.45)) drop-shadow(0 0 2px rgba(56,189,248,0.25)); }
+    }
+    @keyframes expBob {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.78; }
+      33% { transform: translateY(-2px) translateX(1px); opacity: 1; }
+      66% { transform: translateY(-1px) translateX(-1px); opacity: 0.9; }
+    }
+    @keyframes expTwinkle {
+      0%, 100% { opacity: 0.2; filter: brightness(0.9); }
+      45% { opacity: 1; filter: brightness(1.45) drop-shadow(0 0 2px currentColor); }
+      60% { opacity: 0.85; filter: brightness(1.2); }
+    }
+    @keyframes expPulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.06); filter: brightness(1.3); }
+    }
+    @keyframes expSteam {
+      0% { transform: translate(0px, 2.5px); opacity: 0; }
+      35% { transform: translate(-1px, 0px); opacity: 0.9; }
+      70% { transform: translate(1px, -3px); opacity: 0.55; }
+      100% { transform: translate(0px, -5.5px); opacity: 0; }
+    }
+    @keyframes expDrip {
+      0% { transform: translateY(-2px); opacity: 0; }
+      20% { transform: translateY(-1px); opacity: 0.95; }
+      80% { transform: translateY(2.5px); opacity: 0.75; }
+      100% { transform: translateY(4px); opacity: 0; }
+    }
+    @keyframes expFizz {
+      0% { transform: translate(0px, 2.5px); opacity: 0; }
+      30% { transform: translate(1px, 0px); opacity: 1; }
+      65% { transform: translate(-1px, -2.5px); opacity: 0.75; }
+      100% { transform: translate(0px, -4.5px); opacity: 0; }
+    }
+    @keyframes expSheen {
+      0%, 100% { opacity: 0.18; filter: brightness(1); }
+      50% { opacity: 1; filter: brightness(1.45); }
+    }
+    @keyframes expFlame {
+      0%, 100% { opacity: 0.82; transform: scaleY(0.94); filter: brightness(1); }
+      50% { opacity: 1; transform: scaleY(1.16); filter: brightness(1.28); }
+    }
+    svg:has(.p-anim) { animation: expHover 5.2s ease-in-out infinite; will-change: transform, filter; }
+    .p-anim rect { transform-box: fill-box; transform-origin: center; }
+    .p-anim .bob1 { animation: expBob 4.8s ease-in-out infinite; }
+    .p-anim .bob2 { animation: expBob 5.6s ease-in-out infinite 1.1s; }
+    .p-anim .bob3 { animation: expBob 4.4s ease-in-out infinite 2.0s; }
+    .p-anim .twinkle { animation: expTwinkle 3.8s ease-in-out infinite; }
+    .p-anim .pulse { animation: expPulse 4.6s ease-in-out infinite; }
+    .p-anim .steam1 { animation: expSteam 5.2s ease-in-out infinite; }
+    .p-anim .steam2 { animation: expSteam 6.0s ease-in-out infinite 1.4s; }
+    .p-anim .steam3 { animation: expSteam 5.6s ease-in-out infinite 2.6s; }
+    .p-anim .drip1 { animation: expDrip 4.4s ease-in-out infinite; }
+    .p-anim .drip2 { animation: expDrip 5.0s ease-in-out infinite 1.8s; }
+    .p-anim .fizz1 { animation: expFizz 4.2s ease-in-out infinite; }
+    .p-anim .fizz2 { animation: expFizz 5.0s ease-in-out infinite 1.2s; }
+    .p-anim .fizz3 { animation: expFizz 4.6s ease-in-out infinite 2.4s; }
+    .p-anim .sheen { animation: expSheen 5.4s ease-in-out infinite; }
+    .p-anim .flame { animation: expFlame 1.6s ease-in-out infinite; transform-origin: 40px 23px; }
   </style>
 </head>
 <body class="scanlines relative min-h-screen flex flex-col">
@@ -570,7 +709,7 @@
       <span id="headerSkinIcon" class="w-10 h-10 shrink-0 flex items-center justify-center"></span>
       <div class="text-left leading-none">
         <div class="font-pixel text-sm sm:text-base text-lime-300 tracking-tight">EXPIRED</div>
-        <div class="font-silk text-[9px] text-amber-200/90 mt-1">500+ PROMPTS · v50</div>
+        <div class="font-silk text-[9px] text-amber-200/90 mt-1">500+ PROMPTS · v60</div>
       </div>
     </button>
 
@@ -664,7 +803,7 @@
             <span class="font-silk text-sm font-bold">∞</span>
           </div>
           <div class="font-pixel text-sm sm:text-base leading-snug">ENDLESS DIG</div>
-          <div class="text-xs font-semibold mt-1.5 text-[#2c1230]">Random 7 from 132+ questions</div>
+          <div class="text-xs font-semibold mt-1.5 text-[#2c1230]">Random 7 from <span id="homeEndlessPromptCount">512</span>+ questions</div>
         </button>
       </div>
 
@@ -769,9 +908,9 @@
         <div class="flex items-center justify-between px-1.5 pb-1.5 font-silk text-[9px] text-amber-200/90">
           <div class="flex items-center gap-1.5">
             <span id="scannerLed" class="inline-block w-2 h-2 bg-lime-400 border border-[#13111c]"></span>
-            <span id="scannerStatusText">AISLE 7 · EXPIRY SCANNER READY</span>
+            <span id="scannerStatusText">AISLE 7 · SCANNER READY</span>
           </div>
-          <button id="skipDiveBtn" type="button" class="hidden pixel-btn bg-amber-300 text-[#13111c] font-silk text-[8px] font-bold px-2 py-0.5">SKIP ▸▸</button>
+          <button id="skipDiveBtn" type="button" class="hidden pixel-btn bg-amber-300 hover:bg-amber-200 text-[#13111c] font-silk text-[10px] font-bold tracking-wider px-3 py-1 border-2 border-[#13111c] shadow-[2px_2px_0_#13111c] cursor-pointer">SKIP ▸▸</button>
         </div>
         <div class="relative border-2 border-[#13111c] bg-[#08070f] overflow-hidden">
           <canvas id="expiryCutsceneCanvas" width="480" height="210" class="w-full h-auto block" style="image-rendering:pixelated"></canvas>
@@ -812,7 +951,7 @@
         </form>
 
         <div class="flex items-center justify-between text-[11px] font-silk text-slate-300/80">
-          <span id="retryBadge">1 FREE RETRY LEFT</span>
+          <span id="retryBadge">∞ UNLIMITED GUESSES</span>
           <button id="skipBtn" type="button" class="underline hover:text-amber-200 transition">SKIP ROUND</button>
         </div>
 
@@ -869,7 +1008,7 @@
 
       <!-- 7-Round Receipt -->
       <div class="pixel-box p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-silk text-xs font-bold uppercase text-amber-300">YOUR 7-ROUND RECEIPT</h3><span class="font-silk text-[10px] text-lime-300">TAP ANY PROMPT TO SEE ALL ANSWERS ▾</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2"><h3 id="summaryReceiptTitle" class="font-silk text-xs font-bold uppercase text-amber-300">YOUR 7-ROUND RECEIPT</h3><span class="font-silk text-[10px] text-lime-300">TAP ANY PROMPT TO SEE ALL ANSWERS ▾</span></div>
         <div id="summaryList" class="space-y-2.5"></div>
       </div>
 
@@ -879,7 +1018,7 @@
           <h3 class="font-silk text-xs font-bold uppercase text-lime-300">SEARCH ALL ANSWERS</h3>
           <div class="flex gap-1.5">
             <button id="scopeRoundBtn" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-1">THIS RUN (7)</button>
-            <button id="scopeAllBtn" class="pixel-btn bg-[#342e4f] text-white font-silk text-[10px] font-bold px-2.5 py-1">ALL (132)</button>
+            <button id="scopeAllBtn" class="pixel-btn bg-[#342e4f] text-white font-silk text-[10px] font-bold px-2.5 py-1">ALL (512)</button>
           </div>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
@@ -1290,13 +1429,11 @@
               <div id="forgeSkinPreview" class="w-12 h-12 shrink-0 flex items-center justify-center bg-[#181526] border-2 border-[#6c648e]"></div>
               <div class="min-w-0">
                 <div id="forgeSkinName" class="font-silk text-[10px] font-bold text-white truncate">Milk Carton</div>
-                <div id="forgeNextLabel" class="font-silk text-[9px] text-sky-300 mt-0.5">NEXT: UPGRADED (500 CR)</div>
+                <div id="forgeNextLabel" class="font-silk text-[9px] text-sky-300 mt-0.5">NEXT: FRESH GLAZE (500 CR)</div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto sm:justify-end">
-              <button id="forgeUpgradeBtn" type="button" class="pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap">UPGRADE →</button>
-              <button id="forgeMaxBtn" type="button" class="pixel-btn bg-fuchsia-400 text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap">MAX SKIN</button>
-              <button id="forgeUpgradeAllBtn" type="button" class="pixel-btn bg-sky-300 text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap">UPGRADE ALL</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="forgeUpgradeBtn" type="button" class="pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-3.5 py-2 whitespace-nowrap">UPGRADE →</button>
             </div>
           </div>
         </div>
@@ -1304,7 +1441,7 @@
         <div class="space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-silk text-xs font-bold text-lime-300 uppercase">YOUR SKIN LOCKER <span class="text-[9px] text-fuchsia-300 font-normal">· COMMON→RELIC + ARCADE</span></h3>
-            <span id="lockerCountLabel" class="font-silk text-[11px] text-slate-300">1 / 59 UNLOCKED</span>
+            <span id="lockerCountLabel" class="font-silk text-[11px] text-slate-300">1 / 60 UNLOCKED</span>
           </div>
           <div id="skinGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
         </div>
@@ -1437,7 +1574,7 @@
       <div class="px-5 py-4 border-b-4 border-[#3f3959] flex items-center justify-between gap-2">
         <div>
           <h2 class="font-pixel text-sm text-lime-300">FULL ANSWER ARCHIVE</h2>
-          <p class="text-xs text-slate-300 mt-1">Search all 132+ questions &amp; answers, or import/export JSON.</p>
+          <p class="text-xs text-slate-300 mt-1">Search all <span id="dbHeaderPromptCount">512</span> questions &amp; answers, or import/export JSON.</p>
         </div>
         <button id="closeDbBtn" class="pixel-btn bg-rose-400 text-[#13111c] font-silk text-xs font-bold px-2.5 py-1">X</button>
       </div>
@@ -1688,7 +1825,7 @@
         <label class="flex items-start justify-between gap-3 cursor-pointer pixel-box-soft p-3">
           <div>
             <div class="font-silk text-xs font-bold text-white">FORGIVING AUTOCORRECT</div>
-            <div class="text-xs text-slate-300 mt-0.5">Extra-forgiving typos, partial typing, 1 free retry &amp; other languages via Wikidata.</div>
+            <div class="text-xs text-slate-300 mt-0.5">Extra-forgiving typos, partial typing, unlimited retries &amp; other languages via Wikidata.</div>
           </div>
           <input id="forgivingToggle" type="checkbox" class="mt-1 w-5 h-5 accent-lime-400" />
         </label>
@@ -1978,10 +2115,12 @@
     ];
 
     const RELIC_GRADES = [
-      { level: 0, name: 'SEALED',    cost: 0,       cls: 'border-slate-400 text-slate-200',   aura: '' },
-      { level: 1, name: 'UPGRADED',  cost: 500,     cls: 'border-sky-300 text-sky-200',       aura: 'forge-g1' },
-      { level: 2, name: 'EVOLVED',   cost: 50000,   cls: 'border-pink-300 text-pink-200',     aura: 'forge-g3' },
-      { level: 3, name: 'GRAND CRU', cost: 5000000, cls: 'border-yellow-300 text-yellow-200', aura: 'forge-g5' }
+      { level: 0, name: 'SEALED',      cost: 0,       cls: 'border-slate-400 text-slate-200',    aura: '' },
+      { level: 1, name: 'FRESH GLAZE', cost: 500,     cls: 'border-sky-300 text-sky-200',        aura: 'forge-g1' },
+      { level: 2, name: 'RESERVE',     cost: 5000,    cls: 'border-amber-300 text-amber-200',    aura: 'forge-g2' },
+      { level: 3, name: 'ARTISAN',     cost: 50000,   cls: 'border-pink-300 text-pink-200',      aura: 'forge-g3' },
+      { level: 4, name: 'VINTAGE',     cost: 500000,  cls: 'border-emerald-300 text-emerald-200',aura: 'forge-g4' },
+      { level: 5, name: 'GRAND CRU',   cost: 5000000, cls: 'border-yellow-300 text-yellow-200',  aura: 'forge-g5' }
     ];
 
     const RELIC_RARITY_MULT = {
@@ -2168,8 +2307,8 @@ const SKIN_UPGRADES = {
 
       // Full standalone 24x24 bespoke model redraws (ZERO overlays, ZERO base reuse!)
       if (forgeGrade >= 1 && BESPOKE_MODELS[s.id]) {
-        const g = Math.min(3, Math.max(1, forgeGrade));
-        const tier = g === 1 ? 't2' : (g === 2 ? 't3' : 't4');
+        const g = Math.min(5, Math.max(1, forgeGrade));
+        const tier = g <= 2 ? 't2' : (g <= 4 ? 't3' : 't4');
         const entry = BESPOKE_MODELS[s.id][tier];
         if (entry) return `<svg viewBox="${entry[0]}" class="${sizeClass}" shape-rendering="crispEdges">${entry[1]}</svg>`;
       }
@@ -4332,12 +4471,17 @@ const SKIN_UPGRADES = {
       }
     }
 
-    function clipSentence(txt, maxLen = 220) {
+    function clipSentence(txt, maxLen = 360) {
       const s = String(txt || '').replace(/\s+/g, ' ').trim();
       if (s.length <= maxLen) return s;
+      // Prefer a complete sentence boundary near maxLen before truncating mid-sentence
       const slice = s.slice(0, maxLen);
       const sentEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
-      if (sentEnd >= Math.floor(maxLen * 0.45)) return slice.slice(0, sentEnd + 1).trim();
+      if (sentEnd >= Math.floor(maxLen * 0.35)) return slice.slice(0, sentEnd + 1).trim();
+      // If first sentence runs slightly past maxLen, finish that sentence up to +120 chars
+      const extended = s.slice(maxLen, maxLen + 120);
+      const nextStop = extended.search(/[.!?](\s|$)/);
+      if (nextStop !== -1) return s.slice(0, maxLen + nextStop + 1).trim();
       const wordEnd = slice.lastIndexOf(' ');
       return (wordEnd > 40 ? slice.slice(0, wordEnd) : slice).replace(/[,;:\-—]+$/, '').trim() + '…';
     }
@@ -4373,7 +4517,7 @@ const SKIN_UPGRADES = {
               name: String(ai.name || clean),
               score: aiScore,
               note: 'VERIFIED BY AI JUDGE',
-              extract: clipSentence(ai.reason, 220),
+              extract: clipSentence(ai.reason, 360),
               source: 'gemini'
             };
           }
@@ -4624,11 +4768,11 @@ const SKIN_UPGRADES = {
             name: hit.title,
             score,
             note: `${translatedNote}OBSCURITY ${obscurityPts} + DUST ${dustPts} + AGE ${relicPts} = ${rawExpired}/100`,
-            extract: clipSentence(extract, 220)
+            extract: clipSentence(extract, 360)
           };
         }
 
-        const firstSentence = clipSentence(extract, 180).replace(/\.+$/, '');
+        const firstSentence = clipSentence(extract, 320).replace(/\.+$/, '');
         bestReject = `"${rawInput}" didn't clearly match "${prompt.prompt}".`;
       }
 
@@ -4673,7 +4817,7 @@ const SKIN_UPGRADES = {
                     name: hh.title.replace(/\s*\([^)]*\)\s*$/, ''),
                     score: autoScore,
                     note: `${translatedNote}VERIFIED VIA WIKIPEDIA`,
-                    extract: clipSentence(hExtract, 220)
+                    extract: clipSentence(hExtract, 360)
                   };
                 }
               }
@@ -4713,7 +4857,7 @@ const SKIN_UPGRADES = {
                 name: label,
                 score: autoScore,
                 note: `${translatedNote}VERIFIED VIA SMART FALLBACK (WIKIDATA)`,
-                extract: clipSentence(desc, 220)
+                extract: clipSentence(desc, 360)
               };
             }
           }
@@ -4832,6 +4976,8 @@ const SKIN_UPGRADES = {
       const _hmc = document.getElementById('homeCredits'); if (_hmc) { _hmc.textContent = `${formatCR(stats.credits)} CR`; _hmc.title = `${stats.credits.toLocaleString()} CR`; }
       document.getElementById('homeSkinsCount').textContent = `${stats.ownedSkins.length}/${SKINS.length}`;
       document.getElementById('homePromptCountText').textContent = all.length.toLocaleString();
+      const _hepc = document.getElementById('homeEndlessPromptCount'); if (_hepc) _hepc.textContent = all.length.toLocaleString();
+      const _dhpc = document.getElementById('dbHeaderPromptCount'); if (_dhpc) _dhpc.textContent = all.length.toLocaleString();
       const _sab = document.getElementById('scopeAllBtn'); if (_sab) _sab.textContent = `ALL (${all.length})`;
       document.getElementById('homeAnswerCountTop').textContent = `${totalAns.toLocaleString()}`;
       document.getElementById('homeAnswerCount').textContent = totalAns.toLocaleString();
@@ -4946,7 +5092,30 @@ const SKIN_UPGRADES = {
         wrap.appendChild(sq);
       }
     }
-    function clearTimer() { if (game.timerHandle) { clearInterval(game.timerHandle); game.timerHandle = null; } }
+    function clearTimer() {
+      if (game.timerHandle) { clearInterval(game.timerHandle); game.timerHandle = null; }
+      game.timerPaused = false;
+    }
+    function pauseTimer() {
+      if (!game || !game.timerHandle || game.timerPaused || settings.timer === 0) return;
+      const now = Date.now();
+      game.timerRemainMs = Math.max(0, (game.timerRemainMs ?? 0) - (now - (game.timerLastTick || now)));
+      game.timerLastTick = now;
+      game.timerPaused = true;
+      const timerBar = document.getElementById('timerBar');
+      const timerText = document.getElementById('timerText');
+      if (timerBar) timerBar.classList.add('opacity-50');
+      if (timerText) timerText.classList.add('text-sky-300');
+    }
+    function resumeTimer() {
+      if (!game || !game.timerPaused || game.locked || !game.active || settings.timer === 0) return;
+      game.timerLastTick = Date.now();
+      game.timerPaused = false;
+      const timerBar = document.getElementById('timerBar');
+      const timerText = document.getElementById('timerText');
+      if (timerBar) timerBar.classList.remove('opacity-50');
+      if (timerText) timerText.classList.remove('text-sky-300');
+    }
     function updateRetryBadge() {
       const el = document.getElementById('retryBadge');
       if (!settings.forgiving) { el.textContent = 'STRICT MODE'; el.className = 'font-silk text-[11px] text-rose-300'; }
@@ -4986,18 +5155,27 @@ const SKIN_UPGRADES = {
         timerBar.style.width = '100%'; timerBar.className = 'h-full bg-sky-400'; return;
       }
       timerWrap.classList.remove('opacity-65');
-      const startTime = Date.now(), totalMs = settings.timer * 1000;
-      let lastSec = settings.timer;
+      const totalMs = settings.timer * 1000;
+      game.timerTotalMs = totalMs;
+      game.timerRemainMs = totalMs;
+      game.timerLastTick = Date.now();
+      game.timerLastSec = settings.timer;
+      game.timerPaused = false;
+      timerText.classList.remove('text-sky-300');
       timerText.textContent = `${settings.timer}s`; timerBar.style.width = '100%';
       timerBar.className = 'h-full bg-lime-400 transition-all duration-100 ease-linear';
 
       game.timerHandle = setInterval(() => {
-        const remain = Math.max(0, totalMs - (Date.now() - startTime));
-        const pct = (remain / totalMs) * 100;
+        if (game.locked || !game.active || game.timerPaused) return;
+        const now = Date.now();
+        game.timerRemainMs = Math.max(0, game.timerRemainMs - (now - game.timerLastTick));
+        game.timerLastTick = now;
+        const remain = game.timerRemainMs;
+        const pct = (remain / game.timerTotalMs) * 100;
         const sec = Math.ceil(remain / 1000);
         timerText.textContent = `${sec}s`; timerBar.style.width = `${pct}%`;
-        if (sec <= 5 && sec < lastSec && sec > 0) chipTone(620, 0.05, 'square', 0.025);
-        lastSec = sec;
+        if (sec <= 5 && sec < game.timerLastSec && sec > 0) chipTone(620, 0.05, 'square', 0.025);
+        game.timerLastSec = sec;
         if (pct < 25) timerBar.className = 'h-full bg-rose-400 transition-all duration-100 ease-linear';
         else if (pct < 55) timerBar.className = 'h-full bg-amber-300 transition-all duration-100 ease-linear';
         if (remain <= 0) { clearTimer(); finalizeAnswer('', 0, null, "Time's up!", 'timeout'); }
@@ -5014,18 +5192,56 @@ const SKIN_UPGRADES = {
       _dymPending = null;
     }
 
-    function showDidYouMean(suggestion, originalRaw) {
+    let _dymVerifiedCache = null;
+
+    function showDidYouMean(suggestion, originalRaw, verifiedResult = null) {
       const box = document.getElementById('didYouMeanBox');
       const txt = document.getElementById('didYouMeanText');
       if (!box || !txt || !suggestion) return false;
       const key = norm(originalRaw) + '|' + norm(suggestion);
       if (_dymDismissed.has(key)) return false;
-      _dymPending = { suggestion, originalRaw, key };
+      _dymPending = { suggestion, originalRaw, key, verifiedResult };
       txt.textContent = `"${suggestion}"`;
       document.getElementById('retryNotice')?.classList.add('hidden');
       box.classList.remove('hidden');
       chipTone(540, 0.07, 'sine', 0.035);
       return true;
+    }
+
+    async function verifyDidYouMeanSuggestion(prompt, suggestion, originalRaw, mode) {
+      const sug = String(suggestion || '').trim();
+      if (!sug || norm(sug) === norm(originalRaw)) return null;
+      const key = norm(originalRaw) + '|' + norm(sug);
+      if (_dymDismissed.has(key)) return null;
+      if (mode === 'gemini') {
+        try {
+          const check = await callAiJudge(prompt, sug);
+          if (check && !check.rejected) {
+            return { suggestion: check.name || sug, verifiedResult: { kind: 'gemini', data: check } };
+          }
+        } catch (err) {}
+        return null;
+      }
+      if (mode === 'wiki') {
+        const localCheck = matchLocalAnswer(prompt, sug);
+        if (localCheck && localCheck.answer) {
+          return {
+            suggestion: localCheck.answer.name,
+            verifiedResult: {
+              kind: 'db',
+              data: { name: localCheck.answer.name, score: localCheck.answer.score, note: `AUTOCORRECT → ${localCheck.answer.name.toUpperCase()}` }
+            }
+          };
+        }
+        try {
+          const check = await checkWikipediaFallback(prompt, sug, true);
+          if (check && !check.rejected) {
+            return { suggestion: check.name || sug, verifiedResult: { kind: check.source || 'wiki', data: check } };
+          }
+        } catch (err) {}
+        return null;
+      }
+      return null;
     }
 
     function findCloseLocalSuggestion(prompt, raw) {
@@ -5076,9 +5292,11 @@ const SKIN_UPGRADES = {
     document.getElementById('didYouMeanYesBtn')?.addEventListener('click', () => {
       if (!_dymPending) return;
       const pick = _dymPending.suggestion;
+      const verifiedResult = _dymPending.verifiedResult || null;
       hideDidYouMean();
       const inputEl = document.getElementById('answerInput');
       if (inputEl) inputEl.value = pick;
+      _dymVerifiedCache = verifiedResult ? { pickNorm: norm(pick), verifiedResult } : null;
       window._skipDymOnce = true;
       handleSubmit({ preventDefault() {} });
     });
@@ -5114,9 +5332,24 @@ const SKIN_UPGRADES = {
       const hintEl = document.getElementById('verifyHint');
       const submitBtn = document.getElementById('submitBtn');
 
+      // Use pre-verified autocorrect result immediately when the player clicked YES
+      if (skipDym && _dymVerifiedCache && _dymVerifiedCache.pickNorm === norm(raw)) {
+        const vr = _dymVerifiedCache.verifiedResult;
+        _dymVerifiedCache = null;
+        clearTimer();
+        if (vr.kind === 'db') {
+          finalizeAnswer(raw, vr.data.score, vr.data.name, vr.data.note || '', 'db');
+        } else {
+          finalizeAnswer(raw, vr.data.score, vr.data.name, vr.data.note || '', vr.kind, vr.data.extract);
+        }
+        return;
+      }
+      _dymVerifiedCache = null;
+
       // PRIMARY JUDGE: Always ask live Supabase Gemini AI Judge FIRST!
       if (raw.length >= 2) {
-        if (hintEl) { hintEl.textContent = '[ JUDGING WITH AI... ]'; hintEl.classList.remove('hidden'); }
+        pauseTimer();
+        if (hintEl) { hintEl.textContent = '[ JUDGING WITH AI... · TIMER PAUSED ]'; hintEl.classList.remove('hidden'); }
         if (submitBtn) submitBtn.disabled = true;
         try {
           const ai = await callAiJudge(prompt, raw);
@@ -5129,8 +5362,12 @@ const SKIN_UPGRADES = {
           }
           if (ai && ai.rejected) {
             window._lastWikiReject = ai.reason;
-            if (!skipDym && ai.suggestion && showDidYouMean(ai.suggestion, raw)) return;
+            if (!skipDym && ai.suggestion) {
+              const verifiedAiDym = await verifyDidYouMeanSuggestion(prompt, ai.suggestion, raw, 'gemini');
+              if (verifiedAiDym && showDidYouMean(verifiedAiDym.suggestion, raw, verifiedAiDym.verifiedResult)) { resumeTimer(); return; }
+            }
             if (settings.forgiving) {
+              resumeTimer();
               updateRetryBadge();
               chipTone(240, 0.08, 'square', 0.03);
               const card = document.getElementById('promptCard');
@@ -5143,9 +5380,11 @@ const SKIN_UPGRADES = {
             finalizeAnswer(raw, 0, null, ai.reason, 'miss');
             return;
           }
+          resumeTimer();
         } catch (err) {
           if (hintEl) hintEl.classList.add('hidden');
           if (submitBtn) submitBtn.disabled = false;
+          resumeTimer();
         }
       }
 
@@ -5162,7 +5401,8 @@ const SKIN_UPGRADES = {
 
       // FALLBACK 2 (only when AI Judge is unreachable/error & local DB misses): Wikipedia archive
       if (settings.wikiFallback) {
-        if (hintEl) { hintEl.textContent = '[ FALLING BACK TO WIKIPEDIA... ]'; hintEl.classList.remove('hidden'); }
+        pauseTimer();
+        if (hintEl) { hintEl.textContent = '[ FALLING BACK TO WIKIPEDIA... · TIMER PAUSED ]'; hintEl.classList.remove('hidden'); }
         if (submitBtn) submitBtn.disabled = true;
         try {
           const wiki = await checkWikipediaFallback(prompt, raw, true);
@@ -5177,15 +5417,20 @@ const SKIN_UPGRADES = {
             window._lastWikiReject = wiki.reason;
             if (!skipDym) {
               const localSug = findCloseLocalSuggestion(prompt, raw);
-              const sug = localSug || wiki.suggestion || '';
-              if (sug && showDidYouMean(sug, raw)) return;
+              const candidateSug = localSug || wiki.suggestion || '';
+              if (candidateSug) {
+                const verifiedWikiDym = await verifyDidYouMeanSuggestion(prompt, candidateSug, raw, 'wiki');
+                if (verifiedWikiDym && showDidYouMean(verifiedWikiDym.suggestion, raw, verifiedWikiDym.verifiedResult)) { resumeTimer(); return; }
+              }
             }
           } else {
             window._lastWikiReject = '';
           }
+          resumeTimer();
         } catch (err) {
           if (hintEl) hintEl.classList.add('hidden');
           if (submitBtn) submitBtn.disabled = false;
+          resumeTimer();
         }
       }
 
@@ -5205,65 +5450,135 @@ const SKIN_UPGRADES = {
 
     function triggerTriviaFx(score, daysGain, credGain) {
       const card = document.getElementById('promptCard');
-      if (!card) return;
-      // Remove any leftover FX layer
-      card.querySelectorAll('.trivia-fx-layer').forEach(el => el.remove());
-
-      const layer = document.createElement('div');
-      layer.className = 'trivia-fx-layer';
-      card.appendChild(layer);
-
-      // Card reaction (glow for rare+, shake for miss)
-      card.classList.remove('card-shake', 'card-glow-rare');
-      void card.offsetWidth;
-      if (score >= 85) card.classList.add('card-glow-rare');
-      else if (score === 0) card.classList.add('card-shake');
-
-      // Floating big score popup
-      const pop = document.createElement('div');
-      pop.className = 'trivia-float-pop text-center';
-      if (score === 0) {
-        pop.innerHTML = `<div class="text-sm sm:text-base text-rose-400">SPOILED!</div><div class="text-[10px] text-rose-200 mt-1">+0d</div>`;
-      } else {
-        const col = score === 100 ? 'text-lime-300' : score === 85 ? 'text-amber-300' : score === 60 ? 'text-sky-300' : 'text-white';
-        const tag = score === 100 ? 'EXPIRED!' : score === 85 ? 'FOSSIL!' : score === 60 ? 'VINTAGE!' : `+${daysGain}d`;
-        pop.innerHTML = `<div class="text-sm sm:text-base ${col}">${tag}</div><div class="text-[10px] text-amber-300 mt-1">+${daysGain}d · +${credGain} CR</div>`;
+      if (card) {
+        card.querySelectorAll('.trivia-fx-layer').forEach(el => el.remove());
+        card.classList.remove('card-shake', 'card-glow-rare');
+        void card.offsetWidth;
+        if (score >= 85) card.classList.add('card-glow-rare');
+        else if (score === 0) card.classList.add('card-shake');
       }
-      layer.appendChild(pop);
 
-      // Pixel particle burst themed to EXPIRED (sparkles / tags / mold spores)
-      const count = score >= 100 ? 22 : score >= 85 ? 16 : score >= 60 ? 12 : score > 0 ? 8 : 10;
-      const palette = score === 100 ? ['#a3e635', '#facc15', '#fef08a', '#38bdf8']
-                    : score === 85  ? ['#facc15', '#fb923c', '#fef08a', '#f4f1ea']
-                    : score === 60  ? ['#38bdf8', '#a5f3fc', '#c084fc', '#f4f1ea']
-                    : score > 0     ? ['#a3e635', '#f4f1ea', '#86efac']
-                    : ['#4ade80', '#166534', '#fb7185', '#365314'];
-      const glyphs = score === 0 ? ['●', '▪', '×'] : score >= 85 ? ['★', '◆', '■', '✦'] : ['■', '◆', '●'];
+      // Remove any previous full-stage FX
+      document.querySelectorAll('.trivia-fx-stage').forEach(el => el.remove());
+
+      const stage = document.createElement('div');
+      stage.className = 'trivia-fx-stage';
+
+      // Palette & labels per score tier
+      const isMiss = score === 0;
+      const isMax = score >= 100;
+      const isRare = score >= 85;
+      const mainCol = isMax ? '#a3e635' : isRare ? '#facc15' : score >= 60 ? '#38bdf8' : !isMiss ? '#86efac' : '#fb7185';
+      const flashBg = isMax
+        ? 'radial-gradient(circle at 50% 50%, rgba(163,230,53,0.42) 0%, rgba(250,204,21,0.22) 38%, transparent 72%)'
+        : isRare
+        ? 'radial-gradient(circle at 50% 50%, rgba(250,204,21,0.38) 0%, rgba(251,146,60,0.18) 38%, transparent 72%)'
+        : score >= 60
+        ? 'radial-gradient(circle at 50% 50%, rgba(56,189,248,0.34) 0%, rgba(192,132,252,0.16) 40%, transparent 72%)'
+        : !isMiss
+        ? 'radial-gradient(circle at 50% 50%, rgba(134,239,172,0.28) 0%, transparent 65%)'
+        : 'radial-gradient(circle at 50% 50%, rgba(244,63,94,0.30) 0%, rgba(15,10,20,0.45) 75%)';
+
+      const flash = document.createElement('div');
+      flash.className = 'trivia-fx-flash';
+      flash.style.background = flashBg;
+      stage.appendChild(flash);
+
+      // Double expanding pixel shockwave rings for hits
+      if (!isMiss) {
+        const ring1 = document.createElement('div');
+        ring1.className = 'trivia-fx-ring';
+        ring1.style.setProperty('--ring-col', mainCol);
+        stage.appendChild(ring1);
+        if (isRare) {
+          const ring2 = document.createElement('div');
+          ring2.className = 'trivia-fx-ring delay';
+          ring2.style.setProperty('--ring-col', isMax ? '#fde047' : '#f8fafc');
+          stage.appendChild(ring2);
+        }
+      }
+
+      // Equipped skin hero showcase (uses exact current equipped skin & its forge grade!)
+      const skinId = (typeof stats !== 'undefined' && stats && stats.equippedSkin) ? stats.equippedSkin : 'milk';
+      const skinMeta = (typeof SKINS !== 'undefined' && Array.isArray(SKINS)) ? (SKINS.find(x => x.id === skinId) || SKINS[0]) : { name: 'MILK' };
+      const skinMarkup = (typeof skinSvg === 'function') ? skinSvg(skinId, 'w-full h-full') : '';
+      const skinSize = isMax ? 204 : isRare ? 182 : score >= 60 ? 160 : !isMiss ? 148 : 138;
+
+      const wrap = document.createElement('div');
+      wrap.className = `trivia-hero-wrap${isMiss ? ' spoil' : ''}`;
+
+      const skinBox = document.createElement('div');
+      skinBox.className = 'trivia-hero-skin';
+      skinBox.style.width = `${skinSize}px`;
+      skinBox.style.height = `${skinSize}px`;
+      skinBox.style.setProperty('--hero-glow', mainCol);
+      if (isRare) {
+        const rays = document.createElement('div');
+        rays.className = 'trivia-hero-rays';
+        rays.style.setProperty('--ray-col', isMax ? 'rgba(250,204,21,0.38)' : 'rgba(251,191,36,0.30)');
+        skinBox.appendChild(rays);
+      }
+      skinBox.insertAdjacentHTML('beforeend', skinMarkup);
+      wrap.appendChild(skinBox);
+
+      // Huge bold headline + reward pill
+      const pop = document.createElement('div');
+      pop.className = 'trivia-hero-pop';
+      if (isMiss) {
+        pop.innerHTML = `<div class="text-2xl sm:text-4xl text-rose-400">SPOILED!</div>`;
+      } else {
+        const col = isMax ? 'text-lime-300' : isRare ? 'text-amber-300' : score >= 60 ? 'text-sky-300' : 'text-white';
+        const tag = isMax ? 'EXPIRED!' : isRare ? 'FOSSIL!' : score >= 60 ? 'VINTAGE!' : `+${daysGain}d`;
+        pop.innerHTML = `<div class="text-2xl sm:text-4xl ${col}">${tag}</div>`;
+      }
+      wrap.appendChild(pop);
+
+      const badge = document.createElement('div');
+      badge.className = 'trivia-hero-badge';
+      badge.style.setProperty('--badge-col', mainCol);
+      if (isMiss) {
+        badge.innerHTML = `<span class="text-rose-300">+0d · ${escapeHtml((skinMeta.name || '').toUpperCase())}</span>`;
+      } else {
+        badge.innerHTML = `<span>+${daysGain}d · +${credGain} CR · </span><span style="color:${mainCol}">${escapeHtml((skinMeta.name || '').toUpperCase())}</span>`;
+      }
+      wrap.appendChild(badge);
+      stage.appendChild(wrap);
+
+      // Massive full-screen pixel particle burst
+      const count = isMax ? 56 : isRare ? 42 : score >= 60 ? 30 : !isMiss ? 22 : 24;
+      const palette = isMax ? ['#a3e635', '#facc15', '#fef08a', '#38bdf8', '#f8fafc']
+                    : isRare ? ['#facc15', '#fb923c', '#fef08a', '#f4f1ea']
+                    : score >= 60 ? ['#38bdf8', '#a5f3fc', '#c084fc', '#f4f1ea']
+                    : !isMiss ? ['#a3e635', '#f4f1ea', '#86efac']
+                    : ['#4ade80', '#166534', '#fb7185', '#ef4444'];
+      const glyphs = isMiss ? ['●', '▪', '×'] : isRare ? ['★', '◆', '■', '✦'] : ['■', '◆', '●'];
 
       for (let i = 0; i < count; i++) {
         const bit = document.createElement('span');
         bit.className = 'trivia-pixel-bit font-silk font-bold';
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-        const dist = (score >= 85 ? 78 : 52) + Math.random() * 88;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const baseDist = isMax ? 165 : isRare ? 140 : 110;
+        const dist = baseDist + Math.random() * (isRare ? 260 : 170);
         const dx = Math.round(Math.cos(angle) * dist);
-        const dy = Math.round(Math.sin(angle) * dist - (score === 0 ? -15 : 22));
+        const dy = Math.round(Math.sin(angle) * dist - (isMiss ? -25 : 30));
         bit.style.setProperty('--dx', `${dx}px`);
         bit.style.setProperty('--dy', `${dy}px`);
-        bit.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 320)}deg`);
-        bit.style.setProperty('--dur', `${(0.58 + Math.random() * 0.42).toFixed(2)}s`);
+        bit.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 420)}deg`);
+        bit.style.setProperty('--dur', `${(0.75 + Math.random() * 0.65).toFixed(2)}s`);
         bit.style.color = palette[i % palette.length];
-        bit.style.fontSize = `${score >= 85 ? 11 + Math.floor(Math.random() * 7) : 9 + Math.floor(Math.random() * 5)}px`;
+        bit.style.fontSize = `${isRare ? 14 + Math.floor(Math.random() * 14) : 11 + Math.floor(Math.random() * 10)}px`;
         bit.textContent = glyphs[i % glyphs.length];
-        layer.appendChild(bit);
+        stage.appendChild(bit);
       }
 
-      // Bump score counter
+      document.body.appendChild(stage);
+
       if (score > 0) {
         const cs = document.getElementById('currentScore');
         if (cs) { cs.classList.remove('score-bump'); void cs.offsetWidth; cs.classList.add('score-bump'); }
       }
 
-      setTimeout(() => { layer.remove(); }, 1150);
+      setTimeout(() => { stage.remove(); }, 1650);
     }
 
 
@@ -5285,14 +5600,55 @@ const SKIN_UPGRADES = {
     const NEUTRAL_THEME = { col: '#38bdf8', accent: '#cbd5e1', bg1: '#1a1730', bg2: '#0d0b18', siren: '#64748b' };
 
     const SCAN_TIERS = {
-      0:   { dur: 5200, label: 'SPOILED!',  sub: 'SHORT-CIRCUIT',  col: '#fb7185', accent: '#4ade80', bg1: '#2a0b14', bg2: '#12060a', siren: '#ef4444' },
-      10:  { dur: 5000, label: 'FRESH',     sub: 'CHECKOUT OK',    col: '#e2e8f0', accent: '#a3e635', bg1: '#1e293b', bg2: '#0f172a', siren: '#cbd5e1' },
-      15:  { dur: 8600, label: 'FAKE EXP!', sub: 'GOTCHA! FAKE',   col: '#fb923c', accent: '#ef4444', bg1: '#2a0f08', bg2: '#120604', siren: '#f97316' },
-      30:  { dur: 5800, label: 'STALE',     sub: 'LOST ITS CRUNCH',    col: '#fcd34d', accent: '#d97706', bg1: '#2b1e10', bg2: '#140d06', siren: '#f59e0b' },
-      60:  { dur: 6500, label: 'VINTAGE!',  sub: 'DEEP FREEZE',    col: '#38bdf8', accent: '#a5f3fc', bg1: '#0a2544', bg2: '#041126', siren: '#38bdf8' },
-      85:  { dur: 7500, label: 'FOSSIL!!',  sub: 'RELIC VAULT',    col: '#facc15', accent: '#fb923c', bg1: '#3a2406', bg2: '#160d02', siren: '#f59e0b' },
-      100: { dur: 9000, label: 'EXPIRED!!', sub: 'VAULT BREACH!',  col: '#a3e635', accent: '#facc15', bg1: '#1b2e08', bg2: '#0b1403', siren: '#a3e635' },
+      0:   { dur: 8000, label: 'SPOILED!',  sub: 'SHORT-CIRCUIT',   col: '#fb7185', accent: '#4ade80', bg1: '#2a0b14', bg2: '#12060a', siren: '#ef4444' },
+      10:  { dur: 8000, label: 'FRESH',     sub: 'CHECKOUT OK',     col: '#e2e8f0', accent: '#a3e635', bg1: '#1e293b', bg2: '#0f172a', siren: '#cbd5e1' },
+      15:  { dur: 8000, label: 'FAKE EXP!', sub: 'GOTCHA! FAKE',    col: '#fb923c', accent: '#ef4444', bg1: '#2a0f08', bg2: '#120604', siren: '#f97316' },
+      30:  { dur: 8000, label: 'STALE',     sub: 'LOST ITS CRUNCH', col: '#fcd34d', accent: '#d97706', bg1: '#2b1e10', bg2: '#140d06', siren: '#f59e0b' },
+      60:  { dur: 8000, label: 'VINTAGE!',  sub: 'DEEP FREEZE',     col: '#38bdf8', accent: '#a5f3fc', bg1: '#0a2544', bg2: '#041126', siren: '#38bdf8' },
+      85:  { dur: 8000, label: 'FOSSIL!!',  sub: 'RELIC VAULT',     col: '#facc15', accent: '#fb923c', bg1: '#3a2406', bg2: '#160d02', siren: '#f59e0b' },
+      100: { dur: 8000, label: 'EXPIRED!!', sub: 'VAULT BREACH!',   col: '#a3e635', accent: '#facc15', bg1: '#1b2e08', bg2: '#0b1403', siren: '#a3e635' },
     };
+
+    const _scanSpriteCache = new Map();
+    function getEquippedScanSkin() {
+      const id = (typeof stats !== 'undefined' && stats && stats.equippedSkin) ? stats.equippedSkin : 'milk';
+      const skin = (typeof SKINS !== 'undefined' && Array.isArray(SKINS))
+        ? (SKINS.find(x => x.id === id) || SKINS[0])
+        : { id: 'milk', name: 'Milk Carton', rarity: 'common', body: '#f4f1ea', cap: '#a3e635', eye: '#a3e635', shade: '#cfc8b4' };
+      const grade = (typeof getSkinGrade === 'function' && typeof stats !== 'undefined' && stats && stats.ownedSkins && stats.ownedSkins.includes(skin.id))
+        ? Math.max(0, Math.min(3, getSkinGrade(skin.id)))
+        : 0;
+      const tierNum = grade + 1;
+      const key = `${skin.id}@${grade}`;
+      let entry = _scanSpriteCache.get(key);
+      if (!entry) {
+        entry = { img: new Image(), ready: false, failed: false };
+        entry.img.onload = () => { entry.ready = true; };
+        entry.img.onerror = () => { entry.failed = true; };
+        try {
+          if (typeof skinSvg === 'function') {
+            let raw = skinSvg(skin.id, '');
+            // Ensure standalone SVG image parses cleanly in all browsers with crisp pixel scaling
+            if (!/xmlns=/.test(raw)) {
+              raw = raw.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+            raw = raw.replace(/<svg([^>]*)>/, (m, attrs) => {
+              let a = attrs.replace(/\s(width|height)="[^"]*"/g, '');
+              a = a.replace(/\sstyle="[^"]*filter:[^"]*"/g, '');
+              if (!/shape-rendering=/.test(a)) a += ' shape-rendering="crispEdges"';
+              return `<svg${a} width="160" height="160">`;
+            });
+            entry.img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw);
+          } else {
+            entry.failed = true;
+          }
+        } catch (err) {
+          entry.failed = true;
+        }
+        _scanSpriteCache.set(key, entry);
+      }
+      return { skin, grade, tierNum, sprite: entry };
+    }
 
     function spawnScanBurst(cx, cy, count, colors, speed = 2.6, size = 4) {
       for (let i = 0; i < count; i++) {
@@ -5306,111 +5662,183 @@ const SKIN_UPGRADES = {
       }
     }
 
-    function drawScanCarton(g, cx, cy, visual, revealed, score, wobble, now) {
+    function drawScanCarton(g, cx, cy, visual, revealed, score, wobble, now, squash = 0, revealAge = 0, fakeGlitch = false) {
+      const { skin, tierNum, sprite } = getEquippedScanSkin();
+      const bodyCol = skin.body || '#f4f1ea';
+      const capCol = skin.cap || '#a3e635';
+      const eyeCol = skin.eye || '#38bdf8';
+      const shadeCol = skin.shade || '#94a3b8';
+
+      // Rarity-specific end pop-up animation transform
+      let popScale = 1, popY = 0, popRot = 0, popX = 0;
+      if (revealed) {
+        const p = Math.max(0, Math.min(1, revealAge));
+        const easeOut = 1 - Math.pow(1 - Math.min(1, p * 2.8), 3);
+        const burst = Math.sin(Math.min(1, p * 3.5) * Math.PI);
+        if (score === 0) {
+          // Spoiled: deflated droop + toxic shiver
+          popScale = 0.94 - 0.05 * easeOut + Math.sin(now / 70) * 0.015;
+          popY = 5 * easeOut;
+          popRot = Math.sin(now / 62) * 0.09;
+          popX = Math.sin(now / 37) * 2.5;
+        } else if (score === 10) {
+          // Fresh: crisp light checkout bounce
+          popScale = 1 + 0.12 * burst;
+          popY = -5 * burst;
+        } else if (score === 15) {
+          // Fake Exp: erratic glitch snap & tilt
+          popScale = fakeGlitch ? (1.16 + Math.random() * 0.12) : (1.06 + 0.10 * burst);
+          popY = fakeGlitch ? (Math.random() - 0.5) * 8 : (-4 + Math.sin(now / 95) * 2);
+          popRot = fakeGlitch ? (Math.random() - 0.5) * 0.28 : (Math.sin(now / 140) * 0.06);
+          popX = fakeGlitch ? (Math.random() - 0.5) * 14 : 0;
+        } else if (score === 30) {
+          // Stale: heavy sluggish settle
+          popScale = 1 + 0.14 * Math.sin(Math.min(1, p * 2.4) * Math.PI);
+          popY = -3 * Math.abs(Math.sin(now / 420));
+          popRot = Math.sin(now / 500) * 0.035;
+        } else if (score === 60) {
+          // Vintage: cryo hover zoom-pop
+          popScale = 1.08 + 0.16 * burst;
+          popY = -7 - Math.sin(now / 260) * 3.5;
+        } else if (score === 85) {
+          // Fossil: golden relic levitation pop
+          popScale = 1.13 + 0.20 * burst;
+          popY = -10 - Math.sin(now / 210) * 4.5;
+          popRot = Math.sin(now / 360) * 0.03;
+        } else if (score === 100) {
+          // Expired: boss-tier explosive pop & hover bounce
+          popScale = 1.18 + 0.24 * burst + Math.sin(now / 110) * 0.035;
+          popY = -13 - Math.abs(Math.sin(now / 180)) * 5.5;
+          popRot = Math.sin(now / 190) * 0.04;
+        }
+      }
+
       g.save();
-      g.translate(Math.round(cx), Math.round(cy + wobble));
+      const sy = (1 - Math.max(0, Math.min(0.38, squash))) * popScale;
+      const sx = (1 + (1 - Math.max(0.62, 1 - squash)) * 0.68) * popScale;
+      // Anchor pop-up & squash at conveyor belt surface (y = +40) so equipped skin stays grounded
+      g.translate(Math.round(cx + popX), Math.round(cy + wobble + popY + 40));
+      if (popRot) g.rotate(popRot);
+      g.scale(sx, sy);
+      g.translate(0, -40);
       const isSpoiled = revealed && score === 0;
 
-      // Ground shadow
-      g.fillStyle = 'rgba(0,0,0,0.48)';
-      g.fillRect(-30, 38, 60, 7);
+      // Ground shadow & subtle skin-colored underglow
+      g.fillStyle = 'rgba(0,0,0,0.52)';
+      g.fillRect(-34, 38, 68, 8);
+      if (revealed || tierNum >= 2) {
+        g.fillStyle = revealed ? visual.col : capCol;
+        g.globalAlpha = revealed ? 0.34 : 0.2;
+        g.fillRect(-30, 36, 60, 4);
+        g.globalAlpha = 1;
+      }
 
-      // Detailed pixel milk / mystery carton
-      g.fillStyle = '#09080f'; g.fillRect(-26, -38, 52, 78);
-      g.fillStyle = isSpoiled ? '#65a30d' : (revealed && score >= 85) ? '#fef08a' : (revealed && score === 60) ? '#e0f2fe' : '#f8fafc';
-      g.fillRect(-22, -32, 44, 14);
-      g.fillStyle = '#cbd5e1'; g.fillRect(4, -32, 18, 14);
-      // Top ridge stays NEUTRAL until reveal!
-      g.fillStyle = revealed ? visual.col : '#64748b';
-      g.fillRect(-24, -38, 48, 6);
-      g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(-22, -34, 44, 2);
+      // Soft aura behind higher-tier / revealed equipped skins
+      if (revealed || tierNum >= 3) {
+        const auraPulse = 0.14 + 0.08 * Math.sin(now / 150);
+        g.fillStyle = revealed ? visual.col : eyeCol;
+        g.globalAlpha = auraPulse;
+        g.fillRect(-42, -46, 84, 86);
+        g.globalAlpha = 1;
+      }
 
-      // Body
-      const bodyCol = isSpoiled ? '#84cc16'
-        : (revealed && score === 100) ? '#ecfccb'
-        : (revealed && score === 85)  ? '#fef08a'
-        : (revealed && score === 60)  ? '#e0f2fe'
-        : (revealed && score === 30)  ? '#fde68a'
-        : (revealed && score === 15)  ? '#f0f9ff'
-        : '#f4f1ea';
-      const sideCol = isSpoiled ? '#4d7c0f'
-        : (revealed && score === 100) ? '#a3e635'
-        : (revealed && score === 85)  ? '#eab308'
-        : (revealed && score === 60)  ? '#7dd3fc'
-        : (revealed && score === 30)  ? '#d97706'
-        : (revealed && score === 15)  ? '#bae6fd'
-        : '#d6d3c4';
-      g.fillStyle = bodyCol; g.fillRect(-22, -18, 44, 54);
-      g.fillStyle = sideCol; g.fillRect(8, -18, 14, 54);
-
-      // Front label band + eyes
-      g.fillStyle = isSpoiled ? '#1e293b' : '#1e1b4b';
-      g.fillRect(-18, -4, 36, 24);
-      g.fillStyle = revealed ? visual.col : '#38bdf8';
-      g.fillRect(-16, -2, 32, 4);
-      g.fillStyle = isSpoiled ? '#ef4444' : '#ffffff';
-      g.fillRect(-10, 8, 5, 5);
-      g.fillRect(5, 8, 5, 5);
-      g.fillStyle = '#09080f';
-      if (isSpoiled) {
-        g.fillRect(-8, 10, 2, 2); g.fillRect(7, 10, 2, 2);
+      // Render the ACTUAL equipped skin pixel-art SVG sprite crisply
+      const drawSize = 84;
+      const drawX = -Math.round(drawSize / 2);
+      const drawY = 39 - drawSize;
+      if (sprite && sprite.ready && sprite.img && sprite.img.naturalWidth > 0) {
+        g.imageSmoothingEnabled = false;
+        g.drawImage(sprite.img, drawX, drawY, drawSize, drawSize);
+        if (isSpoiled) {
+          // Toxic green spoilage tint overlay on slam
+          g.globalAlpha = 0.28;
+          g.fillStyle = '#4ade80';
+          g.fillRect(drawX + 8, drawY + 8, drawSize - 16, drawSize - 12);
+          g.globalAlpha = 1;
+        }
       } else {
-        g.fillRect(-8, 9, 2, 3); g.fillRect(7, 9, 2, 3);
+        // Fallback pixel block matching equipped skin colors while image decodes
+        g.fillStyle = '#09080f'; g.fillRect(-28, -40, 56, 78);
+        g.fillStyle = bodyCol;   g.fillRect(-24, -30, 48, 64);
+        g.fillStyle = shadeCol;  g.fillRect(8, -30, 16, 64);
+        g.fillStyle = capCol;    g.fillRect(-26, -38, 52, 10);
+        g.fillStyle = eyeCol;    g.fillRect(-12, -4, 6, 6); g.fillRect(6, -4, 6, 6);
       }
 
-      // Barcode stripes
-      for (let bx = -16; bx < 16; bx += 4) {
-        g.fillStyle = '#13111c';
-        g.fillRect(bx, 25, (bx % 8 === 0 ? 3 : 2), 8);
-      }
-
-      // UNIQUE post-reveal overlays per rarity!
+      // Post-reveal rarity overlays tailored around the equipped skin sprite
       if (revealed) {
         if (score === 0) {
-          // Mold blobs & orbiting flies
-          g.fillStyle = '#166534'; g.fillRect(-20, -16, 11, 9); g.fillRect(9, 18, 11, 11);
-          g.fillStyle = '#4ade80'; g.fillRect(-18, -14, 7, 5); g.fillRect(11, 20, 7, 6);
+          // Toxic mold splatters + buzzing flies
+          g.fillStyle = '#166534'; g.fillRect(-28, -14, 10, 8); g.fillRect(16, 16, 12, 10);
+          g.fillStyle = '#4ade80'; g.fillRect(-26, -12, 6, 4); g.fillRect(18, 18, 8, 5);
           const ft = now / 115;
           for (let f = 0; f < 4; f++) {
-            const fx = Math.cos(ft + f * 1.57) * 44;
-            const fy = -16 + Math.sin(ft * 1.4 + f * 1.9) * 16;
+            const fx = Math.cos(ft + f * 1.57) * 46;
+            const fy = -18 + Math.sin(ft * 1.4 + f * 1.9) * 18;
             g.fillStyle = '#09080f'; g.fillRect(Math.round(fx), Math.round(fy), 5, 4);
             g.fillStyle = '#e2e8f0'; g.fillRect(Math.round(fx + 1), Math.round(fy - 2), 3, 2);
           }
         } else if (score === 10) {
-          // Crisp fresh check sheen
+          // Crisp sweeping polish sheen
+          const sheenX = Math.floor(((now / 6) % 88) - 44);
+          g.globalAlpha = 0.72;
           g.fillStyle = '#ffffff';
-          const sx = Math.floor(((now / 6) % 52) - 26);
-          g.fillRect(sx, -16, 3, 50);
+          g.fillRect(sheenX, -40, 4, 78);
+          g.globalAlpha = 1;
         } else if (score === 15) {
-          // Light frosty rim
-          g.fillStyle = 'rgba(224,242,254,0.85)';
-          g.fillRect(-24, -18, 5, 16); g.fillRect(19, 10, 5, 18);
+          // Frostbite / glitch shards
+          g.fillStyle = 'rgba(224,242,254,0.86)';
+          g.fillRect(-34, -22, 6, 16); g.fillRect(28, 6, 6, 18);
+          g.fillStyle = 'rgba(251,146,60,0.85)';
+          g.fillRect(-30, 18, 8, 6); g.fillRect(24, -30, 8, 5);
         } else if (score === 30) {
-          // Peeling vintage label corner
-          g.fillStyle = '#92400e'; g.fillRect(8, -18, 12, 10);
-          g.fillStyle = '#fcd34d'; g.fillRect(6, -16, 10, 8);
+          // Aged corner peel / dust glint
+          g.fillStyle = '#92400e'; g.fillRect(14, -34, 14, 12);
+          g.fillStyle = '#fcd34d'; g.fillRect(12, -32, 11, 9);
         } else if (score === 60) {
-          // Thick crystal ice encasing
-          g.fillStyle = 'rgba(186,230,253,0.82)';
-          g.fillRect(-26, -24, 11, 14); g.fillRect(16, -12, 11, 18); g.fillRect(-24, 18, 13, 18);
-          g.fillStyle = '#ffffff'; g.fillRect(-24, -22, 4, 5); g.fillRect(19, -8, 3, 5);
+          // Cryo-ice crystal blocks + orbiting frost motes framing the equipped skin
+          g.fillStyle = 'rgba(186,230,253,0.84)';
+          g.fillRect(-38, -32, 12, 16); g.fillRect(26, -18, 12, 20); g.fillRect(-34, 16, 14, 20);
+          g.fillStyle = '#ffffff'; g.fillRect(-35, -29, 4, 6); g.fillRect(29, -14, 3, 6);
+          for (let s = 0; s < 4; s++) {
+            const ang = (now / 420) + s * (Math.PI / 2);
+            g.fillStyle = s % 2 === 0 ? '#a5f3fc' : '#ffffff';
+            g.fillRect(Math.round(Math.cos(ang) * 44) - 2, Math.round(-4 + Math.sin(ang) * 32) - 2, 5, 5);
+          }
         } else if (score === 85) {
-          // Ancient fossil cracks + gold aura
-          g.fillStyle = '#78350f'; g.fillRect(-14, -16, 2, 11); g.fillRect(-12, -8, 7, 2); g.fillRect(10, 12, 2, 14);
-          g.strokeStyle = '#facc15'; g.lineWidth = 3; g.strokeRect(-28, -40, 56, 82);
+          // Relic gold frame + ancient energy brackets
+          g.strokeStyle = '#facc15'; g.lineWidth = 3;
+          g.strokeRect(-40, -44, 80, 84);
+          g.fillStyle = '#fb923c';
+          g.fillRect(-43, -47, 10, 4); g.fillRect(-43, -47, 4, 10);
+          g.fillRect(33, -47, 10, 4);  g.fillRect(39, -47, 4, 10);
+          g.fillRect(-43, 39, 10, 4);  g.fillRect(-43, 33, 4, 10);
+          g.fillRect(33, 39, 10, 4);   g.fillRect(39, 33, 4, 10);
         } else if (score === 100) {
-          // Radioactive halo + tiny floating pixel crown!
+          // Boss-tier pulsing triple halo + orbiting rainbow stars + floating pixel crown
           const pulse = 0.5 + 0.5 * Math.sin(now / 80);
+          g.strokeStyle = '#e879f9';
+          g.lineWidth = 2;
+          g.strokeRect(-45 - pulse * 8, -50 - pulse * 8, 90 + pulse * 16, 96 + pulse * 16);
           g.strokeStyle = pulse > 0.5 ? '#a3e635' : '#facc15';
           g.lineWidth = 4;
-          g.strokeRect(-30 - pulse * 4, -42 - pulse * 4, 60 + pulse * 8, 86 + pulse * 8);
-          // Pixel crown above carton
+          g.strokeRect(-40 - pulse * 5, -45 - pulse * 5, 80 + pulse * 10, 86 + pulse * 10);
+          const starCols = ['#a3e635', '#facc15', '#e879f9', '#38bdf8'];
+          for (let s = 0; s < 6; s++) {
+            const ang = (now / 260) + s * (Math.PI / 3);
+            const sxp = Math.round(Math.cos(ang) * 48);
+            const syp = Math.round(-4 + Math.sin(ang) * 34);
+            g.fillStyle = starCols[s % starCols.length];
+            g.fillRect(sxp - 3, syp - 3, 6, 6);
+          }
+          const cyOff = -54 - Math.round(pulse * 4);
           g.fillStyle = '#facc15';
-          g.fillRect(-14, -52 - Math.round(pulse * 4), 28, 7);
-          g.fillRect(-14, -58 - Math.round(pulse * 4), 5, 6);
-          g.fillRect(-3, -60 - Math.round(pulse * 4), 6, 8);
-          g.fillRect(9, -58 - Math.round(pulse * 4), 5, 6);
+          g.fillRect(-15, cyOff, 30, 6);
+          g.fillRect(-15, cyOff - 6, 5, 6);
+          g.fillRect(-3, cyOff - 8, 6, 8);
+          g.fillRect(10, cyOff - 6, 5, 6);
+          g.fillStyle = '#e879f9';
+          g.fillRect(-3, cyOff - 10, 6, 3);
         }
       }
       g.restore();
@@ -5432,16 +5860,17 @@ const SKIN_UPGRADES = {
         const isHold = _scanState.mode === 'hold';
         const realTier = SCAN_TIERS[_scanState.score] || SCAN_TIERS[10];
 
-        // Act timeline — ZERO spoilers before act3Slam!
-        const act1End = 0.28;   // Neutral barcode scan
-        const act2End = 0.66;   // Neutral suspenseful aging chamber
-        const act3Start = 0.66; // Mechanical arm slams & reveals unique rarity FX!
+        // 8-second Act timeline — ZERO spoilers before act3Slam!
+        const act1End = 0.26;   // 0.00s - 2.08s: Neutral barcode scan
+        const act2End = 0.62;   // 2.08s - 4.96s: Neutral suspenseful aging chamber
+        const act3Start = 0.62; // 4.96s - 8.00s: Slam + rarity-based end skin pop-up!
         const elapsed = now - _scanState.startTime;
         const t = isIdle ? 0 : isHold ? 1 : Math.min(1, elapsed / realTier.dur);
 
-        const revealed = isHold || (!isIdle && t >= act3Start + 0.08);
-        const fakePhase = (_scanState.score === 15 && !isHold && revealed && t < 0.85);
-        const fakeGlitch = (_scanState.score === 15 && !isHold && t >= 0.85 && t < 0.91);
+        const revealed = isHold || (!isIdle && t >= act3Start + 0.07);
+        const revealAge = isHold ? 1 : (revealed ? Math.max(0, Math.min(1, (t - (act3Start + 0.07)) / (1 - (act3Start + 0.07)))) : 0);
+        const fakePhase = (_scanState.score === 15 && !isHold && revealed && t < 0.83);
+        const fakeGlitch = (_scanState.score === 15 && !isHold && t >= 0.83 && t < 0.88);
         const displayTier = fakePhase ? SCAN_TIERS[100] : realTier;
         const displayScore = fakePhase ? 100 : _scanState.score;
         const visual = (isIdle || !revealed) ? NEUTRAL_THEME : displayTier;
@@ -5648,20 +6077,25 @@ const SKIN_UPGRADES = {
         const flicker = Math.sin(now / 420) > -0.92 ? 1 : 0.4;
         g.fillStyle = `rgba(248,250,252,${0.25 * flicker})`;
         g.fillRect(110, 6, 150, 8);
-        const blink = Math.sin(now / (revealed && _scanState.score >= 85 ? 85 : 190)) > 0;
+        const blink = Math.sin(now / (revealed && displayScore >= 85 ? 85 : 190)) > 0;
         const sCol = (!isIdle && blink) ? (revealed ? displayTier.siren : '#38bdf8') : '#475569';
         g.fillStyle = sCol;
         g.fillRect(12, 6, 18, 12); g.fillRect(450, 6, 18, 12);
 
+        const headerText = isIdle ? 'AISLE 7 · SCANNER READY'
+          : revealed ? `VERDICT: ${displayTier.label}`
+          : (t < act1End ? 'SCANNING BARCODE...' : 'ANALYZING AGE...');
         g.fillStyle = revealed ? displayTier.col : '#cbd5e1';
         g.font = 'bold 8px "Silkscreen", monospace';
         g.textAlign = 'center';
-        g.fillText(
-          isIdle ? 'AISLE 7 · STANDBY'
-            : revealed ? `VERDICT: ${displayTier.label}`
-            : (t < act1End ? 'SCANNING BARCODE...' : 'ANALYZING AGE...'),
-          185, 16
-        );
+        g.fillText(headerText, 185, 16);
+        if (_scanState.mode === 'scanning') {
+          const stLive = document.getElementById('scannerStatusText');
+          const liveMsg = revealed
+            ? (fakePhase ? 'VERDICT: EXPIRED!! (+1000d)' : (displayScore === 0 ? 'VERDICT: SPOILED! (ERR!)' : `VERDICT: ${displayTier.label} (+${_scanState.daysGain}d)`))
+            : headerText;
+          if (stLive && stLive.textContent !== liveMsg) stLive.textContent = liveMsg;
+        }
 
         // Conveyor belt
         g.fillStyle = '#1e293b'; g.fillRect(0, 162, 480, 32);
@@ -5675,44 +6109,104 @@ const SKIN_UPGRADES = {
         g.fillStyle = isIdle ? '#38bdf8' : revealed ? displayTier.col : (t < act1End ? '#ef4444' : '#38bdf8');
         g.fillRect(128, 160, 114, 5);
 
-        // Item draw
+        // Item draw (with crisp hydraulic impact squash on slam)
         const itemX = isIdle ? 185 : (t < act1End ? -40 + 225 * (1 - Math.pow(1 - Math.min(1, t / (act1End * 0.72)), 3)) : 185);
         const wobble = isIdle ? Math.sin(now / 380) * 2.5 : (!revealed && t > act1End) ? Math.sin(now / 52) * 2.2 : 0;
-        drawScanCarton(g, itemX, 118, visual, revealed, displayScore, wobble, now);
+        const { skin: eqSkin, tierNum: eqTier } = getEquippedScanSkin();
+        let crushSquash = 0;
+        if (!isIdle && !isHold && t >= act3Start) {
+          const p = t - act3Start;
+          if (p >= 0.045 && p < 0.14) crushSquash = 0.34 * Math.sin(((p - 0.045) / 0.095) * Math.PI);
+          else if (p >= 0.14 && p < 0.25) crushSquash = 0.10 * (1 - (p - 0.14) / 0.11);
+        }
+        drawScanCarton(g, itemX, 118, visual, revealed, displayScore, wobble, now, crushSquash, revealAge, fakeGlitch);
 
-        // Act 1 laser scan
+        // Act 1 laser scan tinted to equipped skin accent
         if (!isIdle && !revealed && t < act1End) {
           if (!_scanState.sfx.scan) { _scanState.sfx.scan = true; chipTone(680, 0.08, 'square', 0.03); }
-          const lx = 185 + Math.sin(now / 62) * 48;
-          g.fillStyle = 'rgba(239,68,68,0.88)'; g.fillRect(lx, 46, 3, 114);
-          g.fillStyle = 'rgba(239,68,68,0.22)'; g.fillRect(lx - 9, 46, 21, 114);
+          const lx = 185 + Math.sin(now / 72) * 52;
+          const ly = 54 + Math.cos(now / 88) * 44;
+          const scanCol = eqSkin.eye || eqSkin.cap || '#ef4444';
+          g.fillStyle = scanCol;
+          g.fillRect(lx, 44, 3, 116);
+          g.globalAlpha = 0.22;
+          g.fillRect(lx - 10, 44, 23, 116);
+          g.globalAlpha = 0.7;
+          g.fillRect(132, ly, 106, 3);
+          g.globalAlpha = 1;
         }
 
-        // Act 2 NEUTRAL mystery containment chamber (zero rarity leak!)
+        // Act 2 NEUTRAL mystery containment chamber with charge bar (zero rarity leak!)
         if (!isIdle && t >= act1End && !revealed) {
           if (!_scanState.sfx.charge) { _scanState.sfx.charge = true; chipTone(300, 0.22, 'sawtooth', 0.03); }
+          const chProg = Math.max(0, Math.min(1, (t - act1End) / (act2End - act1End)));
           g.strokeStyle = '#38bdf8'; g.lineWidth = 3;
           g.strokeRect(122, 40, 126, 120);
+          // Rising charge bars on left/right chamber walls
+          const barH = Math.round(112 * chProg);
+          g.fillStyle = eqSkin.cap || '#38bdf8';
+          g.fillRect(124, 156 - barH, 5, barH);
+          g.fillRect(241, 156 - barH, 5, barH);
           g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(126, 44, 14, 112);
-          if (Math.random() < 0.25) {
-            _scanState.particles.push({ x: 130 + Math.random()*110, y: 152, vx: (Math.random()-0.5)*1.2, vy: -1.5-Math.random()*2, life: 1, decay: 0.025, col: '#cbd5e1', sz: 3 });
+          if (Math.random() < 0.30) {
+            const pCols = [eqSkin.cap || '#cbd5e1', eqSkin.eye || '#38bdf8', '#e2e8f0'];
+            _scanState.particles.push({ x: 130 + Math.random()*110, y: 152, vx: (Math.random()-0.5)*1.4, vy: -1.6-Math.random()*2.1, life: 1, decay: 0.022, col: pCols[Math.floor(Math.random()*pCols.length)], sz: 3 });
           }
         }
 
-        // Act 3 Mechanical Stamp Arm SLAM (color reveals ONLY upon impact!)
+        // Act 3 Mechanical Stamp Arm SLAM -> RETRACT (so crown/effects stay clear & visible)
         if (!isIdle && t >= act3Start) {
-          const st = Math.min(1, (t - act3Start) / 0.12);
-          const armY = -80 + 150 * (1 - Math.pow(1 - st, 3));
-          g.fillStyle = '#64748b'; g.fillRect(171, 0, 28, Math.max(0, armY - 10));
-          g.fillStyle = '#cbd5e1'; g.fillRect(176, 0, 7, Math.max(0, armY - 10));
-          g.fillStyle = '#13111c'; g.fillRect(130, armY - 10, 110, 20);
+          const p = Math.max(0, t - act3Start);
+          const st = Math.min(1, p / 0.085);
+          const slamY = 72;     // bottom of stamp head (armY+10=82) lands cleanly on carton top (y=80)
+          const restY = 44;     // retracted resting height (bottom at y=54, clears 100d crown & FX!)
+          let armY;
+          if (isHold) {
+            armY = restY;
+          } else if (p < 0.085) {
+            armY = -20 + (slamY + 20) * (1 - Math.pow(1 - st, 3));
+          } else if (p < 0.135) {
+            armY = slamY;
+          } else {
+            const rt = Math.min(1, (p - 0.135) / 0.12);
+            armY = slamY + (restY - slamY) * (1 - Math.pow(1 - rt, 2));
+          }
+          const pipeTop = 25;
+          const headTop = armY - 10;
+          g.save();
+          g.beginPath(); g.rect(0, pipeTop, 480, 185); g.clip();
+          // Ceiling mounting collar
+          g.fillStyle = '#0f172a'; g.fillRect(164, pipeTop, 42, 6);
+          g.fillStyle = '#475569'; g.fillRect(166, pipeTop, 38, 4);
+          // Hydraulic piston shaft emerging from ceiling slot
+          const pipeH = Math.max(0, headTop - pipeTop);
+          if (pipeH > 0) {
+            g.fillStyle = '#64748b'; g.fillRect(171, pipeTop, 28, pipeH);
+            g.fillStyle = '#cbd5e1'; g.fillRect(176, pipeTop, 7, pipeH);
+          }
+          // Stamp head
+          g.fillStyle = '#13111c'; g.fillRect(130, headTop, 110, 20);
           g.fillStyle = revealed ? displayTier.col : '#94a3b8';
           g.fillRect(134, armY - 6, 102, 12);
+          g.restore();
+
+          if (!isHold && p >= 0.04 && p < 0.24) {
+            const ringP = (p - 0.04) / 0.20;
+            g.save();
+            g.globalAlpha = Math.max(0, 1 - ringP) * 0.85;
+            g.strokeStyle = eqSkin.cap || displayTier.col;
+            g.lineWidth = Math.max(1, Math.round(5 * (1 - ringP)));
+            g.beginPath();
+            g.arc(185, 134, 18 + ringP * 88, 0, Math.PI * 2);
+            g.stroke();
+            g.restore();
+          }
 
           if (_scanState.mode === 'scanning' && !_scanState.sfx.slam && st >= 0.95) {
             _scanState.sfx.slam = true;
             chipTone(_scanState.score === 0 ? 110 : _scanState.score >= 85 ? 880 : 520, 0.18, 'square', 0.05);
-            spawnScanBurst(185, 112, _scanState.score >= 100 ? 44 : _scanState.score >= 85 ? 30 : 18, [realTier.col, realTier.accent, '#ffffff'], _scanState.score >= 85 ? 4.4 : 2.9, 4);
+            const burstCols = [realTier.col, realTier.accent, eqSkin.body || '#ffffff', eqSkin.cap || '#facc15', eqSkin.eye || '#38bdf8'];
+            spawnScanBurst(185, 118, _scanState.score >= 100 ? 48 : _scanState.score >= 85 ? 34 : 24, burstCols, _scanState.score >= 85 ? 4.5 : 3.2, 4);
           }
         }
 
@@ -5727,17 +6221,21 @@ const SKIN_UPGRADES = {
         g.font = 'bold 20px "Press Start 2P", monospace';
         g.fillText(
           isIdle ? '---'
-            : revealed ? (fakePhase ? '1000d' : (_scanState.score === 0 ? 'ERR!' : `${_scanState.daysGain}d`))
+            : revealed ? (fakePhase ? '+1000d' : (_scanState.score === 0 ? 'ERR!' : `+${_scanState.daysGain}d`))
             : (t < act1End ? 'SCAN' : `${flickerDays}d`),
           386, 86
         );
 
         g.fillStyle = revealed ? '#fef08a' : '#38bdf8';
         g.font = 'bold 10px "Silkscreen", monospace';
-        g.fillText(isIdle ? 'WAITING...' : revealed ? displayTier.label : 'ANALYZING...', 386, 112);
+        g.fillText(isIdle ? 'READY' : revealed ? displayTier.label : (t < act1End ? 'SCANNING...' : 'ANALYZING...'), 386, 112);
 
         g.fillStyle = '#cbd5e1'; g.font = 'bold 9px "Silkscreen", monospace';
-        g.fillText(isIdle ? 'SUBMIT TO SCAN' : revealed ? (fakePhase ? '+220 CR' : `+${_scanState.credGain} CR`) : '+??? CR', 386, 134);
+        g.fillText(isIdle ? 'SUBMIT TO SCAN' : revealed ? (fakePhase ? '+220 CR' : `+${_scanState.credGain} CR`) : '+??? CR', 386, 130);
+        const eqLabel = `${(eqSkin.name || 'MILK').slice(0, 14).toUpperCase()} · T${eqTier}`;
+        g.fillStyle = eqSkin.cap || '#94a3b8';
+        g.font = 'bold 7px "Silkscreen", monospace';
+        g.fillText(eqLabel, 386, 145);
 
         // Update & draw particles
         for (let i = _scanState.particles.length - 1; i >= 0; i--) {
@@ -5771,7 +6269,7 @@ const SKIN_UPGRADES = {
       if (skipBtn) skipBtn.classList.add('hidden');
       const stTxt = document.getElementById('scannerStatusText');
       const cfg = SCAN_TIERS[_scanState.score] || SCAN_TIERS[10];
-      if (stTxt) stTxt.textContent = `VERDICT: ${cfg.label} (+${_scanState.daysGain}d)`;
+      if (stTxt) stTxt.textContent = _scanState.score === 0 ? `VERDICT: ${cfg.label} (ERR!)` : `VERDICT: ${cfg.label} (+${_scanState.daysGain}d)`;
       const led = document.getElementById('scannerLed');
       if (led) led.className = 'inline-block w-2 h-2 border border-[#13111c] ' + (_scanState.score === 0 ? 'bg-rose-400' : 'bg-lime-400');
       const cb = _scanState.onDone;
@@ -5786,7 +6284,7 @@ const SKIN_UPGRADES = {
       const skipBtn = document.getElementById('skipDiveBtn');
       if (skipBtn) skipBtn.classList.add('hidden');
       const stTxt = document.getElementById('scannerStatusText');
-      if (stTxt) stTxt.textContent = 'AISLE 7 · EXPIRY SCANNER READY';
+      if (stTxt) stTxt.textContent = 'AISLE 7 · SCANNER READY';
       const led = document.getElementById('scannerLed');
       if (led) led.className = 'inline-block w-2 h-2 bg-lime-400 border border-[#13111c]';
       ensureInlineScannerLoop();
@@ -5799,12 +6297,13 @@ const SKIN_UPGRADES = {
       _scanState.credGain = credGain;
       _scanState.startTime = performance.now();
       _scanState.particles = [];
-      _scanState.sfx = { scan: false, charge: false, slam: false };
+      _scanState.sfx = { scan: false, charge: false, slam: false, fakeBuzz: false };
       _scanState.onDone = onDone;
+      getEquippedScanSkin();
       const skipBtn = document.getElementById('skipDiveBtn');
       if (skipBtn) skipBtn.classList.remove('hidden');
       const stTxt = document.getElementById('scannerStatusText');
-      if (stTxt) stTxt.textContent = 'SCANNING... RESULT HIDDEN';
+      if (stTxt) stTxt.textContent = 'SCANNING BARCODE...';
       const led = document.getElementById('scannerLed');
       if (led) led.className = 'inline-block w-2 h-2 bg-sky-300 border border-[#13111c]';
       ensureInlineScannerLoop();
@@ -6088,6 +6587,14 @@ const SKIN_UPGRADES = {
 
       game.results.push({ prompt, input: rawInput || '—', matchedName: matchedName || rawInput || '—', score, credits: credGain, note, source });
 
+      const avatarEl = document.getElementById('feedbackSkinAvatar');
+      if (avatarEl) {
+        const avatarBorder = score === 0 ? 'border-rose-400/80' : score >= 85 ? 'border-amber-300/90' : score >= 60 ? 'border-sky-300/80' : 'border-lime-300/80';
+        avatarEl.className = `w-10 h-10 shrink-0 flex items-center justify-center bg-[#181526] border-2 ${avatarBorder} stamp-in`;
+        avatarEl.innerHTML = (typeof skinSvg === 'function')
+          ? skinSvg(stats.equippedSkin || 'milk', 'w-9 h-9')
+          : getPixelTierIconSvg(score, 28);
+      }
       const tierEl = document.getElementById('feedbackTier');
       tierEl.textContent = tier.label;
       tierEl.className = `stamp-slam font-silk text-xs font-bold uppercase px-2.5 py-1 border-2 ${tier.cls}`;
@@ -6114,7 +6621,8 @@ const SKIN_UPGRADES = {
       const cleanName = matchedName || rawInput || 'This answer';
       let relationLine = '';
       if (wikiExtract) {
-        relationLine = `${cleanName} — ${wikiExtract.replace(/\.+$/, '')}.`;
+        const _cleanEx = String(wikiExtract).trim();
+        relationLine = `${cleanName} — ${/[.!?…]$/.test(_cleanEx) ? _cleanEx : _cleanEx + '.'}`;
       } else if (score > 0) {
         relationLine = `"${cleanName}" directly fits "${prompt.prompt}" (${prompt.category.replace(' · ∞', '')}).`;
       } else {
@@ -6306,6 +6814,8 @@ const SKIN_UPGRADES = {
       refreshGlobalUI();
 
       document.getElementById('summaryScore').textContent = total.toLocaleString();
+      const _srt = document.getElementById('summaryReceiptTitle'); if (_srt) _srt.textContent = `YOUR ${game.prompts.length}-ROUND RECEIPT`;
+      const _srb = document.getElementById('scopeRoundBtn'); if (_srb) _srb.textContent = `THIS RUN (${game.prompts.length})`;
       document.getElementById('summaryRankBadge').textContent = getRankLabel(total);
       document.getElementById('summaryCreditsEarned').textContent = `+${game.runCredits} CR`;
       document.getElementById('summaryBonusTag').classList.toggle('hidden', !dailyBonus);
@@ -6883,19 +7393,19 @@ const SKIN_UPGRADES = {
         }
       };
 
-      // ACT 1 (0ms -> 900ms): Avatar hops up to the case & pops the lid flying!
+      // ACT 1 (0ms -> 580ms): Avatar hops up to the case & pops the lid flying!
       _crateTimers.push(setTimeout(() => {
         avatar.style.left = '34%';
         chipTone(220, 0.08, 'square', 0.03);
-      }, 120));
+      }, 80));
       _crateTimers.push(setTimeout(() => {
         lid.classList.add('scav-lid-fly');
         lbl.textContent = 'CRACKING OPEN...';
         hint.textContent = 'POPPING THE LATCH!';
         chipTone(440, 0.12, 'triangle', 0.04);
-      }, 620));
+      }, 380));
 
-      // ACT 2 (980ms -> 3050ms): Avatar dives INSIDE the case and scavenges wildly!
+      // ACT 2 (620ms -> 1850ms): Avatar dives INSIDE the case and scavenges briskly!
       _crateTimers.push(setTimeout(() => {
         avatar.className = 'scav-avatar dig';
         body.classList.add('scav-crate-rumble');
@@ -6903,12 +7413,12 @@ const SKIN_UPGRADES = {
         hint.textContent = 'DIGGING THROUGH THE STASH...';
         tossJunk(4);
         chipTone(180, 0.09, 'sawtooth', 0.03);
-      }, 980));
+      }, 620));
 
       _crateTimers.push(setTimeout(() => {
         tossJunk(5);
         chipTone(260, 0.09, 'square', 0.032);
-      }, 1580));
+      }, 980));
 
       _crateTimers.push(setTimeout(() => {
         lbl.textContent = isHigh ? 'WAIT... SOMETHING GLOWS!!' : 'FOUND SOMETHING!!';
@@ -6916,13 +7426,13 @@ const SKIN_UPGRADES = {
         tossJunk(isHigh ? 7 : 4);
         body.style.boxShadow = `0 0 24px ${isHigh ? '#fef08a' : '#38bdf8'}`;
         chipTone(isHigh ? 620 : 380, 0.14, 'sawtooth', 0.04);
-      }, 2250));
+      }, 1380));
 
-      // ACT 3 (3100ms): Avatar LEAPS out holding the pulled skin + full announcement!
+      // ACT 3 (1900ms): Avatar LEAPS out holding the pulled skin + full announcement!
       _crateTimers.push(setTimeout(() => {
         body.style.boxShadow = '';
         finishReveal();
-      }, 3100));
+      }, 1900));
     }
 
     function renderRelicForge() {
@@ -6945,40 +7455,19 @@ const SKIN_UPGRADES = {
       }
       const nxEl = document.getElementById('forgeNextLabel');
       const btn = document.getElementById('forgeUpgradeBtn');
-      const maxBtn = document.getElementById('forgeMaxBtn');
-      const allBtn = document.getElementById('forgeUpgradeAllBtn');
-      const maxLvl = RELIC_GRADES.length - 1;
       if (next) {
         const scaledCost = getForgeCost(curId, next.level);
         const mult = RELIC_RARITY_MULT[curSkin.rarity] || 1;
-        let remCost = 0;
-        for (let lv = grade + 1; lv <= maxLvl; lv++) remCost += getForgeCost(curId, lv);
         if (nxEl) nxEl.textContent = `NEXT: ${next.name} (${formatCR(scaledCost)} CR${mult > 1 ? ` · ${mult}× ${curSkin.rarity.toUpperCase()}` : ''})`;
         if (btn) {
           const cant = (stats.credits || 0) < scaledCost;
           btn.disabled = cant;
           btn.textContent = `UPGRADE (${formatCR(scaledCost)})`;
-          btn.className = `pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap ${cant ? 'opacity-50' : ''}`;
-        }
-        if (maxBtn) {
-          const cantMax = (stats.credits || 0) < remCost;
-          maxBtn.disabled = cantMax;
-          maxBtn.textContent = grade + 1 === maxLvl ? `MAX (${formatCR(remCost)})` : `MAX SKIN (${formatCR(remCost)})`;
-          maxBtn.className = `pixel-btn bg-fuchsia-400 text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap ${cantMax ? 'opacity-50' : ''}`;
+          btn.className = `pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-3.5 py-2 whitespace-nowrap ${cant ? 'opacity-50' : ''}`;
         }
       } else {
-        if (nxEl) nxEl.textContent = 'MAXED: GRAND CRU (T4)';
-        if (btn) { btn.disabled = true; btn.textContent = 'MAXED ★'; btn.className = 'pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap opacity-90'; }
-        if (maxBtn) { maxBtn.disabled = true; maxBtn.textContent = 'MAXED ★'; maxBtn.className = 'pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap opacity-60'; }
-      }
-      if (allBtn) {
-        const ownedIds = Array.isArray(stats.ownedSkins) ? stats.ownedSkins : [];
-        const hasAnyUpgradable = ownedIds.some(id => getSkinGrade(id) < maxLvl);
-        const minCost = ownedIds.filter(id => getSkinGrade(id) < maxLvl).reduce((mn, id) => Math.min(mn, getForgeCost(id, getSkinGrade(id) + 1)), Infinity);
-        const cantAll = !hasAnyUpgradable || (stats.credits || 0) < minCost;
-        allBtn.disabled = cantAll;
-        allBtn.textContent = hasAnyUpgradable ? 'UPGRADE ALL' : 'ALL MAXED ★';
-        allBtn.className = `pixel-btn ${hasAnyUpgradable ? 'bg-sky-300' : 'bg-lime-400'} text-[#13111c] font-silk text-[10px] font-bold px-3 py-2 whitespace-nowrap ${cantAll ? 'opacity-50' : ''}`;
+        if (nxEl) nxEl.textContent = 'MAXED: GRAND CRU';
+        if (btn) { btn.disabled = true; btn.textContent = 'MAXED ★'; btn.className = 'pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-3.5 py-2 whitespace-nowrap'; }
       }
     }
 
@@ -7035,57 +7524,6 @@ const SKIN_UPGRADES = {
       renderSkinLocker();
       playScoreSfx(100);
       showToast(`⚒ UPGRADED TO ${next.name}!`);
-    });
-
-    document.getElementById('forgeMaxBtn')?.addEventListener('click', () => {
-      const curId = stats.equippedSkin || 'milk';
-      if (!stats.ownedSkins.includes(curId)) return;
-      const maxLvl = RELIC_GRADES.length - 1;
-      const grade = getSkinGrade(curId);
-      if (grade >= maxLvl) return;
-      let totalCost = 0;
-      for (let lv = grade + 1; lv <= maxLvl; lv++) totalCost += getForgeCost(curId, lv);
-      if ((stats.credits || 0) < totalCost) { showToast(`NEED ${formatCR(totalCost)} CR TO MAX!`); return; }
-      stats.credits -= totalCost;
-      if (!stats.skinGrades || typeof stats.skinGrades !== 'object') stats.skinGrades = {};
-      stats.skinGrades[curId] = maxLvl;
-      saveState();
-      refreshGlobalUI();
-      renderSkinLocker();
-      playScoreSfx(100);
-      showToast(`MAXED ${(SKINS.find(x => x.id === curId)?.name || curId).toUpperCase()} → GRAND CRU!`);
-    });
-
-    document.getElementById('forgeUpgradeAllBtn')?.addEventListener('click', () => {
-      const maxLvl = RELIC_GRADES.length - 1;
-      const owned = Array.isArray(stats.ownedSkins) ? [...stats.ownedSkins] : [];
-      if (!owned.length) return;
-      if (!stats.skinGrades || typeof stats.skinGrades !== 'object') stats.skinGrades = {};
-      let tiersBought = 0;
-      const skinsTouched = new Set();
-      let spent = 0;
-      while (true) {
-        let bestId = null;
-        let bestCost = Infinity;
-        for (const id of owned) {
-          const g = getSkinGrade(id);
-          if (g >= maxLvl) continue;
-          const c = getForgeCost(id, g + 1);
-          if (c < bestCost) { bestCost = c; bestId = id; }
-        }
-        if (!bestId || (stats.credits || 0) < bestCost) break;
-        stats.credits -= bestCost;
-        stats.skinGrades[bestId] = getSkinGrade(bestId) + 1;
-        spent += bestCost;
-        tiersBought++;
-        skinsTouched.add(bestId);
-      }
-      if (!tiersBought) { showToast('NOT ENOUGH CR TO UPGRADE!'); return; }
-      saveState();
-      refreshGlobalUI();
-      renderSkinLocker();
-      playScoreSfx(100);
-      showToast(`UPGRADED ${skinsTouched.size} SKINS (+${tiersBought} TIERS · -${formatCR(spent)} CR)!`);
     });
 
     // =========================================================================
@@ -7354,7 +7792,7 @@ const SKIN_UPGRADES = {
       g.fillText('EXPIRED', 540, 325);
       g.fillStyle = '#94a3b8';
       g.font = 'bold 28px "Silkscreen", monospace';
-      g.fillText('RARITY TRIVIA · v50', 540, 385);
+      g.fillText('RARITY TRIVIA · v60', 540, 385);
 
       // Main score box
       g.fillStyle = '#18142b';
@@ -10861,7 +11299,7 @@ const SKIN_UPGRADES = {
         const dailyScore = (stats.lastDailyDate === dk || stats.dailyDate === dk) ? Math.floor(stats.lastDailyScore || stats.dailyScore || 0) : 0;
         const bestScore = Math.floor(stats.bestScore || 0);
         const credits = Math.floor(stats.credits || 0);
-        const lastKey = 'expired_supa_posted_v50';
+        const lastKey = 'expired_supa_posted_v60';
         let posted = {};
         try { posted = JSON.parse(localStorage.getItem(lastKey) || '{}'); } catch (e) {}
 
